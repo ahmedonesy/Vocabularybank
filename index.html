@@ -9,6 +9,8 @@
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap');
     html, body { font-family: 'Cairo', sans-serif; overflow-x: hidden; max-width: 100vw; }
     .de-text { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: embed; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen pb-10">
@@ -16,22 +18,19 @@
   <!-- Header -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 w-full">
     <div class="max-w-5xl mx-auto px-3 py-3 space-y-2.5">
-      <!-- Top Row: Brand + Live Score (Streak & Time) -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-8 h-8 shrink-0 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-xs">DE</div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-bold leading-tight truncate">بنك المفردات الذكي</h1>
-            <p class="text-[10px] text-slate-400 truncate">الإصدار 2.0 • Anki + Streak</p>
+            <p class="text-[10px] text-slate-400 truncate">الإصدار 3.0 • تصنيف قواعدي + نطق صوتي</p>
           </div>
         </div>
 
-        <!-- Live Score Pills -->
         <div class="flex items-center gap-1.5 shrink-0">
           <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-bold" title="أيام المواظبة المتتالية">
             <span>🔥</span>
             <span id="hdr-streak" class="text-amber-400">0</span>
-            <span class="text-[10px] text-slate-400 hidden sm:inline">يوم</span>
           </div>
           <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-bold" title="إجمالي وقت الدراسة">
             <span>⏱️</span>
@@ -40,7 +39,6 @@
         </div>
       </div>
 
-      <!-- Navigation -->
       <nav class="grid grid-cols-4 gap-1.5 w-full">
         <button onclick="switchTab('review')" id="tab-review" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition">
           مراجعة (<span id="nav-due">0</span>)
@@ -62,8 +60,6 @@
 
     <!-- ==================== TAB 1: ANKI REVIEW ==================== -->
     <section id="view-review" class="space-y-4">
-
-      <!-- Today Progress & Streak Strip -->
       <div class="grid grid-cols-3 gap-2">
         <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-center">
           <div class="text-[11px] text-slate-500 font-semibold">مستحق اليوم</div>
@@ -79,14 +75,26 @@
         </div>
       </div>
 
-      <!-- Review Setup / Filters -->
+      <!-- Review Setup -->
       <div id="review-setup" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm sm:text-base font-bold text-slate-900">إعدادات جلسة المراجعة</h2>
           <span id="review-matching-count" class="text-xs font-bold text-indigo-600">0 بطاقة جاهزة</span>
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <select id="rev-type" onchange="updateReviewPreview()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
+            <option value="all">كل الأنواع القواعدية</option>
+            <option value="Nomen">أسماء (مع أداة تعريف)</option>
+            <option value="Verb">أفعال عادية</option>
+            <option value="Trennbares Verb">أفعال قابلة للفصل</option>
+            <option value="Zusammengesetztes Verb">أفعال مركبة</option>
+            <option value="Adjektiv">صفات</option>
+            <option value="Adverb">ظروف</option>
+            <option value="Verbindung">تراكيب</option>
+            <option value="Redewendung">Redewendungen</option>
+          </select>
+
           <select id="rev-level" onchange="updateReviewPreview()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
             <option value="all">كل المستويات</option>
             <option value="A1">A1</option>
@@ -98,7 +106,7 @@
           </select>
 
           <select id="rev-freq" onchange="updateReviewPreview()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
-            <option value="all">كل الشيوع</option>
+            <option value="all">كل درجات الشيوع</option>
             <option value="high">مهم وشائع</option>
             <option value="medium">متوسط</option>
             <option value="low">نادر</option>
@@ -109,12 +117,10 @@
           </select>
         </div>
 
-        <div class="flex items-center gap-2 pt-1">
-          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
-            <input type="checkbox" id="rev-cram-mode" onchange="updateReviewPreview()" class="w-4 h-4 rounded text-indigo-600" />
-            تدريب حر (عرض كل البطاقات المطابقة حتى غير المستحقة اليوم)
-          </label>
-        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none pt-0.5">
+          <input type="checkbox" id="rev-cram-mode" onchange="updateReviewPreview()" class="w-4 h-4 rounded text-indigo-600" />
+          تدريب حر (مراجعة كل البطاقات المطابقة حتى غير المستحقة اليوم)
+        </label>
 
         <button onclick="startReviewSession()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
           ابدأ جلسة المراجعة الآن
@@ -128,35 +134,37 @@
           <button onclick="endReviewSession()" class="text-rose-600 font-bold hover:underline">إنهاء الجلسة</button>
         </div>
 
-        <!-- Card -->
         <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-7 space-y-4">
-          <!-- Badges -->
           <div class="flex flex-wrap items-center justify-between gap-1.5">
             <div id="card-badges" class="flex flex-wrap items-center gap-1.5"></div>
             <span id="card-category" class="text-[11px] text-slate-400 font-semibold"></span>
           </div>
 
-          <!-- German Front -->
           <div class="py-4 text-center space-y-3">
-            <h3 id="card-front-word" dir="ltr" class="text-2xl sm:text-3xl font-extrabold text-slate-900 de-text break-words leading-snug"></h3>
+            <div class="flex items-center justify-center gap-2">
+              <h3 id="card-front-word" dir="ltr" class="text-2xl sm:text-3xl font-extrabold text-slate-900 de-text break-words leading-snug"></h3>
+              <button onclick="speakCurrentWord()" class="w-9 h-9 shrink-0 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center text-base transition" title="استماع للنطق الألماني">
+                🔊
+              </button>
+            </div>
 
-            <!-- Hint Example Toggle -->
             <div id="card-hint-wrapper" class="hidden">
               <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-3 py-1.5 rounded-full hover:bg-indigo-100 transition">
                 إظهار جملة البودكاست كتلميح
               </button>
-              <p id="card-hint-text" dir="ltr" class="hidden text-xs sm:text-sm text-slate-600 de-text bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2 leading-relaxed"></p>
+              <div id="card-hint-box" class="hidden bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2 flex items-center justify-between gap-2">
+                <p id="card-hint-text" dir="ltr" class="text-left text-xs sm:text-sm text-slate-600 de-text leading-relaxed flex-1"></p>
+                <button onclick="speakCurrentExample(0)" class="shrink-0 text-indigo-600 text-sm px-2 py-1 rounded-lg hover:bg-indigo-50">🔊</button>
+              </div>
             </div>
           </div>
 
-          <!-- Reveal Button -->
           <div id="card-reveal-wrap">
             <button onclick="revealAnswer()" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-2xl transition">
               إظهار الإجابة والترجمة
             </button>
           </div>
 
-          <!-- Back Answer -->
           <div id="card-back" class="hidden space-y-4 border-t border-slate-100 pt-4">
             <div class="text-center">
               <div class="text-xs text-slate-400 font-semibold mb-1">المعنى بالعربية</div>
@@ -165,7 +173,6 @@
 
             <div id="card-examples" class="space-y-2"></div>
 
-            <!-- Anki Rating Buttons -->
             <div class="pt-2">
               <div class="text-[11px] text-center text-slate-400 font-semibold mb-2">كيف كان تذكّرك للمفردة؟</div>
               <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
@@ -191,7 +198,7 @@
         </div>
       </div>
 
-      <!-- Session Complete Card -->
+      <!-- Session Complete -->
       <div id="review-done" class="hidden bg-white rounded-3xl border border-emerald-200 p-8 text-center space-y-3 shadow-sm">
         <div class="text-4xl">🎉</div>
         <h3 class="text-lg font-extrabold text-slate-900">أحسنت! أنهيت جلسة المراجعة</h3>
@@ -233,7 +240,10 @@
         </div>
       </div>
 
-      <!-- Filters -->
+      <!-- Quick Grammatical Type Pills -->
+      <div id="type-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Search & Filters -->
       <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
         <input id="search-input" type="text" oninput="renderBank()" placeholder="ابحث بالألمانية أو العربية..."
           class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -264,7 +274,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
           <div>النتائج: <span id="filtered-count" class="font-bold text-slate-800">0</span></div>
           <button onclick="loadSampleData()" class="text-indigo-600 hover:underline font-semibold">
-            + بيانات تجريبية
+            + بيانات تجريبية شاملة (كل الأنواع)
           </button>
         </div>
       </div>
@@ -275,7 +285,7 @@
       <!-- Empty State -->
       <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
         <p class="text-slate-600 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p>
-        <p class="text-slate-400 text-xs mt-1">انتقل إلى تبويب «+ استيراد» لإضافة ملف JSON، أو اضغط «+ بيانات تجريبية».</p>
+        <p class="text-slate-400 text-xs mt-1">غيّر الفلتر أو استورد ملف JSON من تبويب «+ استيراد».</p>
       </div>
     </section>
 
@@ -284,7 +294,7 @@
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">استيراد مفردات بودكاست جديد</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">ارفع ملف JSON الناتج من Gemini أو الصق النص مباشرة. سيطابق النظام كل كلمة ويمنع أي تكرار تلقائياً.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">ارفع ملف JSON الناتج من Gemini (وضع المهمة) أو الصقه هنا. سيطابق النظام كل كلمة ويوزعها تلقائياً على أقسامها القواعدية بدون تكرار.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -302,7 +312,7 @@
 
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">أو الصق كود الـ JSON هنا:</label>
-          <textarea id="json-paste-area" rows="8" dir="ltr" placeholder='[ { "lemma": "vorschlag", "display_form": "der Vorschlag, die Vorschläge", ... } ]'
+          <textarea id="json-paste-area" rows="8" dir="ltr" placeholder='[ { "lemma": "anfangen", "display_form": "an|fangen mit + Dat", "type": "Trennbares Verb", ... } ]'
             class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
@@ -318,7 +328,6 @@
         <div id="import-result" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
       </div>
 
-      <!-- Podcasts History -->
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
         <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-3">سجل البودكاستات المستوردة</h3>
         <div id="podcast-history" class="space-y-2 text-xs sm:text-sm text-slate-600"></div>
@@ -350,13 +359,28 @@
 
   </main>
 
-  <!-- Toast Notification -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg text-center"></div>
 
   <script>
     const STORAGE_KEY = 'german_vocab_bank_v1';
+
+    // Exact 8 Grammatical Types Definition
+    const VOCAB_TYPES = [
+      { key: 'all', label: 'الكل', badgeCls: 'bg-slate-100 text-slate-700' },
+      { key: 'Nomen', label: 'أسماء (أداة تعريف)', badgeCls: 'bg-blue-100 text-blue-800' },
+      { key: 'Verb', label: 'أفعال عادية', badgeCls: 'bg-emerald-100 text-emerald-800' },
+      { key: 'Trennbares Verb', label: 'أفعال قابلة للفصل', badgeCls: 'bg-teal-100 text-teal-800' },
+      { key: 'Zusammengesetztes Verb', label: 'أفعال مركبة', badgeCls: 'bg-cyan-100 text-cyan-800' },
+      { key: 'Adjektiv', label: 'صفات', badgeCls: 'bg-purple-100 text-purple-800' },
+      { key: 'Adverb', label: 'ظروف', badgeCls: 'bg-amber-100 text-amber-800' },
+      { key: 'Verbindung', label: 'تراكيب', badgeCls: 'bg-indigo-100 text-indigo-800' },
+      { key: 'Redewendung', label: 'Redewendungen', badgeCls: 'bg-rose-100 text-rose-800' }
+    ];
+
     let db = loadDB();
     let currentTab = 'review';
+    let activeBankType = 'all';
 
     // Review Session State
     let reviewQueue = [];
@@ -365,6 +389,27 @@
     let sessionSeconds = 0;
     let timerInterval = null;
     let toastTimeout = null;
+
+    function normalizeType(rawType, displayForm = '') {
+      const t = (rawType || '').toString().trim().toLowerCase();
+      if (t.includes('trennbar')) return 'Trennbares Verb';
+      if (t.includes('zusammengesetzt') || t.includes('untrennbar') || t.includes('präposition')) return 'Zusammengesetztes Verb';
+      if (t.includes('redewendung') || t.includes('idiom')) return 'Redewendung';
+      if (t.includes('verbindung') || t.includes('konnektor') || t.includes('ausdruck')) return 'Verbindung';
+      if (t.includes('adverb')) return 'Adverb';
+      if (t.includes('adjektiv')) return 'Adjektiv';
+      if (t.includes('nomen') || t.includes('substantiv')) return 'Nomen';
+      if (t.includes('verb')) {
+        if ((displayForm || '').includes('|')) return 'Trennbares Verb';
+        if ((displayForm || '').includes('+')) return 'Zusammengesetztes Verb';
+        return 'Verb';
+      }
+      return 'Nomen';
+    }
+
+    function getTypeMeta(typeKey) {
+      return VOCAB_TYPES.find(t => t.key === typeKey) || { key: typeKey, label: typeKey, badgeCls: 'bg-slate-100 text-slate-700' };
+    }
 
     function getTodayKey() {
       const d = new Date();
@@ -393,6 +438,7 @@
           parsed.stats.dailyLogs = parsed.stats.dailyLogs || {};
           parsed.stats.totalSeconds = parsed.stats.totalSeconds || 0;
           parsed.vocab.forEach(v => {
+            v.type = normalizeType(v.type, v.display_form);
             if (!v.srs) {
               v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' };
             }
@@ -409,6 +455,7 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       updateStats();
       populateCategories();
+      renderTypePills();
       renderBank();
       renderPodcastHistory();
       updateReviewPreview();
@@ -423,13 +470,50 @@
       toastTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
+    // ==================== GERMAN TTS PRONUNCIATION ====================
+    function speakGerman(rawText) {
+      if (!('speechSynthesis' in window)) {
+        showToast('متصفحك لا يدعم النطق الصوتي.');
+        return;
+      }
+      // Clean formatting symbols for natural German pronunciation
+      const clean = (rawText || '')
+        .replace(/\|/g, '')
+        .replace(/\+\s*(Akk|Dat|Gen|Nebensatz)/gi, '')
+        .replace(/\(.*?\)/g, '')
+        .trim();
+      if (!clean) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(clean);
+      utter.lang = 'de-DE';
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakCurrentWord() {
+      if (currentCard) speakGerman(currentCard.display_form);
+    }
+
+    function speakCurrentExample(idx) {
+      if (currentCard && currentCard.examples && currentCard.examples[idx]) {
+        speakGerman(currentCard.examples[idx].de);
+      }
+    }
+
+    function speakWordById(id) {
+      const item = db.vocab.find(v => v.id === id);
+      if (item) speakGerman(item.display_form);
+    }
+
+    function speakExampleById(id, idx) {
+      const item = db.vocab.find(v => v.id === id);
+      if (item && item.examples && item.examples[idx]) speakGerman(item.examples[idx].de);
+    }
+
     function switchTab(tab) {
       currentTab = tab;
-      if (tab !== 'review' && sessionActive) {
-        stopTimer();
-      } else if (tab === 'review' && sessionActive) {
-        startTimer();
-      }
+      if (tab !== 'review' && sessionActive) stopTimer();
+      else if (tab === 'review' && sessionActive) startTimer();
 
       ['review', 'bank', 'import', 'backup'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
@@ -471,9 +555,7 @@
         document.getElementById('rev-session-timer').textContent = formatClock(sessionSeconds);
         document.getElementById('hdr-time').textContent = formatDurationShort(db.stats.totalSeconds);
 
-        if (sessionSeconds % 5 === 0) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        }
+        if (sessionSeconds % 5 === 0) localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       }, 1000);
     }
 
@@ -486,28 +568,18 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) {
-        stopTimer();
-      } else if (sessionActive && currentTab === 'review') {
-        startTimer();
-      }
+      if (document.hidden) stopTimer();
+      else if (sessionActive && currentTab === 'review') startTimer();
     });
 
     function recordDailyStudy() {
       const today = getTodayKey();
       const yesterday = getYesterdayKey();
-
-      if (!db.stats.dailyLogs[today]) {
-        db.stats.dailyLogs[today] = { reviewed: 0, seconds: 0 };
-      }
+      if (!db.stats.dailyLogs[today]) db.stats.dailyLogs[today] = { reviewed: 0, seconds: 0 };
       db.stats.dailyLogs[today].reviewed += 1;
 
       if (db.stats.lastStudyDate !== today) {
-        if (db.stats.lastStudyDate === yesterday) {
-          db.stats.streak = (db.stats.streak || 0) + 1;
-        } else {
-          db.stats.streak = 1;
-        }
+        db.stats.streak = (db.stats.lastStudyDate === yesterday) ? (db.stats.streak || 0) + 1 : 1;
         db.stats.lastStudyDate = today;
       }
     }
@@ -515,10 +587,7 @@
     function getActiveStreak() {
       const today = getTodayKey();
       const yesterday = getYesterdayKey();
-      if (db.stats.lastStudyDate === today || db.stats.lastStudyDate === yesterday) {
-        return db.stats.streak || 0;
-      }
-      return 0;
+      return (db.stats.lastStudyDate === today || db.stats.lastStudyDate === yesterday) ? (db.stats.streak || 0) : 0;
     }
 
     function renderActivityStrip() {
@@ -542,26 +611,27 @@
       document.getElementById('total-time-detail').textContent = `الإجمالي: ${formatDurationShort(db.stats.totalSeconds || 0)}`;
     }
 
-    // ==================== ANKI / SM-2 ENGINE ====================
+    // ==================== ANKI ENGINE ====================
     function isCardDue(v) {
       if (!v.srs || !v.srs.due) return true;
       return new Date(v.srs.due).getTime() <= Date.now();
     }
 
     function getMatchingReviewCards() {
+      const typ = document.getElementById('rev-type').value;
       const lvl = document.getElementById('rev-level').value;
       const freq = document.getElementById('rev-freq').value;
       const cat = document.getElementById('rev-category').value;
       const cram = document.getElementById('rev-cram-mode').checked;
 
       return db.vocab.filter(v => {
+        if (typ !== 'all' && v.type !== typ) return false;
         if (lvl !== 'all' && v.level !== lvl) return false;
         if (freq !== 'all' && v.frequency !== freq) return false;
         if (cat !== 'all' && v.category !== cat) return false;
         if (!cram && !isCardDue(v)) return false;
         return true;
       }).sort((a, b) => {
-        // Prioritize lapsed/hardest cards first, then oldest due
         const easeA = a.srs?.ease || 2.5;
         const easeB = b.srs?.ease || 2.5;
         if (easeA !== easeB) return easeA - easeB;
@@ -575,39 +645,29 @@
     }
 
     function computeNextSrs(srs, rating) {
-      // rating: 1=Again, 2=Hard, 3=Good, 4=Easy
       let { interval = 0, ease = 2.5, reps = 0, lapses = 0 } = srs || {};
       const now = Date.now();
       let nextMs = 0;
       let label = '';
 
       if (rating === 1) {
-        reps = 0;
-        lapses += 1;
-        interval = 0;
+        reps = 0; lapses += 1; interval = 0;
         ease = Math.max(1.3, ease - 0.2);
-        nextMs = 10 * 60 * 1000; // 10 minutes
+        nextMs = 10 * 60 * 1000;
         label = '10 د';
       } else if (rating === 2) {
-        if (reps === 0) {
-          interval = 1;
-        } else {
-          interval = Math.max(1, Math.round(interval * 1.2));
-        }
+        interval = reps === 0 ? 1 : Math.max(1, Math.round(interval * 1.2));
         reps += 1;
         ease = Math.max(1.3, ease - 0.15);
         nextMs = interval * 24 * 60 * 60 * 1000;
         label = interval === 1 ? '1 يوم' : `${interval} أيام`;
       } else if (rating === 3) {
-        if (reps === 0) interval = 1;
-        else if (reps === 1) interval = 4;
-        else interval = Math.round(interval * ease);
+        interval = reps === 0 ? 1 : (reps === 1 ? 4 : Math.round(interval * ease));
         reps += 1;
         nextMs = interval * 24 * 60 * 60 * 1000;
         label = interval === 1 ? '1 يوم' : `${interval} أيام`;
       } else if (rating === 4) {
-        if (reps === 0) interval = 4;
-        else interval = Math.round(interval * ease * 1.3);
+        interval = reps === 0 ? 4 : Math.round(interval * ease * 1.3);
         reps += 1;
         ease = Math.min(3.2, ease + 0.15);
         nextMs = interval * 24 * 60 * 60 * 1000;
@@ -630,7 +690,7 @@
     function startReviewSession() {
       const cards = getMatchingReviewCards();
       if (cards.length === 0) {
-        showToast('لا توجد بطاقات مستحقة حالياً! فعّل «تدريب حر» أو استورد مفردات جديدة.');
+        showToast('لا توجد بطاقات مطابقة حالياً! فعّل «تدريب حر» أو غيّر الفلتر.');
         return;
       }
       reviewQueue = [...cards];
@@ -671,29 +731,27 @@
       document.getElementById('card-badges').innerHTML = `
         ${levelBadge(currentCard.level)}
         ${freqBadge(currentCard.frequency)}
-        <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] de-text">${escapeHtml(currentCard.type)}</span>
+        ${typeBadge(currentCard.type)}
       `;
       document.getElementById('card-category').textContent = currentCard.category || '';
       document.getElementById('card-front-word').textContent = currentCard.display_form;
 
-      // Hint setup
       const hintWrap = document.getElementById('card-hint-wrapper');
       const hintBtn = document.getElementById('card-hint-btn');
+      const hintBox = document.getElementById('card-hint-box');
       const hintText = document.getElementById('card-hint-text');
       if (currentCard.examples && currentCard.examples.length > 0) {
         hintWrap.classList.remove('hidden');
         hintBtn.classList.remove('hidden');
-        hintText.classList.add('hidden');
+        hintBox.classList.add('hidden');
         hintText.textContent = `“${currentCard.examples[0].de}”`;
       } else {
         hintWrap.classList.add('hidden');
       }
 
-      // Reset front/back visibility
       document.getElementById('card-reveal-wrap').classList.remove('hidden');
       document.getElementById('card-back').classList.add('hidden');
 
-      // Preview next interval labels on buttons
       [1, 2, 3, 4].forEach(r => {
         const res = computeNextSrs(currentCard.srs, r);
         document.getElementById(`lbl-rate-${r}`).textContent = res.label;
@@ -702,7 +760,7 @@
 
     function showCardHint() {
       document.getElementById('card-hint-btn').classList.add('hidden');
-      document.getElementById('card-hint-text').classList.remove('hidden');
+      document.getElementById('card-hint-box').classList.remove('hidden');
     }
 
     function revealAnswer() {
@@ -712,9 +770,12 @@
 
       const exContainer = document.getElementById('card-examples');
       if (currentCard.examples && currentCard.examples.length > 0) {
-        exContainer.innerHTML = currentCard.examples.map(ex => `
+        exContainer.innerHTML = currentCard.examples.map((ex, i) => `
           <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1 border border-slate-100">
-            <p dir="ltr" class="text-left de-text text-slate-800 font-medium leading-relaxed break-words">“${escapeHtml(ex.de)}”</p>
+            <div class="flex items-start justify-between gap-2">
+              <p dir="ltr" class="text-left de-text text-slate-800 font-medium leading-relaxed break-words flex-1">“${escapeHtml(ex.de)}”</p>
+              <button onclick="speakCurrentExample(${i})" class="shrink-0 text-indigo-600 px-1.5 py-0.5 rounded hover:bg-indigo-50">🔊</button>
+            </div>
             <p class="text-slate-600 leading-relaxed">${escapeHtml(ex.ar)}</p>
             ${ex.podcast ? `<p class="text-[10px] text-slate-400">المصدر: ${escapeHtml(ex.podcast)}</p>` : ''}
           </div>
@@ -728,13 +789,10 @@
       if (!currentCard) return;
       const { nextSrs } = computeNextSrs(currentCard.srs, rating);
       currentCard.srs = nextSrs;
-
-      // If user clicked "Again", re-insert the card a few slots later in this session
       if (rating === 1) {
         const insertIdx = Math.min(2, reviewQueue.length);
         reviewQueue.splice(insertIdx, 0, currentCard);
       }
-
       recordDailyStudy();
       saveDB();
       showNextCard();
@@ -765,9 +823,7 @@
     }
 
     function cleanJsonString(raw) {
-      let text = raw.trim();
-      text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
-      return text;
+      return raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
     }
 
     function processImport(silent = false) {
@@ -817,11 +873,12 @@
           }
           mergedCount++;
         } else {
+          const displayForm = item.display_form.trim();
           const entry = {
             id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
             lemma: lemmaNorm,
-            display_form: item.display_form.trim(),
-            type: (item.type || 'Nomen').trim(),
+            display_form: displayForm,
+            type: normalizeType(item.type, displayForm),
             category: (item.category || 'عام').trim(),
             level: (item.level || 'B1').toUpperCase().trim(),
             frequency: (item.frequency || 'medium').toLowerCase().trim(),
@@ -867,15 +924,38 @@
       const box = document.getElementById('import-result');
       box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
       box.classList.add('border');
-      if (type === 'success') {
-        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
-      } else {
-        box.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
-      }
+      if (type === 'success') box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      else box.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
       box.innerHTML = html;
     }
 
-    // ==================== UI RENDERING ====================
+    // ==================== BANK & TYPE PILLS ====================
+    function selectBankType(typeKey) {
+      activeBankType = typeKey;
+      renderTypePills();
+      renderBank();
+    }
+
+    function renderTypePills() {
+      const container = document.getElementById('type-pills');
+      container.innerHTML = VOCAB_TYPES.map(t => {
+        const count = t.key === 'all'
+          ? db.vocab.length
+          : db.vocab.filter(v => v.type === t.key).length;
+        const active = activeBankType === t.key;
+        return `
+          <button onclick="selectBankType('${t.key}')"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
+              active
+                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+            }">
+            ${escapeHtml(t.label)} <span class="opacity-75">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
     function updateStats() {
       const total = db.vocab.length;
       const high = db.vocab.filter(v => v.frequency === 'high').length;
@@ -908,6 +988,11 @@
       });
     }
 
+    function typeBadge(typeKey) {
+      const meta = getTypeMeta(typeKey);
+      return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${meta.badgeCls}">${escapeHtml(meta.label)}</span>`;
+    }
+
     function freqBadge(freq) {
       if (freq === 'high') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">مهم وشائع</span>';
       if (freq === 'medium') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">متوسط</span>';
@@ -916,23 +1001,17 @@
 
     function levelBadge(level) {
       const colors = {
-        A1: 'bg-sky-100 text-sky-800',
-        A2: 'bg-cyan-100 text-cyan-800',
-        B1: 'bg-indigo-100 text-indigo-800',
-        B2: 'bg-violet-100 text-violet-800',
-        C1: 'bg-fuchsia-100 text-fuchsia-800',
-        C2: 'bg-rose-100 text-rose-800'
+        A1: 'bg-sky-100 text-sky-800', A2: 'bg-cyan-100 text-cyan-800',
+        B1: 'bg-indigo-100 text-indigo-800', B2: 'bg-violet-100 text-violet-800',
+        C1: 'bg-fuchsia-100 text-fuchsia-800', C2: 'bg-rose-100 text-rose-800'
       };
-      const cls = colors[level] || 'bg-slate-100 text-slate-800';
-      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold de-text ${cls}">${escapeHtml(level)}</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold de-text ${colors[level] || 'bg-slate-100 text-slate-800'}">${escapeHtml(level)}</span>`;
     }
 
     function escapeHtml(str) {
       return (str || '').toString()
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderBank() {
@@ -942,11 +1021,12 @@
       const cat = document.getElementById('filter-category').value;
 
       const filtered = db.vocab.filter(v => {
+        if (activeBankType !== 'all' && v.type !== activeBankType) return false;
         if (lvl !== 'all' && v.level !== lvl) return false;
         if (freq !== 'all' && v.frequency !== freq) return false;
         if (cat !== 'all' && v.category !== cat) return false;
         if (q) {
-          const hay = `${v.lemma} ${v.display_form} ${v.translation_ar} ${v.category}`.toLowerCase();
+          const hay = `${v.lemma} ${v.display_form} ${v.translation_ar} ${v.category} ${v.type}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -970,15 +1050,18 @@
               <div class="flex flex-wrap items-center gap-1.5">
                 ${levelBadge(v.level)}
                 ${freqBadge(v.frequency)}
-                <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] de-text">${escapeHtml(v.type)}</span>
+                ${typeBadge(v.type)}
                 ${v.occurrences > 1 ? `<span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded-md text-[11px] font-bold">×${v.occurrences}</span>` : ''}
               </div>
               <span class="text-[11px] text-slate-400 font-semibold">${escapeHtml(v.category)}</span>
             </div>
 
-            <h3 dir="ltr" class="text-left text-base sm:text-lg font-bold text-slate-900 de-text break-words leading-snug pt-0.5">
-              ${escapeHtml(v.display_form)}
-            </h3>
+            <div class="flex items-start justify-between gap-2 pt-0.5">
+              <h3 dir="ltr" class="text-left text-base sm:text-lg font-bold text-slate-900 de-text break-words leading-snug flex-1">
+                ${escapeHtml(v.display_form)}
+              </h3>
+              <button onclick="speakWordById('${v.id}')" class="shrink-0 w-8 h-8 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm" title="نطق ألماني">🔊</button>
+            </div>
 
             <div class="text-indigo-700 font-bold text-sm sm:text-base leading-snug">
               ${escapeHtml(v.translation_ar)}
@@ -986,9 +1069,12 @@
 
             ${v.examples && v.examples.length ? `
               <div class="pt-2 space-y-2 border-t border-slate-100">
-                ${v.examples.map(ex => `
+                ${v.examples.map((ex, idx) => `
                   <div class="bg-slate-50 p-2.5 rounded-xl text-xs space-y-1">
-                    <p dir="ltr" class="text-left de-text text-slate-800 font-medium leading-relaxed break-words">“${escapeHtml(ex.de)}”</p>
+                    <div class="flex items-start justify-between gap-2">
+                      <p dir="ltr" class="text-left de-text text-slate-800 font-medium leading-relaxed break-words flex-1">“${escapeHtml(ex.de)}”</p>
+                      <button onclick="speakExampleById('${v.id}', ${idx})" class="shrink-0 text-indigo-600 px-1 rounded hover:bg-indigo-50">🔊</button>
+                    </div>
                     <p class="text-slate-600 leading-relaxed">${escapeHtml(ex.ar)}</p>
                     ${ex.podcast ? `<p class="text-[10px] text-slate-400">المصدر: ${escapeHtml(ex.podcast)}</p>` : ''}
                   </div>
@@ -1052,6 +1138,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!Array.isArray(parsed.vocab)) throw new Error('ملف غير صالح');
           db = parsed;
+          db.vocab.forEach(v => v.type = normalizeType(v.type, v.display_form));
           saveDB();
           showToast('تمت استعادة النسخة الاحتياطية بنجاح!');
         } catch (err) {
@@ -1071,26 +1158,48 @@
     function loadSampleData() {
       const sample = [
         {
-          lemma: "auseinandersetzen",
-          display_form: "sich auseinander|setzen mit + Dat",
-          type: "Verb",
-          category: "التعليم والعلم",
+          lemma: "voraussetzung",
+          display_form: "die Voraussetzung, die Voraussetzungen",
+          type: "Nomen",
+          category: "العمل والاقتصاد",
           level: "B2",
           frequency: "high",
-          translation_ar: "يتعمق في / يتعامل بجدية مع",
-          example_de: "Man muss sich intensiv mit diesem Thema auseinandersetzen.",
-          example_ar: "يجب على المرء أن يتعمق بجدية في هذا الموضوع."
+          translation_ar: "شرط أساسي / متطلب مسبق",
+          example_de: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung.",
+          example_ar: "إتقان الألمانية شرط أساسي مهم."
         },
         {
-          lemma: "einfluss",
-          display_form: "der Einfluss, die Einflüsse",
-          type: "Nomen",
-          category: "المجتمع والسياسة",
-          level: "B2",
+          lemma: "schaffen",
+          display_form: "schaffen",
+          type: "Verb",
+          category: "الحياة اليومية",
+          level: "B1",
           frequency: "high",
-          translation_ar: "التأثير / النفوذ",
-          example_de: "Soziale Medien haben einen enormen Einfluss auf Jugendliche.",
-          example_ar: "وسائل التواصل الاجتماعي لها تأثير هائل على الشباب."
+          translation_ar: "ينجز / يتمكن من",
+          example_de: "Gemeinsam schaffen wir das auf jeden Fall.",
+          example_ar: "معاً سنتمكن من إنجاز ذلك بكل تأكيد."
+        },
+        {
+          lemma: "anfangen",
+          display_form: "an|fangen mit + Dat",
+          type: "Trennbares Verb",
+          category: "الوقت والحركة",
+          level: "A2",
+          frequency: "high",
+          translation_ar: "يبدأ بـ",
+          example_de: "Wann fangen wir mit dem Kurs an?",
+          example_ar: "متى نبدأ بالدورة؟"
+        },
+        {
+          lemma: "kümmern",
+          display_form: "sich kümmern um + Akk",
+          type: "Zusammengesetztes Verb",
+          category: "المشاعر والعلاقات",
+          level: "B1",
+          frequency: "high",
+          translation_ar: "يهتم بـ / يعتني بـ",
+          example_de: "Ich kümmere mich sofort um das Problem.",
+          example_ar: "سأهتم بالمشكلة فوراً."
         },
         {
           lemma: "nachhaltig",
@@ -1100,22 +1209,44 @@
           level: "B2",
           frequency: "medium",
           translation_ar: "مستدام / طويل الأمد",
-          example_de: "Wir brauchen nachhaltige Lösungen für die Zukunft.",
-          example_ar: "نحتاج إلى حلول مستدامة للمستقبل."
+          example_de: "Wir brauchen nachhaltige Lösungen.",
+          example_ar: "نحتاج إلى حلول مستدامة."
         },
         {
-          lemma: "voraussetzung",
-          display_form: "die Voraussetzung, die Voraussetzungen",
-          type: "Nomen",
-          category: "العمل والاقتصاد",
+          lemma: "allerdings",
+          display_form: "allerdings",
+          type: "Adverb",
+          category: "الروابط والقواعد",
           level: "B2",
           frequency: "high",
-          translation_ar: "شرط أساسي / متطلب مسبق",
-          example_de: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung für diesen Job.",
-          example_ar: "إتقان اللغة الألمانية شرط أساسي مهم لهذه الوظيفة."
+          translation_ar: "غير أن / إلا أن / بالفعل",
+          example_de: "Das Angebot ist gut, allerdings sehr teuer.",
+          example_ar: "العرض جيد، غير أنه باهظ الثمن جداً."
+        },
+        {
+          lemma: "entscheidung treffen",
+          display_form: "eine Entscheidung treffen",
+          type: "Verbindung",
+          category: "تراكيب وتعابير",
+          level: "B2",
+          frequency: "high",
+          translation_ar: "يتخذ قراراً",
+          example_de: "Manchmal muss man eine schwere Entscheidung treffen.",
+          example_ar: "أحياناً يجب اتخاذ قرار صعب."
+        },
+        {
+          lemma: "ins kalte wasser springen",
+          display_form: "ins kalte Wasser springen",
+          type: "Redewendung",
+          category: "تراكيب وتعابير",
+          level: "C1",
+          frequency: "medium",
+          translation_ar: "يخوض تجربة جديدة دون تحضير مسبق",
+          example_de: "Bei meinem ersten Job bin ich einfach ins kalte Wasser gesprungen.",
+          example_ar: "في وظيفتي الأولى خضت التجربة مباشرة دون تحضير مسبق."
         }
       ];
-      document.getElementById('podcast-title').value = 'حلقة تجريبية';
+      document.getElementById('podcast-title').value = 'عينة شاملة (8 أنواع)';
       document.getElementById('json-paste-area').value = JSON.stringify(sample, null, 2);
       processImport(true);
     }
