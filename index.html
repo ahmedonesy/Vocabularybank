@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>بنك المفردات الألماني الذكي</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <meta name="theme-color" content="#0F172A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap');
@@ -474,7 +479,6 @@
     <section id="view-coach" class="hidden space-y-4">
       <!-- Interactive Growing Cat Room -->
       <div class="bg-gradient-to-br from-indigo-900 via-slate-900 to-violet-950 text-white rounded-3xl p-5 sm:p-6 shadow-lg relative overflow-hidden">
-        <!-- Decorative Stars -->
         <div class="absolute top-4 left-6 text-amber-300/30 text-xl select-none">✦</div>
         <div class="absolute top-12 right-8 text-indigo-300/30 text-sm select-none">✦</div>
         <div class="absolute bottom-8 left-12 text-violet-300/20 text-lg select-none">✦</div>
@@ -505,44 +509,28 @@
           <div id="cat-hearts-layer" class="absolute inset-0 pointer-events-none flex items-center justify-center"></div>
           <div id="cat-svg-wrap" onclick="petMainCat()" class="cursor-pointer select-none transition-transform duration-500" title="المس القطة للتفاعل معها">
             <svg id="cat-svg" width="200" height="190" viewBox="0 0 200 190" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <!-- Ground Shadow -->
               <ellipse cx="100" cy="176" rx="54" ry="9" fill="#000000" fill-opacity="0.28"/>
-
-              <!-- Aura (Unlocked at Level 15+) -->
               <circle id="cat-acc-aura" cx="100" cy="105" r="76" fill="url(#goldAura)" class="hidden" opacity="0.35"/>
 
               <g id="cat-anim-group" class="cat-body-anim">
-                <!-- Tail -->
                 <path class="cat-tail-anim" d="M144 148 C176 142, 184 108, 166 96 C158 91, 152 100, 158 106 C166 114, 160 132, 140 136" stroke="#F59E0B" stroke-width="13" stroke-linecap="round"/>
-
-                <!-- Body -->
                 <ellipse cx="100" cy="136" rx="46" ry="38" fill="#FBBF24"/>
-                <!-- Belly -->
                 <ellipse cx="100" cy="144" rx="28" ry="24" fill="#FEF3C7"/>
-
-                <!-- Paws -->
                 <ellipse cx="76" cy="168" rx="13" ry="8" fill="#F59E0B"/>
                 <ellipse cx="124" cy="168" rx="13" ry="8" fill="#F59E0B"/>
                 <ellipse cx="76" cy="169" rx="7" ry="4" fill="#FEF3C7"/>
                 <ellipse cx="124" cy="169" rx="7" ry="4" fill="#FEF3C7"/>
 
-                <!-- Ears -->
                 <path d="M58 76 L50 36 L86 58 Z" fill="#F59E0B" stroke="#F59E0B" stroke-width="6" stroke-linejoin="round"/>
                 <path d="M60 68 L56 44 L78 58 Z" fill="#FDA4AF"/>
                 <path d="M142 76 L150 36 L114 58 Z" fill="#F59E0B" stroke="#F59E0B" stroke-width="6" stroke-linejoin="round"/>
                 <path d="M140 68 L144 44 L122 58 Z" fill="#FDA4AF"/>
 
-                <!-- Head -->
                 <ellipse cx="100" cy="86" rx="48" ry="40" fill="#FBBF24"/>
-
-                <!-- Forehead Stripes -->
                 <path d="M92 50 L92 60 M100 48 L100 62 M108 50 L108 60" stroke="#D97706" stroke-width="4" stroke-linecap="round"/>
-
-                <!-- Cheeks -->
                 <ellipse cx="67" cy="96" rx="8" ry="5" fill="#FB7185" fill-opacity="0.45"/>
                 <ellipse cx="133" cy="96" rx="8" ry="5" fill="#FB7185" fill-opacity="0.45"/>
 
-                <!-- Eyes -->
                 <g class="cat-eye-anim">
                   <circle cx="81" cy="84" r="7.5" fill="#1E293B"/>
                   <circle cx="119" cy="84" r="7.5" fill="#1E293B"/>
@@ -550,11 +538,8 @@
                   <circle cx="121.5" cy="81.5" r="2.6" fill="#FFFFFF"/>
                 </g>
 
-                <!-- Nose & Smile -->
                 <polygon points="96,93 104,93 100,98" fill="#F43F5E"/>
                 <path d="M91 101 Q95.5 106 100 100 Q104.5 106 109 101" stroke="#78350F" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-
-                <!-- Whiskers -->
                 <path d="M46 88 L64 90 M44 96 L64 96 M154 88 L136 90 M156 96 L136 96" stroke="#92400E" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
 
                 <!-- Accessory 1: Red Bow Tie (Level 3+) -->
@@ -632,7 +617,6 @@
           </div>
         </div>
 
-        <!-- Overall Fluency Bar -->
         <div class="space-y-1">
           <div class="flex justify-between text-[11px] font-bold text-slate-500 de-text">
             <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
@@ -643,7 +627,6 @@
           <p id="ai-fluency-summary" class="text-xs text-slate-600 pt-1 leading-relaxed"></p>
         </div>
 
-        <!-- 4 Smart Metrics -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div class="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-center">
             <div class="text-[11px] text-slate-500 font-semibold">مفردات متقنة</div>
@@ -664,13 +647,11 @@
         </div>
       </div>
 
-      <!-- Smart Coach Actionable Recommendations -->
       <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
         <h3 class="text-sm sm:text-base font-extrabold text-slate-900">💡 توصيات المدرب الذكي اليوم</h3>
         <div id="ai-recommendations" class="space-y-2.5"></div>
       </div>
 
-      <!-- Detailed Breakdown: CEFR & Grammatical Balance -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
           <h3 class="text-sm font-extrabold text-slate-900">تقدمك حسب مستويات غوته (A1–C2)</h3>
@@ -684,7 +665,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: UNIFIED IMPORT (EPISODE + VOCAB + SHADOWING) ==================== -->
+    <!-- ==================== TAB 5: UNIFIED IMPORT ==================== -->
     <section id="view-import" class="hidden space-y-4">
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
@@ -745,7 +726,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6 (HEADER ICON): CLOUD & BACKUP ==================== -->
+    <!-- ==================== TAB 6: CLOUD & BACKUP ==================== -->
     <section id="view-backup" class="hidden space-y-4">
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-indigo-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -1032,7 +1013,6 @@
       document.getElementById('cat-room-xp-bar').style.width = `${Math.max(4, info.pct)}%`;
       document.getElementById('cat-next-unlock').textContent = info.nextUnlock;
 
-      // Visual Growth & Accessories
       const svgWrap = document.getElementById('cat-svg-wrap');
       if (svgWrap) svgWrap.style.transform = `scale(${info.scale})`;
 
@@ -1090,7 +1070,6 @@
         }
       });
 
-      // Shadowing contribution
       let totalShadowSentences = 0;
       let masteredShadow = 0;
       let shadowReps = 0;
@@ -1103,8 +1082,6 @@
       });
       weightedPoints += Math.min(150, shadowReps * 0.6);
 
-      // Estimate CEFR & Fluency Score (0 - 100)
-      // Scale calibrated for realistic German exam progression
       const score = Math.min(100, Math.round((Math.log10(weightedPoints + 10) - 1) * 38));
       let cefr = 'A1';
       let summary = '';
@@ -1130,7 +1107,6 @@
       document.getElementById('ai-m-shadow').textContent = masteredShadow;
       document.getElementById('ai-m-retention').textContent = retentionPct;
 
-      // Smart Recommendations
       const recs = [];
       const dueCount = vocab.filter(v => isCardDue(v)).length;
 
@@ -1153,7 +1129,6 @@
           });
         }
 
-        // Weakest grammatical type
         const populatedTypes = Object.entries(typeStats).filter(([, s]) => s.total >= 2);
         if (populatedTypes.length > 0) {
           populatedTypes.sort((a, b) => (a[1].mastered / a[1].total) - (b[1].mastered / b[1].total));
@@ -1222,7 +1197,6 @@
         </div>
       `).join('');
 
-      // Render CEFR Bars
       document.getElementById('ai-cefr-bars').innerHTML = levels.map(l => {
         const s = levelStats[l];
         const pct = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
@@ -1239,7 +1213,6 @@
         `;
       }).join('');
 
-      // Render Grammatical Type Bars
       document.getElementById('ai-type-bars').innerHTML = Object.entries(typeStats).map(([, s]) => {
         const pct = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
         return `
@@ -1435,7 +1408,6 @@
       let shadowItems = [];
 
       if (Array.isArray(parsed)) {
-        // Auto-detect whether legacy array is shadowing or vocab
         if (parsed.length > 0 && parsed[0].sentence_de && !parsed[0].display_form) shadowItems = parsed;
         else vocabItems = parsed;
       } else if (parsed && typeof parsed === 'object') {
@@ -1451,7 +1423,6 @@
         return;
       }
 
-      // 1. Process Vocabulary with Zero-Duplicate Lemma Matching
       let newAdded = 0, mergedCount = 0;
       if (vocabItems.length > 0) {
         const vocabMap = new Map();
@@ -1496,7 +1467,6 @@
         });
       }
 
-      // 2. Process Shadowing Episode with SRT Lock
       let shadowCount = 0, srtVerified = 0;
       if (shadowItems.length > 0) {
         const sentences = [];
@@ -1907,7 +1877,7 @@
       saveDB(true);
     }
 
-    // ==================== CLOUD AUTH & SYNC (SCALABLE PER-EPISODE) ====================
+    // ==================== CLOUD AUTH & SYNC ====================
     function setCloudStatus(text, tone = 'neutral') {
       const badge = document.getElementById('cloud-status-badge');
       const pill = document.getElementById('cloud-card-pill');
@@ -1996,7 +1966,6 @@
           batch.delete(doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${j}`));
         }
 
-        // Save each shadowing episode as its own document (scales to hundreds of episodes!)
         const currentEpIds = new Set();
         (db.shadowing || []).forEach(ep => {
           currentEpIds.add(ep.id);
@@ -2038,7 +2007,6 @@
         chunkList.sort((a, b) => a.index - b.index);
         const cloudVocab = chunkList.flatMap(c => c.items);
 
-        // Collect episodes from new per-doc collection + legacy doc if present
         const shadowMap = new Map();
         lastCloudEpisodeIds = new Set();
         epColSnap.forEach(d => {
@@ -2762,6 +2730,15 @@
     // Init
     renderAllUI();
     switchTab('review');
+  </script>
+
+  <!-- PWA Service Worker Registration -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => console.error('SW error:', err));
+      });
+    }
   </script>
 </body>
 </html>
