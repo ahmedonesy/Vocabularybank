@@ -11,57 +11,228 @@
     .de-text { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: embed; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen">
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-10">
 
   <!-- Header -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 w-full">
-    <div class="max-w-5xl mx-auto px-3 py-3 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-sm">DE</div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-lg font-bold leading-tight truncate">بنك المفردات الذكي</h1>
-          <p class="text-[11px] text-slate-400 truncate">الإصدار 1.1 • استخراج ومطابقة البودكاست</p>
+    <div class="max-w-5xl mx-auto px-3 py-3 space-y-2.5">
+      <!-- Top Row: Brand + Live Score (Streak & Time) -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-8 h-8 shrink-0 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-xs">DE</div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold leading-tight truncate">بنك المفردات الذكي</h1>
+            <p class="text-[10px] text-slate-400 truncate">الإصدار 2.0 • Anki + Streak</p>
+          </div>
+        </div>
+
+        <!-- Live Score Pills -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-bold" title="أيام المواظبة المتتالية">
+            <span>🔥</span>
+            <span id="hdr-streak" class="text-amber-400">0</span>
+            <span class="text-[10px] text-slate-400 hidden sm:inline">يوم</span>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-bold" title="إجمالي وقت الدراسة">
+            <span>⏱️</span>
+            <span id="hdr-time" class="text-emerald-400 de-text">0m</span>
+          </div>
         </div>
       </div>
 
-      <nav class="grid grid-cols-3 gap-1.5 w-full sm:w-auto sm:flex sm:items-center">
-        <button onclick="switchTab('bank')" id="tab-bank" class="px-2 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white text-center truncate transition">
-          المفردات (<span id="nav-count">0</span>)
+      <!-- Navigation -->
+      <nav class="grid grid-cols-4 gap-1.5 w-full">
+        <button onclick="switchTab('review')" id="tab-review" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition">
+          مراجعة (<span id="nav-due">0</span>)
         </button>
-        <button onclick="switchTab('import')" id="tab-import" class="px-2 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+        <button onclick="switchTab('bank')" id="tab-bank" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+          البنك (<span id="nav-count">0</span>)
+        </button>
+        <button onclick="switchTab('import')" id="tab-import" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
           + استيراد
         </button>
-        <button onclick="switchTab('backup')" id="tab-backup" class="px-2 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
-          نسخ احتياطي
+        <button onclick="switchTab('backup')" id="tab-backup" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+          النسخ
         </button>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3 py-4 sm:py-6">
+  <main class="max-w-5xl mx-auto px-3 py-4">
 
-    <!-- Stats Summary Bar -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
-      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-[11px] text-slate-500 font-semibold">إجمالي المفردات</div>
-        <div id="stat-total" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+    <!-- ==================== TAB 1: ANKI REVIEW ==================== -->
+    <section id="view-review" class="space-y-4">
+
+      <!-- Today Progress & Streak Strip -->
+      <div class="grid grid-cols-3 gap-2">
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-center">
+          <div class="text-[11px] text-slate-500 font-semibold">مستحق اليوم</div>
+          <div id="rev-stat-due" class="text-xl font-extrabold text-indigo-600 mt-0.5">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-center">
+          <div class="text-[11px] text-slate-500 font-semibold">راجعت اليوم</div>
+          <div id="rev-stat-today" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-center">
+          <div class="text-[11px] text-slate-500 font-semibold">وقت الجلسة</div>
+          <div id="rev-session-timer" class="text-xl font-extrabold text-slate-800 mt-0.5 de-text">00:00</div>
+        </div>
       </div>
-      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-[11px] text-slate-500 font-semibold">شائعة ومهمة</div>
-        <div id="stat-high" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+
+      <!-- Review Setup / Filters -->
+      <div id="review-setup" class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm sm:text-base font-bold text-slate-900">إعدادات جلسة المراجعة</h2>
+          <span id="review-matching-count" class="text-xs font-bold text-indigo-600">0 بطاقة جاهزة</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <select id="rev-level" onchange="updateReviewPreview()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
+            <option value="all">كل المستويات</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+          </select>
+
+          <select id="rev-freq" onchange="updateReviewPreview()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
+            <option value="all">كل الشيوع</option>
+            <option value="high">مهم وشائع</option>
+            <option value="medium">متوسط</option>
+            <option value="low">نادر</option>
+          </select>
+
+          <select id="rev-category" onchange="updateReviewPreview()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
+            <option value="all">كل المجالات</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+            <input type="checkbox" id="rev-cram-mode" onchange="updateReviewPreview()" class="w-4 h-4 rounded text-indigo-600" />
+            تدريب حر (عرض كل البطاقات المطابقة حتى غير المستحقة اليوم)
+          </label>
+        </div>
+
+        <button onclick="startReviewSession()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
+          ابدأ جلسة المراجعة الآن
+        </button>
       </div>
-      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-[11px] text-slate-500 font-semibold">البودكاستات</div>
-        <div id="stat-podcasts" class="text-xl font-extrabold text-indigo-600 mt-0.5">0</div>
+
+      <!-- Active Flashcard Arena -->
+      <div id="review-arena" class="hidden space-y-3">
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span>المتبقي في الجلسة: <b id="arena-remaining" class="text-slate-900">0</b></span>
+          <button onclick="endReviewSession()" class="text-rose-600 font-bold hover:underline">إنهاء الجلسة</button>
+        </div>
+
+        <!-- Card -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-md p-5 sm:p-7 space-y-4">
+          <!-- Badges -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div id="card-badges" class="flex flex-wrap items-center gap-1.5"></div>
+            <span id="card-category" class="text-[11px] text-slate-400 font-semibold"></span>
+          </div>
+
+          <!-- German Front -->
+          <div class="py-4 text-center space-y-3">
+            <h3 id="card-front-word" dir="ltr" class="text-2xl sm:text-3xl font-extrabold text-slate-900 de-text break-words leading-snug"></h3>
+
+            <!-- Hint Example Toggle -->
+            <div id="card-hint-wrapper" class="hidden">
+              <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-indigo-600 font-semibold bg-indigo-50 px-3 py-1.5 rounded-full hover:bg-indigo-100 transition">
+                إظهار جملة البودكاست كتلميح
+              </button>
+              <p id="card-hint-text" dir="ltr" class="hidden text-xs sm:text-sm text-slate-600 de-text bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- Reveal Button -->
+          <div id="card-reveal-wrap">
+            <button onclick="revealAnswer()" class="w-full py-3.5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-2xl transition">
+              إظهار الإجابة والترجمة
+            </button>
+          </div>
+
+          <!-- Back Answer -->
+          <div id="card-back" class="hidden space-y-4 border-t border-slate-100 pt-4">
+            <div class="text-center">
+              <div class="text-xs text-slate-400 font-semibold mb-1">المعنى بالعربية</div>
+              <div id="card-translation" class="text-lg sm:text-xl font-extrabold text-indigo-700"></div>
+            </div>
+
+            <div id="card-examples" class="space-y-2"></div>
+
+            <!-- Anki Rating Buttons -->
+            <div class="pt-2">
+              <div class="text-[11px] text-center text-slate-400 font-semibold mb-2">كيف كان تذكّرك للمفردة؟</div>
+              <div class="grid grid-cols-4 gap-1.5 sm:gap-2">
+                <button onclick="rateCard(1)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 transition">
+                  <span class="text-xs sm:text-sm font-extrabold">مرة أخرى</span>
+                  <span id="lbl-rate-1" class="text-[10px] opacity-80 mt-0.5">10 د</span>
+                </button>
+                <button onclick="rateCard(2)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-800 transition">
+                  <span class="text-xs sm:text-sm font-extrabold">صعب</span>
+                  <span id="lbl-rate-2" class="text-[10px] opacity-80 mt-0.5">1 يوم</span>
+                </button>
+                <button onclick="rateCard(3)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 transition">
+                  <span class="text-xs sm:text-sm font-extrabold">جيد</span>
+                  <span id="lbl-rate-3" class="text-[10px] opacity-80 mt-0.5">3 أيام</span>
+                </button>
+                <button onclick="rateCard(4)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-800 transition">
+                  <span class="text-xs sm:text-sm font-extrabold">سهل</span>
+                  <span id="lbl-rate-4" class="text-[10px] opacity-80 mt-0.5">5 أيام</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-[11px] text-slate-500 font-semibold">أمثلة مدمجة</div>
-        <div id="stat-examples" class="text-xl font-extrabold text-amber-600 mt-0.5">0</div>
+
+      <!-- Session Complete Card -->
+      <div id="review-done" class="hidden bg-white rounded-3xl border border-emerald-200 p-8 text-center space-y-3 shadow-sm">
+        <div class="text-4xl">🎉</div>
+        <h3 class="text-lg font-extrabold text-slate-900">أحسنت! أنهيت جلسة المراجعة</h3>
+        <p class="text-xs sm:text-sm text-slate-500">تم حفظ تقدمك وتحديث الـ Streak ووقت الدراسة تلقائياً.</p>
+        <button onclick="endReviewSession()" class="px-6 py-2.5 bg-indigo-600 text-white text-sm font-bold rounded-xl">
+          العودة لإعدادات المراجعة
+        </button>
+      </div>
+
+      <!-- 7-Day Activity Strip -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800">نشاط آخر 7 أيام</h3>
+          <span id="total-time-detail" class="text-[11px] text-slate-500 font-semibold"></span>
+        </div>
+        <div id="activity-strip" class="grid grid-cols-7 gap-1.5 text-center"></div>
       </div>
     </section>
 
-    <!-- TAB 1: VOCABULARY BANK -->
-    <section id="view-bank" class="space-y-3">
+    <!-- ==================== TAB 2: VOCABULARY BANK ==================== -->
+    <section id="view-bank" class="hidden space-y-3">
+      <!-- Stats Summary Bar -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-semibold">إجمالي المفردات</div>
+          <div id="stat-total" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-semibold">شائعة ومهمة</div>
+          <div id="stat-high" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-semibold">البودكاستات</div>
+          <div id="stat-podcasts" class="text-xl font-extrabold text-indigo-600 mt-0.5">0</div>
+        </div>
+        <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+          <div class="text-[11px] text-slate-500 font-semibold">أمثلة مدمجة</div>
+          <div id="stat-examples" class="text-xl font-extrabold text-amber-600 mt-0.5">0</div>
+        </div>
+      </div>
+
       <!-- Filters -->
       <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
         <input id="search-input" type="text" oninput="renderBank()" placeholder="ابحث بالألمانية أو العربية..."
@@ -104,13 +275,854 @@
       <!-- Empty State -->
       <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
         <p class="text-slate-600 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p>
-        <p class="text-slate-400 text-xs mt-1">انتقل إلى تبويب «+ استيراد» لإضافة أول ملف JSON، أو جرّب البيانات التجريبية.</p>
+        <p class="text-slate-400 text-xs mt-1">انتقل إلى تبويب «+ استيراد» لإضافة ملف JSON، أو اضغط «+ بيانات تجريبية».</p>
       </div>
     </section>
 
-    <!-- TAB 2: IMPORT JSON -->
+    <!-- ==================== TAB 3: IMPORT JSON ==================== -->
     <section id="view-import" class="hidden space-y-4">
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">استيراد مفردات بودكاست جديد</h2>
-          <p class="text-
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">ارفع ملف JSON الناتج من Gemini أو الصق النص مباشرة. سيطابق النظام كل كلمة ويمنع أي تكرار تلقائياً.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم البودكاست / الحلقة (اختياري)</label>
+            <input id="podcast-title" type="text" placeholder="مثال: Easy German #412"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">رفع ملف JSON مباشرة</label>
+            <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)"
+              class="w-full text-xs text-slate-600 file:ml-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">أو الصق كود الـ JSON هنا:</label>
+          <textarea id="json-paste-area" rows="8" dir="ltr" placeholder='[ { "lemma": "vorschlag", "display_form": "der Vorschlag, die Vorschläge", ... } ]'
+            class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="processImport()" class="flex-1 sm:flex-none px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition">
+            تحليل ومطابقة وإضافة
+          </button>
+          <button onclick="document.getElementById('json-paste-area').value=''" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl transition">
+            مسح
+          </button>
+        </div>
+
+        <div id="import-result" class="hidden p-3.5 rounded-xl text-xs sm:text-sm"></div>
+      </div>
+
+      <!-- Podcasts History -->
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+        <h3 class="text-sm sm:text-base font-bold text-slate-900 mb-3">سجل البودكاستات المستوردة</h3>
+        <div id="podcast-history" class="space-y-2 text-xs sm:text-sm text-slate-600"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: BACKUP & RESTORE ==================== -->
+    <section id="view-backup" class="hidden space-y-4">
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">النسخ الاحتياطي وإدارة البيانات</h2>
+        <p class="text-xs sm:text-sm text-slate-500">تُحفظ بياناتك وسجل الـ Streak محلياً داخل متصفحك. حمّل نسخة احتياطية كل فترة لحفظها أو نقلها إلى جهاز آخر.</p>
+
+        <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-1">
+          <button onclick="exportBackup()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl text-center transition">
+            تحميل نسخة احتياطية كاملة (JSON)
+          </button>
+
+          <label class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm rounded-xl text-center cursor-pointer transition">
+            استعادة من نسخة احتياطية
+            <input type="file" accept=".json" onchange="restoreBackup(event)" class="hidden" />
+          </label>
+
+          <button onclick="clearAllData()" class="px-4 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm rounded-xl text-center transition sm:mr-auto">
+            تصفير القاعدة بالكامل
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg text-center"></div>
+
+  <script>
+    const STORAGE_KEY = 'german_vocab_bank_v1';
+    let db = loadDB();
+    let currentTab = 'review';
+
+    // Review Session State
+    let reviewQueue = [];
+    let currentCard = null;
+    let sessionActive = false;
+    let sessionSeconds = 0;
+    let timerInterval = null;
+    let toastTimeout = null;
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function loadDB() {
+      const fallback = {
+        vocab: [],
+        podcasts: [],
+        stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} }
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          parsed.vocab = Array.isArray(parsed.vocab) ? parsed.vocab : [];
+          parsed.podcasts = Array.isArray(parsed.podcasts) ? parsed.podcasts : [];
+          parsed.stats = parsed.stats || fallback.stats;
+          parsed.stats.dailyLogs = parsed.stats.dailyLogs || {};
+          parsed.stats.totalSeconds = parsed.stats.totalSeconds || 0;
+          parsed.vocab.forEach(v => {
+            if (!v.srs) {
+              v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' };
+            }
+          });
+          return parsed;
+        }
+      } catch (e) {
+        console.error('Error loading DB:', e);
+      }
+      return fallback;
+    }
+
+    function saveDB() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      updateStats();
+      populateCategories();
+      renderBank();
+      renderPodcastHistory();
+      updateReviewPreview();
+      renderActivityStrip();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      if (tab !== 'review' && sessionActive) {
+        stopTimer();
+      } else if (tab === 'review' && sessionActive) {
+        startTimer();
+      }
+
+      ['review', 'bank', 'import', 'backup'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition';
+        } else {
+          btn.className = 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition';
+        }
+      });
+    }
+
+    // ==================== TIMER & STREAK ====================
+    function formatDurationShort(sec) {
+      if (sec < 60) return `${sec}s`;
+      const mins = Math.floor(sec / 60);
+      if (mins < 60) return `${mins}m`;
+      const hrs = Math.floor(mins / 60);
+      const remM = mins % 60;
+      return `${hrs}h ${remM}m`;
+    }
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (document.hidden || currentTab !== 'review' || !sessionActive) return;
+        sessionSeconds++;
+        db.stats.totalSeconds = (db.stats.totalSeconds || 0) + 1;
+        const today = getTodayKey();
+        if (!db.stats.dailyLogs[today]) db.stats.dailyLogs[today] = { reviewed: 0, seconds: 0 };
+        db.stats.dailyLogs[today].seconds += 1;
+
+        document.getElementById('rev-session-timer').textContent = formatClock(sessionSeconds);
+        document.getElementById('hdr-time').textContent = formatDurationShort(db.stats.totalSeconds);
+
+        if (sessionSeconds % 5 === 0) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopTimer();
+      } else if (sessionActive && currentTab === 'review') {
+        startTimer();
+      }
+    });
+
+    function recordDailyStudy() {
+      const today = getTodayKey();
+      const yesterday = getYesterdayKey();
+
+      if (!db.stats.dailyLogs[today]) {
+        db.stats.dailyLogs[today] = { reviewed: 0, seconds: 0 };
+      }
+      db.stats.dailyLogs[today].reviewed += 1;
+
+      if (db.stats.lastStudyDate !== today) {
+        if (db.stats.lastStudyDate === yesterday) {
+          db.stats.streak = (db.stats.streak || 0) + 1;
+        } else {
+          db.stats.streak = 1;
+        }
+        db.stats.lastStudyDate = today;
+      }
+    }
+
+    function getActiveStreak() {
+      const today = getTodayKey();
+      const yesterday = getYesterdayKey();
+      if (db.stats.lastStudyDate === today || db.stats.lastStudyDate === yesterday) {
+        return db.stats.streak || 0;
+      }
+      return 0;
+    }
+
+    function renderActivityStrip() {
+      const strip = document.getElementById('activity-strip');
+      const daysAr = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+      const html = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date();
+        d.setDate(d.getDate() - i);
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const log = db.stats.dailyLogs[key] || { reviewed: 0, seconds: 0 };
+        const active = log.reviewed > 0;
+        html.push(`
+          <div class="p-2 rounded-xl border ${active ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-100'}">
+            <div class="text-[10px] text-slate-500 font-semibold">${daysAr[d.getDay()]}</div>
+            <div class="text-xs font-extrabold mt-1 ${active ? 'text-emerald-700' : 'text-slate-300'}">${log.reviewed}</div>
+          </div>
+        `);
+      }
+      strip.innerHTML = html.join('');
+      document.getElementById('total-time-detail').textContent = `الإجمالي: ${formatDurationShort(db.stats.totalSeconds || 0)}`;
+    }
+
+    // ==================== ANKI / SM-2 ENGINE ====================
+    function isCardDue(v) {
+      if (!v.srs || !v.srs.due) return true;
+      return new Date(v.srs.due).getTime() <= Date.now();
+    }
+
+    function getMatchingReviewCards() {
+      const lvl = document.getElementById('rev-level').value;
+      const freq = document.getElementById('rev-freq').value;
+      const cat = document.getElementById('rev-category').value;
+      const cram = document.getElementById('rev-cram-mode').checked;
+
+      return db.vocab.filter(v => {
+        if (lvl !== 'all' && v.level !== lvl) return false;
+        if (freq !== 'all' && v.frequency !== freq) return false;
+        if (cat !== 'all' && v.category !== cat) return false;
+        if (!cram && !isCardDue(v)) return false;
+        return true;
+      }).sort((a, b) => {
+        // Prioritize lapsed/hardest cards first, then oldest due
+        const easeA = a.srs?.ease || 2.5;
+        const easeB = b.srs?.ease || 2.5;
+        if (easeA !== easeB) return easeA - easeB;
+        return new Date(a.srs?.due || 0) - new Date(b.srs?.due || 0);
+      });
+    }
+
+    function updateReviewPreview() {
+      const cards = getMatchingReviewCards();
+      document.getElementById('review-matching-count').textContent = `${cards.length} بطاقة جاهزة`;
+    }
+
+    function computeNextSrs(srs, rating) {
+      // rating: 1=Again, 2=Hard, 3=Good, 4=Easy
+      let { interval = 0, ease = 2.5, reps = 0, lapses = 0 } = srs || {};
+      const now = Date.now();
+      let nextMs = 0;
+      let label = '';
+
+      if (rating === 1) {
+        reps = 0;
+        lapses += 1;
+        interval = 0;
+        ease = Math.max(1.3, ease - 0.2);
+        nextMs = 10 * 60 * 1000; // 10 minutes
+        label = '10 د';
+      } else if (rating === 2) {
+        if (reps === 0) {
+          interval = 1;
+        } else {
+          interval = Math.max(1, Math.round(interval * 1.2));
+        }
+        reps += 1;
+        ease = Math.max(1.3, ease - 0.15);
+        nextMs = interval * 24 * 60 * 60 * 1000;
+        label = interval === 1 ? '1 يوم' : `${interval} أيام`;
+      } else if (rating === 3) {
+        if (reps === 0) interval = 1;
+        else if (reps === 1) interval = 4;
+        else interval = Math.round(interval * ease);
+        reps += 1;
+        nextMs = interval * 24 * 60 * 60 * 1000;
+        label = interval === 1 ? '1 يوم' : `${interval} أيام`;
+      } else if (rating === 4) {
+        if (reps === 0) interval = 4;
+        else interval = Math.round(interval * ease * 1.3);
+        reps += 1;
+        ease = Math.min(3.2, ease + 0.15);
+        nextMs = interval * 24 * 60 * 60 * 1000;
+        label = `${interval} أيام`;
+      }
+
+      return {
+        nextSrs: {
+          interval,
+          ease: Number(ease.toFixed(2)),
+          reps,
+          lapses,
+          state: rating === 1 ? 'learning' : 'review',
+          due: new Date(now + nextMs).toISOString()
+        },
+        label
+      };
+    }
+
+    function startReviewSession() {
+      const cards = getMatchingReviewCards();
+      if (cards.length === 0) {
+        showToast('لا توجد بطاقات مستحقة حالياً! فعّل «تدريب حر» أو استورد مفردات جديدة.');
+        return;
+      }
+      reviewQueue = [...cards];
+      sessionActive = true;
+      sessionSeconds = 0;
+      document.getElementById('rev-session-timer').textContent = '00:00';
+      document.getElementById('review-setup').classList.add('hidden');
+      document.getElementById('review-done').classList.add('hidden');
+      document.getElementById('review-arena').classList.remove('hidden');
+      startTimer();
+      showNextCard();
+    }
+
+    function endReviewSession() {
+      sessionActive = false;
+      stopTimer();
+      reviewQueue = [];
+      currentCard = null;
+      document.getElementById('review-arena').classList.add('hidden');
+      document.getElementById('review-done').classList.add('hidden');
+      document.getElementById('review-setup').classList.remove('hidden');
+      saveDB();
+    }
+
+    function showNextCard() {
+      if (reviewQueue.length === 0) {
+        sessionActive = false;
+        stopTimer();
+        document.getElementById('review-arena').classList.add('hidden');
+        document.getElementById('review-done').classList.remove('hidden');
+        saveDB();
+        return;
+      }
+
+      currentCard = reviewQueue.shift();
+      document.getElementById('arena-remaining').textContent = reviewQueue.length + 1;
+
+      document.getElementById('card-badges').innerHTML = `
+        ${levelBadge(currentCard.level)}
+        ${freqBadge(currentCard.frequency)}
+        <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] de-text">${escapeHtml(currentCard.type)}</span>
+      `;
+      document.getElementById('card-category').textContent = currentCard.category || '';
+      document.getElementById('card-front-word').textContent = currentCard.display_form;
+
+      // Hint setup
+      const hintWrap = document.getElementById('card-hint-wrapper');
+      const hintBtn = document.getElementById('card-hint-btn');
+      const hintText = document.getElementById('card-hint-text');
+      if (currentCard.examples && currentCard.examples.length > 0) {
+        hintWrap.classList.remove('hidden');
+        hintBtn.classList.remove('hidden');
+        hintText.classList.add('hidden');
+        hintText.textContent = `“${currentCard.examples[0].de}”`;
+      } else {
+        hintWrap.classList.add('hidden');
+      }
+
+      // Reset front/back visibility
+      document.getElementById('card-reveal-wrap').classList.remove('hidden');
+      document.getElementById('card-back').classList.add('hidden');
+
+      // Preview next interval labels on buttons
+      [1, 2, 3, 4].forEach(r => {
+        const res = computeNextSrs(currentCard.srs, r);
+        document.getElementById(`lbl-rate-${r}`).textContent = res.label;
+      });
+    }
+
+    function showCardHint() {
+      document.getElementById('card-hint-btn').classList.add('hidden');
+      document.getElementById('card-hint-text').classList.remove('hidden');
+    }
+
+    function revealAnswer() {
+      document.getElementById('card-reveal-wrap').classList.add('hidden');
+      document.getElementById('card-back').classList.remove('hidden');
+      document.getElementById('card-translation').textContent = currentCard.translation_ar;
+
+      const exContainer = document.getElementById('card-examples');
+      if (currentCard.examples && currentCard.examples.length > 0) {
+        exContainer.innerHTML = currentCard.examples.map(ex => `
+          <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1 border border-slate-100">
+            <p dir="ltr" class="text-left de-text text-slate-800 font-medium leading-relaxed break-words">“${escapeHtml(ex.de)}”</p>
+            <p class="text-slate-600 leading-relaxed">${escapeHtml(ex.ar)}</p>
+            ${ex.podcast ? `<p class="text-[10px] text-slate-400">المصدر: ${escapeHtml(ex.podcast)}</p>` : ''}
+          </div>
+        `).join('');
+      } else {
+        exContainer.innerHTML = '';
+      }
+    }
+
+    function rateCard(rating) {
+      if (!currentCard) return;
+      const { nextSrs } = computeNextSrs(currentCard.srs, rating);
+      currentCard.srs = nextSrs;
+
+      // If user clicked "Again", re-insert the card a few slots later in this session
+      if (rating === 1) {
+        const insertIdx = Math.min(2, reviewQueue.length);
+        reviewQueue.splice(insertIdx, 0, currentCard);
+      }
+
+      recordDailyStudy();
+      saveDB();
+      showNextCard();
+    }
+
+    // ==================== IMPORT & DEDUPLICATION ====================
+    function normalizeLemma(str) {
+      return (str || '')
+        .toString()
+        .trim()
+        .toLowerCase()
+        .replace(/^(der|die|das|ein|eine|sich)\s+/i, '')
+        .replace(/\|/g, '')
+        .replace(/\s+/g, ' ');
+    }
+
+    function handleFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('json-paste-area').value = e.target.result;
+        if (!document.getElementById('podcast-title').value) {
+          document.getElementById('podcast-title').value = file.name.replace(/\.(json|txt)$/i, '');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function cleanJsonString(raw) {
+      let text = raw.trim();
+      text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
+      return text;
+    }
+
+    function processImport(silent = false) {
+      const raw = document.getElementById('json-paste-area').value;
+      const title = document.getElementById('podcast-title').value.trim() || `بودكاست #${db.podcasts.length + 1}`;
+
+      if (!raw.trim()) {
+        showImportMessage('الرجاء لصق كود JSON أو رفع ملف أولاً.', 'error');
+        return null;
+      }
+
+      let items;
+      try {
+        items = JSON.parse(cleanJsonString(raw));
+        if (!Array.isArray(items)) throw new Error('يجب أن يكون الملف مصفوفة JSON تبدأ بـ [ وتنتهي بـ ]');
+      } catch (err) {
+        showImportMessage(`خطأ في صيغة JSON: ${err.message}`, 'error');
+        return null;
+      }
+
+      let newAdded = 0;
+      let mergedCount = 0;
+      let skippedInvalid = 0;
+
+      const vocabMap = new Map();
+      db.vocab.forEach(v => vocabMap.set(normalizeLemma(v.lemma), v));
+
+      const nowIso = new Date().toISOString();
+
+      items.forEach(item => {
+        const lemmaNorm = normalizeLemma(item.lemma || item.display_form);
+        if (!lemmaNorm || !item.display_form) {
+          skippedInvalid++;
+          return;
+        }
+
+        const newExample = (item.example_de || '').trim()
+          ? { de: item.example_de.trim(), ar: (item.example_ar || '').trim(), podcast: title }
+          : null;
+
+        if (vocabMap.has(lemmaNorm)) {
+          const existing = vocabMap.get(lemmaNorm);
+          existing.occurrences = (existing.occurrences || 1) + 1;
+          if (newExample) {
+            const existsEx = existing.examples.some(ex => ex.de.toLowerCase() === newExample.de.toLowerCase());
+            if (!existsEx) existing.examples.push(newExample);
+          }
+          mergedCount++;
+        } else {
+          const entry = {
+            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
+            lemma: lemmaNorm,
+            display_form: item.display_form.trim(),
+            type: (item.type || 'Nomen').trim(),
+            category: (item.category || 'عام').trim(),
+            level: (item.level || 'B1').toUpperCase().trim(),
+            frequency: (item.frequency || 'medium').toLowerCase().trim(),
+            translation_ar: (item.translation_ar || '').trim(),
+            examples: newExample ? [newExample] : [],
+            occurrences: 1,
+            dateAdded: nowIso,
+            srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }
+          };
+          db.vocab.unshift(entry);
+          vocabMap.set(lemmaNorm, entry);
+          newAdded++;
+        }
+      });
+
+      db.podcasts.unshift({
+        id: String(Date.now()),
+        title,
+        date: new Date().toLocaleDateString('ar-EG'),
+        totalInFile: items.length,
+        newAdded,
+        merged: mergedCount
+      });
+
+      saveDB();
+      document.getElementById('json-paste-area').value = '';
+      document.getElementById('podcast-title').value = '';
+      document.getElementById('json-file-input').value = '';
+
+      const summaryText = `أُضيفت ${newAdded} مفردة جديدة، وتم دمج ومنع تكرار ${mergedCount} مفردة.`;
+      if (!silent) {
+        showImportMessage(
+          `تمت المعالجة للحلقة «${title}»: <b>${summaryText}</b>` +
+          (skippedInvalid ? ` (تجاوز ${skippedInvalid} غير مكتمل)` : ''),
+          'success'
+        );
+      }
+      showToast(summaryText);
+      return { newAdded, mergedCount };
+    }
+
+    function showImportMessage(html, type) {
+      const box = document.getElementById('import-result');
+      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+      box.classList.add('border');
+      if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+      } else {
+        box.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+      }
+      box.innerHTML = html;
+    }
+
+    // ==================== UI RENDERING ====================
+    function updateStats() {
+      const total = db.vocab.length;
+      const high = db.vocab.filter(v => v.frequency === 'high').length;
+      const dueCount = db.vocab.filter(v => isCardDue(v)).length;
+      const extraExamples = db.vocab.reduce((acc, v) => acc + Math.max(0, (v.examples?.length || 1) - 1), 0);
+      const todayLog = db.stats.dailyLogs[getTodayKey()] || { reviewed: 0, seconds: 0 };
+
+      document.getElementById('nav-count').textContent = total;
+      document.getElementById('nav-due').textContent = dueCount;
+      document.getElementById('hdr-streak').textContent = getActiveStreak();
+      document.getElementById('hdr-time').textContent = formatDurationShort(db.stats.totalSeconds || 0);
+
+      document.getElementById('rev-stat-due').textContent = dueCount;
+      document.getElementById('rev-stat-today').textContent = todayLog.reviewed;
+
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-high').textContent = high;
+      document.getElementById('stat-podcasts').textContent = db.podcasts.length;
+      document.getElementById('stat-examples').textContent = extraExamples;
+    }
+
+    function populateCategories() {
+      const cats = [...new Set(db.vocab.map(v => v.category).filter(Boolean))].sort();
+      ['filter-category', 'rev-category'].forEach(id => {
+        const select = document.getElementById(id);
+        const current = select.value;
+        select.innerHTML = '<option value="all">كل المجالات</option>' +
+          cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (cats.includes(current)) select.value = current;
+      });
+    }
+
+    function freqBadge(freq) {
+      if (freq === 'high') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">مهم وشائع</span>';
+      if (freq === 'medium') return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">متوسط</span>';
+      return '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">نادر</span>';
+    }
+
+    function levelBadge(level) {
+      const colors = {
+        A1: 'bg-sky-100 text-sky-800',
+        A2: 'bg-cyan-100 text-cyan-800',
+        B1: 'bg-indigo-100 text-indigo-800',
+        B2: 'bg-violet-100 text-violet-800',
+        C1: 'bg-fuchsia-100 text-fuchsia-800',
+        C2: 'bg-rose-100 text-rose-800'
+      };
+      const cls = colors[level] || 'bg-slate-100 text-slate-800';
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold de-text ${cls}">${escapeHtml(level)}</span>`;
+    }
+
+    function escapeHtml(str) {
+      return (str || '').toString()
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderBank() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const lvl = document.getElementById('filter-level').value;
+      const freq = document.getElementById('filter-freq').value;
+      const cat = document.getElementById('filter-category').value;
+
+      const filtered = db.vocab.filter(v => {
+        if (lvl !== 'all' && v.level !== lvl) return false;
+        if (freq !== 'all' && v.frequency !== freq) return false;
+        if (cat !== 'all' && v.category !== cat) return false;
+        if (q) {
+          const hay = `${v.lemma} ${v.display_form} ${v.translation_ar} ${v.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('filtered-count').textContent = filtered.length;
+      const list = document.getElementById('vocab-list');
+      const empty = document.getElementById('empty-state');
+
+      if (filtered.length === 0) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      list.innerHTML = filtered.map(v => `
+        <article class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-col justify-between gap-2.5 overflow-hidden">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${levelBadge(v.level)}
+                ${freqBadge(v.frequency)}
+                <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] de-text">${escapeHtml(v.type)}</span>
+                ${v.occurrences > 1 ? `<span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded-md text-[11px] font-bold">×${v.occurrences}</span>` : ''}
+              </div>
+              <span class="text-[11px] text-slate-400 font-semibold">${escapeHtml(v.category)}</span>
+            </div>
+
+            <h3 dir="ltr" class="text-left text-base sm:text-lg font-bold text-slate-900 de-text break-words leading-snug pt-0.5">
+              ${escapeHtml(v.display_form)}
+            </h3>
+
+            <div class="text-indigo-700 font-bold text-sm sm:text-base leading-snug">
+              ${escapeHtml(v.translation_ar)}
+            </div>
+
+            ${v.examples && v.examples.length ? `
+              <div class="pt-2 space-y-2 border-t border-slate-100">
+                ${v.examples.map(ex => `
+                  <div class="bg-slate-50 p-2.5 rounded-xl text-xs space-y-1">
+                    <p dir="ltr" class="text-left de-text text-slate-800 font-medium leading-relaxed break-words">“${escapeHtml(ex.de)}”</p>
+                    <p class="text-slate-600 leading-relaxed">${escapeHtml(ex.ar)}</p>
+                    ${ex.podcast ? `<p class="text-[10px] text-slate-400">المصدر: ${escapeHtml(ex.podcast)}</p>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
+            <span>المراجعة القادمة: ${isCardDue(v) ? '<b class="text-indigo-600">الآن</b>' : new Date(v.srs.due).toLocaleDateString('ar-EG')}</span>
+            <button onclick="deleteWord('${v.id}')" class="text-rose-500 hover:text-rose-700 font-semibold">حذف</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPodcastHistory() {
+      const container = document.getElementById('podcast-history');
+      if (!db.podcasts.length) {
+        container.innerHTML = '<p class="text-slate-400">لم يتم استيراد أي بودكاست بعد.</p>';
+        return;
+      }
+      container.innerHTML = db.podcasts.map(p => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
+          <div>
+            <span class="font-bold text-slate-800">${escapeHtml(p.title)}</span>
+            <span class="text-[11px] text-slate-400 mr-2">${escapeHtml(p.date)}</span>
+          </div>
+          <div class="text-xs flex gap-3">
+            <span class="text-emerald-700 font-bold">+${p.newAdded} جديدة</span>
+            <span class="text-amber-700 font-semibold">${p.merged} مدمجة</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteWord(id) {
+      if (!confirm('هل تريد حذف هذه المفردة من البنك؟')) return;
+      db.vocab = db.vocab.filter(v => v.id !== id);
+      saveDB();
+      showToast('تم حذف المفردة.');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `german-vocab-backup-${getTodayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تحميل النسخة الاحتياطية بنجاح.');
+    }
+
+    function restoreBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.vocab)) throw new Error('ملف غير صالح');
+          db = parsed;
+          saveDB();
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح!');
+        } catch (err) {
+          alert('فشل استعادة الملف: تأكد أنه ملف نسخة احتياطية صالح.');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (!confirm('تحذير: سيتم مسح جميع المفردات وسجل الـ Streak نهائياً. هل أنت متأكد؟')) return;
+      db = { vocab: [], podcasts: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} } };
+      saveDB();
+      showToast('تم تصفير القاعدة بالكامل.');
+    }
+
+    function loadSampleData() {
+      const sample = [
+        {
+          lemma: "auseinandersetzen",
+          display_form: "sich auseinander|setzen mit + Dat",
+          type: "Verb",
+          category: "التعليم والعلم",
+          level: "B2",
+          frequency: "high",
+          translation_ar: "يتعمق في / يتعامل بجدية مع",
+          example_de: "Man muss sich intensiv mit diesem Thema auseinandersetzen.",
+          example_ar: "يجب على المرء أن يتعمق بجدية في هذا الموضوع."
+        },
+        {
+          lemma: "einfluss",
+          display_form: "der Einfluss, die Einflüsse",
+          type: "Nomen",
+          category: "المجتمع والسياسة",
+          level: "B2",
+          frequency: "high",
+          translation_ar: "التأثير / النفوذ",
+          example_de: "Soziale Medien haben einen enormen Einfluss auf Jugendliche.",
+          example_ar: "وسائل التواصل الاجتماعي لها تأثير هائل على الشباب."
+        },
+        {
+          lemma: "nachhaltig",
+          display_form: "nachhaltig",
+          type: "Adjektiv",
+          category: "السفر والطبيعة",
+          level: "B2",
+          frequency: "medium",
+          translation_ar: "مستدام / طويل الأمد",
+          example_de: "Wir brauchen nachhaltige Lösungen für die Zukunft.",
+          example_ar: "نحتاج إلى حلول مستدامة للمستقبل."
+        },
+        {
+          lemma: "voraussetzung",
+          display_form: "die Voraussetzung, die Voraussetzungen",
+          type: "Nomen",
+          category: "العمل والاقتصاد",
+          level: "B2",
+          frequency: "high",
+          translation_ar: "شرط أساسي / متطلب مسبق",
+          example_de: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung für diesen Job.",
+          example_ar: "إتقان اللغة الألمانية شرط أساسي مهم لهذه الوظيفة."
+        }
+      ];
+      document.getElementById('podcast-title').value = 'حلقة تجريبية';
+      document.getElementById('json-paste-area').value = JSON.stringify(sample, null, 2);
+      processImport(true);
+    }
+
+    // Init
+    saveDB();
+    switchTab('review');
+  </script>
+</body>
+</html>
