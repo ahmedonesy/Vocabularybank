@@ -2,74 +2,74 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>بنك المفردات الألماني الذكي</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700&display=swap');
-    body { font-family: 'Cairo', sans-serif; }
+    html, body { font-family: 'Cairo', sans-serif; overflow-x: hidden; max-width: 100vw; }
     .de-text { font-family: 'Inter', sans-serif; direction: ltr; unicode-bidi: embed; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
   <!-- Header -->
-  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-lg">DE</div>
-        <div>
-          <h1 class="text-lg font-bold leading-tight">بنك المفردات الذكي</h1>
-          <p class="text-xs text-slate-400">الإصدار 1.0 • استخراج ومطابقة البودكاست</p>
+  <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 w-full">
+    <div class="max-w-5xl mx-auto px-3 py-3 space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between sm:gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-sm">DE</div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-bold leading-tight truncate">بنك المفردات الذكي</h1>
+          <p class="text-[11px] text-slate-400 truncate">الإصدار 1.1 • استخراج ومطابقة البودكاست</p>
         </div>
       </div>
 
-      <nav class="flex items-center gap-2">
-        <button onclick="switchTab('bank')" id="tab-bank" class="px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition">
-          بنك المفردات (<span id="nav-count">0</span>)
+      <nav class="grid grid-cols-3 gap-1.5 w-full sm:w-auto sm:flex sm:items-center">
+        <button onclick="switchTab('bank')" id="tab-bank" class="px-2 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-600 text-white text-center truncate transition">
+          المفردات (<span id="nav-count">0</span>)
         </button>
-        <button onclick="switchTab('import')" id="tab-import" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-          + استيراد بودكاست
+        <button onclick="switchTab('import')" id="tab-import" class="px-2 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+          + استيراد
         </button>
-        <button onclick="switchTab('backup')" id="tab-backup" class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-          النسخ الاحتياطي
+        <button onclick="switchTab('backup')" id="tab-backup" class="px-2 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+          نسخ احتياطي
         </button>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-6">
+  <main class="max-w-5xl mx-auto px-3 py-4 sm:py-6">
 
     <!-- Stats Summary Bar -->
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-xs text-slate-500 font-semibold">إجمالي المفردات</div>
-        <div id="stat-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] text-slate-500 font-semibold">إجمالي المفردات</div>
+        <div id="stat-total" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-xs text-slate-500 font-semibold">شائعة ومهمة (High)</div>
-        <div id="stat-high" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] text-slate-500 font-semibold">شائعة ومهمة</div>
+        <div id="stat-high" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</div>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-xs text-slate-500 font-semibold">البودكاستات المضافة</div>
-        <div id="stat-podcasts" class="text-2xl font-extrabold text-indigo-600 mt-1">0</div>
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] text-slate-500 font-semibold">البودكاستات</div>
+        <div id="stat-podcasts" class="text-xl font-extrabold text-indigo-600 mt-0.5">0</div>
       </div>
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-        <div class="text-xs text-slate-500 font-semibold">أمثلة مدمجة من التكرار</div>
-        <div id="stat-examples" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+      <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
+        <div class="text-[11px] text-slate-500 font-semibold">أمثلة مدمجة</div>
+        <div id="stat-examples" class="text-xl font-extrabold text-amber-600 mt-0.5">0</div>
       </div>
     </section>
 
     <!-- TAB 1: VOCABULARY BANK -->
-    <section id="view-bank" class="space-y-4">
+    <section id="view-bank" class="space-y-3">
       <!-- Filters -->
-      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
-        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
-          <input id="search-input" type="text" oninput="renderBank()" placeholder="ابحث بالألمانية أو العربية..."
-            class="md:col-span-2 w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
+        <input id="search-input" type="text" oninput="renderBank()" placeholder="ابحث بالألمانية أو العربية..."
+          class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
 
-          <select id="filter-level" onchange="renderBank()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-            <option value="all">كل المستويات (A1–C2)</option>
+        <div class="grid grid-cols-3 gap-2">
+          <select id="filter-level" onchange="renderBank()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
+            <option value="all">كل المستويات</option>
             <option value="A1">A1</option>
             <option value="A2">A2</option>
             <option value="B1">B1</option>
@@ -78,509 +78,39 @@
             <option value="C2">C2</option>
           </select>
 
-          <select id="filter-freq" onchange="renderBank()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-            <option value="all">كل درجات الشيوع</option>
-            <option value="high">مهمة وشائعة (High)</option>
-            <option value="medium">متوسطة (Medium)</option>
-            <option value="low">نادرة (Low)</option>
+          <select id="filter-freq" onchange="renderBank()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
+            <option value="all">كل الشيوع</option>
+            <option value="high">مهم وشائع</option>
+            <option value="medium">متوسط</option>
+            <option value="low">نادر</option>
           </select>
 
-          <select id="filter-category" onchange="renderBank()" class="px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+          <select id="filter-category" onchange="renderBank()" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white w-full">
             <option value="all">كل المجالات</option>
           </select>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-slate-500">
-          <div>النتائج المعروضة: <span id="filtered-count" class="font-bold text-slate-800">0</span></div>
+          <div>النتائج: <span id="filtered-count" class="font-bold text-slate-800">0</span></div>
           <button onclick="loadSampleData()" class="text-indigo-600 hover:underline font-semibold">
-            + إضافة بيانات تجريبية للاختبار
+            + بيانات تجريبية
           </button>
         </div>
       </div>
 
       <!-- Cards Grid -->
-      <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
       <!-- Empty State -->
-      <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-12 text-center">
-        <p class="text-slate-600 font-semibold text-base">لا توجد مفردات مطابقة حالياً</p>
-        <p class="text-slate-400 text-sm mt-1">انتقل إلى تبويب «استيراد بودكاست» لإضافة أول ملف JSON، أو جرّب البيانات التجريبية.</p>
+      <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
+        <p class="text-slate-600 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p>
+        <p class="text-slate-400 text-xs mt-1">انتقل إلى تبويب «+ استيراد» لإضافة أول ملف JSON، أو جرّب البيانات التجريبية.</p>
       </div>
     </section>
 
     <!-- TAB 2: IMPORT JSON -->
     <section id="view-import" class="hidden space-y-4">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">استيراد مفردات بودكاست جديد</h2>
-          <p class="text-sm text-slate-500 mt-1">ارفع ملف JSON الناتج من Gemini أو الصق النص مباشرة. سيقوم النظام بمطابقة كل كلمة عبر الـ <span class="de-text font-semibold">lemma</span> ومنع أي تكرار تلقائياً.</p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">اسم البودكاست / الحلقة (اختياري)</label>
-            <input id="podcast-title" type="text" placeholder="مثال: Easy German Podcast #412"
-              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">رفع ملف JSON مباشرة</label>
-            <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)"
-              class="w-full text-sm text-slate-600 file:ml-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">أو الصق كود الـ JSON هنا:</label>
-          <textarea id="json-paste-area" rows="9" dir="ltr" placeholder='[ { "lemma": "vorschlag", "display_form": "der Vorschlag, die Vorschläge", ... } ]'
-            class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-        </div>
-
-        <div class="flex items-center gap-3">
-          <button onclick="processImport()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm rounded-xl shadow-sm transition">
-            تحليل ومطابقة وإضافة للقاعدة
-          </button>
-          <button onclick="document.getElementById('json-paste-area').value=''" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">
-            مسح النص
-          </button>
-        </div>
-
-        <!-- Import Result Banner -->
-        <div id="import-result" class="hidden p-4 rounded-xl text-sm"></div>
-      </div>
-
-      <!-- Podcasts History -->
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-        <h3 class="text-base font-bold text-slate-900 mb-3">سجل البودكاستات المستوردة</h3>
-        <div id="podcast-history" class="space-y-2 text-sm text-slate-600"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: BACKUP & RESTORE -->
-    <section id="view-backup" class="hidden space-y-4">
-      <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 class="text-lg font-bold text-slate-900">النسخ الاحتياطي وإدارة البيانات</h2>
-        <p class="text-sm text-slate-500">تُحفظ بياناتك محلياً داخل متصفحك بسرعة وأمان. يُنصح بتحميل نسخة احتياطية كل فترة للاحتفاظ بها أو نقلها إلى جهاز آخر.</p>
-
-        <div class="flex flex-wrap gap-3 pt-2">
-          <button onclick="exportBackup()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-xl transition">
-            تحميل نسخة احتياطية كاملة (JSON)
-          </button>
-
-          <label class="px-5 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-sm rounded-xl cursor-pointer transition">
-            استعادة من نسخة احتياطية
-            <input type="file" accept=".json" onchange="restoreBackup(event)" class="hidden" />
-          </label>
-
-          <button onclick="clearAllData()" class="px-5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-sm rounded-xl transition mr-auto">
-            تصفير القاعدة بالكامل
-          </button>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    const STORAGE_KEY = 'german_vocab_bank_v1';
-
-    let db = loadDB();
-
-    function loadDB() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {
-        console.error('Error loading DB:', e);
-      }
-      return {
-        vocab: [],
-        podcasts: [],
-        stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} }
-      };
-    }
-
-    function saveDB() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-      updateStats();
-      populateCategories();
-      renderBank();
-      renderPodcastHistory();
-    }
-
-    function switchTab(tab) {
-      ['bank', 'import', 'backup'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
-          btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-indigo-600 text-white transition';
-        } else {
-          btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
-        }
-      });
-    }
-
-    function normalizeLemma(str) {
-      return (str || '')
-        .toString()
-        .trim()
-        .toLowerCase()
-        .replace(/^(der|die|das|ein|eine|sich)\s+/i, '')
-        .replace(/\|/g, '')
-        .replace(/\s+/g, ' ');
-    }
-
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        document.getElementById('json-paste-area').value = e.target.result;
-        if (!document.getElementById('podcast-title').value) {
-          document.getElementById('podcast-title').value = file.name.replace(/\.(json|txt)$/i, '');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function cleanJsonString(raw) {
-      let text = raw.trim();
-      // Remove markdown code fences if present
-      text = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
-      return text;
-    }
-
-    function processImport() {
-      const raw = document.getElementById('json-paste-area').value;
-      const title = document.getElementById('podcast-title').value.trim() || `بودكاست #${db.podcasts.length + 1}`;
-      const resultBox = document.getElementById('import-result');
-
-      if (!raw.trim()) {
-        showImportMessage('الرجاء لصق كود JSON أو رفع ملف أولاً.', 'error');
-        return;
-      }
-
-      let items;
-      try {
-        items = JSON.parse(cleanJsonString(raw));
-        if (!Array.isArray(items)) throw new Error('يجب أن يكون الملف عبارة عن مصفوفة JSON Array تبدأ بـ [ وتنتهي بـ ]');
-      } catch (err) {
-        showImportMessage(`خطأ في صيغة JSON: ${err.message}`, 'error');
-        return;
-      }
-
-      let newAdded = 0;
-      let mergedCount = 0;
-      let skippedInvalid = 0;
-
-      // Index existing vocab by normalized lemma
-      const vocabMap = new Map();
-      db.vocab.forEach(v => vocabMap.set(normalizeLemma(v.lemma), v));
-
-      const nowIso = new Date().toISOString();
-
-      items.forEach(item => {
-        const lemmaNorm = normalizeLemma(item.lemma || item.display_form);
-        if (!lemmaNorm || !item.display_form) {
-          skippedInvalid++;
-          return;
-        }
-
-        const newExample = (item.example_de || '').trim()
-          ? { de: item.example_de.trim(), ar: (item.example_ar || '').trim(), podcast: title }
-          : null;
-
-        if (vocabMap.has(lemmaNorm)) {
-          const existing = vocabMap.get(lemmaNorm);
-          existing.occurrences = (existing.occurrences || 1) + 1;
-          // Add new example if it does not already exist
-          if (newExample) {
-            const existsEx = existing.examples.some(ex => ex.de.toLowerCase() === newExample.de.toLowerCase());
-            if (!existsEx) {
-              existing.examples.push(newExample);
-            }
-          }
-          mergedCount++;
-        } else {
-          const entry = {
-            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-            lemma: lemmaNorm,
-            display_form: item.display_form.trim(),
-            type: (item.type || 'Nomen').trim(),
-            category: (item.category || 'عام').trim(),
-            level: (item.level || 'B1').toUpperCase().trim(),
-            frequency: (item.frequency || 'medium').toLowerCase().trim(),
-            translation_ar: (item.translation_ar || '').trim(),
-            examples: newExample ? [newExample] : [],
-            occurrences: 1,
-            dateAdded: nowIso,
-            srs: {
-              due: nowIso,
-              interval: 0,
-              ease: 2.5,
-              reps: 0,
-              lapses: 0,
-              state: 'new'
-            }
-          };
-          db.vocab.unshift(entry);
-          vocabMap.set(lemmaNorm, entry);
-          newAdded++;
-        }
-      });
-
-      db.podcasts.unshift({
-        id: String(Date.now()),
-        title,
-        date: new Date().toLocaleDateString('ar-EG'),
-        totalInFile: items.length,
-        newAdded,
-        merged: mergedCount
-      });
-
-      saveDB();
-      document.getElementById('json-paste-area').value = '';
-      document.getElementById('podcast-title').value = '';
-      document.getElementById('json-file-input').value = '';
-
-      showImportMessage(
-        `تمت المعالجة بنجاح للحلقة «${title}»: أُضيفت <b>${newAdded}</b> مفردة جديدة، وتم دمج ومنع تكرار <b>${mergedCount}</b> مفردة موجودة مسبقاً.` +
-        (skippedInvalid ? ` (تم تجاوز ${skippedInvalid} عنصر غير مكتمل)` : ''),
-        'success'
-      );
-    }
-
-    function showImportMessage(html, type) {
-      const box = document.getElementById('import-result');
-      box.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
-      box.classList.add('border');
-      if (type === 'success') {
-        box.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
-      } else {
-        box.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
-      }
-      box.innerHTML = html;
-    }
-
-    function updateStats() {
-      const total = db.vocab.length;
-      const high = db.vocab.filter(v => v.frequency === 'high').length;
-      const extraExamples = db.vocab.reduce((acc, v) => acc + Math.max(0, (v.examples?.length || 1) - 1), 0);
-
-      document.getElementById('nav-count').textContent = total;
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-high').textContent = high;
-      document.getElementById('stat-podcasts').textContent = db.podcasts.length;
-      document.getElementById('stat-examples').textContent = extraExamples;
-    }
-
-    function populateCategories() {
-      const select = document.getElementById('filter-category');
-      const current = select.value;
-      const cats = [...new Set(db.vocab.map(v => v.category).filter(Boolean))].sort();
-      select.innerHTML = '<option value="all">كل المجالات</option>' +
-        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (cats.includes(current)) select.value = current;
-    }
-
-    function freqBadge(freq) {
-      if (freq === 'high') return '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">مهم وشائع</span>';
-      if (freq === 'medium') return '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">متوسط</span>';
-      return '<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-slate-200 text-slate-700">نادر</span>';
-    }
-
-    function levelBadge(level) {
-      const colors = {
-        A1: 'bg-sky-100 text-sky-800',
-        A2: 'bg-cyan-100 text-cyan-800',
-        B1: 'bg-indigo-100 text-indigo-800',
-        B2: 'bg-violet-100 text-violet-800',
-        C1: 'bg-fuchsia-100 text-fuchsia-800',
-        C2: 'bg-rose-100 text-rose-800'
-      };
-      const cls = colors[level] || 'bg-slate-100 text-slate-800';
-      return `<span class="px-2 py-0.5 rounded-full text-xs font-extrabold de-text ${cls}">${escapeHtml(level)}</span>`;
-    }
-
-    function escapeHtml(str) {
-      return (str || '').toString()
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderBank() {
-      const q = document.getElementById('search-input').value.trim().toLowerCase();
-      const lvl = document.getElementById('filter-level').value;
-      const freq = document.getElementById('filter-freq').value;
-      const cat = document.getElementById('filter-category').value;
-
-      const filtered = db.vocab.filter(v => {
-        if (lvl !== 'all' && v.level !== lvl) return false;
-        if (freq !== 'all' && v.frequency !== freq) return false;
-        if (cat !== 'all' && v.category !== cat) return false;
-        if (q) {
-          const hay = `${v.lemma} ${v.display_form} ${v.translation_ar} ${v.category}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById('filtered-count').textContent = filtered.length;
-      const list = document.getElementById('vocab-list');
-      const empty = document.getElementById('empty-state');
-
-      if (filtered.length === 0) {
-        list.innerHTML = '';
-        empty.classList.remove('hidden');
-        return;
-      }
-
-      empty.classList.add('hidden');
-      list.innerHTML = filtered.map(v => `
-        <article class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <h3 class="text-lg font-bold text-slate-900 de-text">${escapeHtml(v.display_form)}</h3>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${levelBadge(v.level)}
-                ${freqBadge(v.frequency)}
-              </div>
-            </div>
-
-            <div class="text-indigo-700 font-bold text-base mt-1">${escapeHtml(v.translation_ar)}</div>
-
-            <div class="flex flex-wrap items-center gap-2 mt-2 text-xs text-slate-500">
-              <span class="px-2 py-0.5 bg-slate-100 rounded-md font-semibold">${escapeHtml(v.category)}</span>
-              <span class="px-2 py-0.5 bg-slate-100 rounded-md de-text">${escapeHtml(v.type)}</span>
-              ${v.occurrences > 1 ? `<span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded-md font-semibold">تكررت ${v.occurrences}×</span>` : ''}
-            </div>
-
-            ${v.examples && v.examples.length ? `
-              <div class="mt-3 space-y-2 border-t border-slate-100 pt-3">
-                ${v.examples.map(ex => `
-                  <div class="bg-slate-50 p-2.5 rounded-xl text-xs space-y-1">
-                    <p class="de-text text-slate-800 font-medium leading-relaxed">“${escapeHtml(ex.de)}”</p>
-                    <p class="text-slate-600">${escapeHtml(ex.ar)}</p>
-                    ${ex.podcast ? `<p class="text-[11px] text-slate-400">المصدر: ${escapeHtml(ex.podcast)}</p>` : ''}
-                  </div>
-                `).join('')}
-              </div>
-            ` : ''}
-          </div>
-
-          <div class="flex justify-end pt-1">
-            <button onclick="deleteWord('${v.id}')" class="text-xs text-rose-500 hover:text-rose-700 font-semibold">حذف</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function renderPodcastHistory() {
-      const container = document.getElementById('podcast-history');
-      if (!db.podcasts.length) {
-        container.innerHTML = '<p class="text-slate-400">لم يتم استيراد أي بودكاست بعد.</p>';
-        return;
-      }
-      container.innerHTML = db.podcasts.map(p => `
-        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-100">
-          <div>
-            <span class="font-bold text-slate-800">${escapeHtml(p.title)}</span>
-            <span class="text-xs text-slate-400 mr-2">${escapeHtml(p.date)}</span>
-          </div>
-          <div class="text-xs flex gap-3">
-            <span class="text-emerald-700 font-bold">+${p.newAdded} جديدة</span>
-            <span class="text-amber-700 font-semibold">${p.merged} مدمجة/مكررة</span>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function deleteWord(id) {
-      if (!confirm('هل تريد حذف هذه المفردة من البنك؟')) return;
-      db.vocab = db.vocab.filter(v => v.id !== id);
-      saveDB();
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `german-vocab-backup-${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function restoreBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed.vocab)) throw new Error('ملف غير صالح');
-          db = parsed;
-          saveDB();
-          alert('تمت استعادة النسخة الاحتياطية بنجاح!');
-        } catch (err) {
-          alert('فشل استعادة الملف: تأكد أنه ملف نسخة احتياطية صالح.');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    function clearAllData() {
-      if (!confirm('تحذير: سيتم مسح جميع المفردات نهائياً. هل أنت متأكد؟')) return;
-      db = { vocab: [], podcasts: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} } };
-      saveDB();
-    }
-
-    function loadSampleData() {
-      const sample = [
-        {
-          lemma: "auseinandersetzen",
-          display_form: "sich auseinander|setzen mit + Dat",
-          type: "Verb",
-          category: "التعليم والعلم",
-          level: "B2",
-          frequency: "high",
-          translation_ar: "يتعمق في / يتعامل بجدية مع",
-          example_de: "Man muss sich intensiv mit diesem Thema auseinandersetzen.",
-          example_ar: "يجب على المرء أن يتعمق بجدية في هذا الموضوع."
-        },
-        {
-          lemma: "einfluss",
-          display_form: "der Einfluss, die Einflüsse",
-          type: "Nomen",
-          category: "المجتمع والسياسة",
-          level: "B2",
-          frequency: "high",
-          translation_ar: "التأثير / النفوذ",
-          example_de: "Soziale Medien haben einen enormen Einfluss auf Jugendliche.",
-          example_ar: "وسائل التواصل الاجتماعي لها تأثير هائل على الشباب."
-        },
-        {
-          lemma: "nachhaltig",
-          display_form: "nachhaltig",
-          type: "Adjektiv",
-          category: "السفر والطبيعة",
-          level: "B2",
-          frequency: "medium",
-          translation_ar: "مستدام / طويل الأمد",
-          example_de: "Wir brauchen nachhaltige Lösungen für die Zukunft.",
-          example_ar: "نحتاج إلى حلول مستدامة للمستقبل."
-        }
-      ];
-      document.getElementById('podcast-title').value = 'حلقة تجريبية';
-      document.getElementById('json-paste-area').value = JSON.stringify(sample, null, 2);
-      switchTab('import');
-      processImport();
-      switchTab('bank');
-    }
-
-    // Initialize UI
-    saveDB();
-  </script>
-</body>
-</html>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">استيراد مفردات بودكاست جديد</h2>
+          <p class="text-
