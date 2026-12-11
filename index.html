@@ -13,11 +13,11 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 min-h-screen pb-10">
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-12">
 
   <!-- Header -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 w-full">
-    <div class="max-w-5xl mx-auto px-3 py-3 space-y-2.5">
+    <div class="max-w-5xl mx-auto px-2.5 sm:px-4 py-3 space-y-2.5">
       <!-- Top Row -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -25,7 +25,7 @@
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-bold leading-tight truncate">بنك المفردات الذكي</h1>
             <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
-              <span>v4.0</span>
+              <span>v5.0</span>
               <span>•</span>
               <span id="cloud-status-badge" class="text-slate-300">محلي (غير مسجل)</span>
             </div>
@@ -45,24 +45,27 @@
           <button id="btn-google-login" onclick="loginWithGoogle()" class="px-2.5 py-1 rounded-full bg-white text-slate-900 hover:bg-slate-100 text-[11px] font-extrabold transition shadow-sm">
             دخول Google
           </button>
-          <button id="btn-google-logout" onclick="logoutFromGoogle()" class="hidden px-2 py-1 rounded-full bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 text-[11px] font-bold transition" title="تسجيل الخروج">
+          <button id="btn-google-logout" onclick="logoutFromGoogle()" class="hidden px-2 py-1 rounded-full bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 text-[11px] font-bold transition">
             خروج
           </button>
         </div>
       </div>
 
-      <!-- Navigation -->
-      <nav class="grid grid-cols-4 gap-1.5 w-full">
-        <button onclick="switchTab('review')" id="tab-review" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition">
+      <!-- Navigation (5 Tabs) -->
+      <nav class="grid grid-cols-5 gap-1 sm:gap-1.5 w-full">
+        <button onclick="switchTab('review')" id="tab-review" class="px-1 py-2 rounded-lg text-[10px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition">
           مراجعة (<span id="nav-due">0</span>)
         </button>
-        <button onclick="switchTab('bank')" id="tab-bank" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+        <button onclick="switchTab('shadow')" id="tab-shadow" class="px-1 py-2 rounded-lg text-[10px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+          🎧 شادونغ
+        </button>
+        <button onclick="switchTab('bank')" id="tab-bank" class="px-1 py-2 rounded-lg text-[10px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
           البنك (<span id="nav-count">0</span>)
         </button>
-        <button onclick="switchTab('import')" id="tab-import" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+        <button onclick="switchTab('import')" id="tab-import" class="px-1 py-2 rounded-lg text-[10px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
           + استيراد
         </button>
-        <button onclick="switchTab('backup')" id="tab-backup" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
+        <button onclick="switchTab('backup')" id="tab-backup" class="px-1 py-2 rounded-lg text-[10px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
           السحابة
         </button>
       </nav>
@@ -231,7 +234,180 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: VOCABULARY BANK ==================== -->
+    <!-- ==================== TAB 2: SHADOWING STUDIO ==================== -->
+    <section id="view-shadow" class="hidden space-y-4">
+      <audio id="shadow-audio-el" preload="auto" class="hidden"></audio>
+
+      <!-- Top Bar: Episode Selector + Add New Button -->
+      <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900">🎧 استوديو الشادونغ (صوت البودكاست الأصلي)</h2>
+            <p class="text-[11px] text-slate-500">قصّ تلقائي بدقة الـ SRT وتكرار ذكي مع مهلة للنطق</p>
+          </div>
+          <button onclick="toggleShadowAddPanel()" id="btn-toggle-shadow-add" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shadow-sm transition">
+            + إضافة حلقة شادونغ
+          </button>
+        </div>
+
+        <!-- Add Episode Form (Collapsible) -->
+        <div id="shadow-add-panel" class="hidden border-t border-slate-100 pt-3 space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الحلقة</label>
+            <input id="sh-title" type="text" placeholder="مثال: Easy German #412 - Shadowing"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <label class="block text-xs font-bold text-slate-800 mb-1">1. ملف الصوت (MP3 / M4A) *</label>
+              <input id="sh-audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="handleShadowAudioSelect(event)"
+                class="w-full text-[11px] text-slate-600 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-indigo-100 file:text-indigo-700" />
+              <div id="sh-audio-status" class="text-[10px] text-slate-400 mt-1">يُحفظ محلياً لتشغيل فوري</div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <label class="block text-xs font-bold text-slate-800 mb-1">2. ملف الترجمة (SRT) للدقة القصوى</label>
+              <input id="sh-srt-file" type="file" accept=".srt,.txt" onchange="handleShadowSrtSelect(event)"
+                class="w-full text-[11px] text-slate-600 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-100 file:text-emerald-700" />
+              <div id="sh-srt-status" class="text-[10px] text-slate-400 mt-1">يطابق أرقام srt_ids بالمللي ثانية</div>
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <label class="block text-xs font-bold text-slate-800 mb-1">3. ملف الجمل (JSON من Gemini)</label>
+              <input id="sh-json-file" type="file" accept=".json,.txt" onchange="handleShadowJsonFileSelect(event)"
+                class="w-full text-[11px] text-slate-600 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-violet-100 file:text-violet-700" />
+              <div class="text-[10px] text-slate-400 mt-1">أو الصقه في المربع أدناه</div>
+            </div>
+          </div>
+
+          <div>
+            <textarea id="sh-json-paste" rows="5" dir="ltr" placeholder='[ { "srt_ids": [42, 43], "start_time": "00:02:15,120", "end_time": "00:02:20,450", "sentence_de": "...", ... } ]'
+              class="w-full p-2.5 rounded-xl border border-slate-300 text-xs font-mono bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="createShadowEpisode()" class="flex-1 sm:flex-none px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition">
+              مطابقة القص وحفظ الحلقة
+            </button>
+            <button onclick="toggleShadowAddPanel(false)" class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl">
+              إلغاء
+            </button>
+          </div>
+        </div>
+
+        <!-- Episodes Picker -->
+        <div id="shadow-episodes-bar" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+          <select id="sh-episode-select" onchange="selectShadowEpisode(this.value)" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold bg-white"></select>
+          <select id="sh-filter-cat" onchange="renderShadowSentences()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+            <option value="all">كل المجالات</option>
+          </select>
+          <button onclick="deleteShadowEpisode()" class="px-3 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold border border-rose-200">
+            حذف الحلقة
+          </button>
+        </div>
+      </div>
+
+      <!-- Missing Audio Warning (when synced to another device) -->
+      <div id="sh-missing-audio-banner" class="hidden bg-amber-50 border border-amber-200 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs text-amber-900">
+          <b>ملف الصوت غير محفوظ على هذا الجهاز:</b> الجمل والتوقيت متزامنة من السحابة، اختر ملف الصوت (MP3/M4A) الخاص بهذه الحلقة لربطه فوراً.
+        </div>
+        <label class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold rounded-xl cursor-pointer shrink-0">
+          ربط ملف الصوت الآن
+          <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="reattachEpisodeAudio(event)" class="hidden" />
+        </label>
+      </div>
+
+      <!-- Active Shadowing Player -->
+      <div id="sh-player-card" class="hidden bg-white rounded-3xl border border-slate-200 shadow-md p-4 sm:p-6 space-y-4">
+        <!-- Meta Row -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="sh-card-badges" class="flex flex-wrap items-center gap-1.5"></div>
+          <div class="flex items-center gap-2 text-xs">
+            <span id="sh-card-index" class="font-bold text-slate-500">1 / 1</span>
+            <button id="sh-btn-mastered" onclick="toggleShadowMastered()" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition">
+              تمييز كمتقنة
+            </button>
+          </div>
+        </div>
+
+        <!-- Playback Status Banner (Smart Shadowing Loop Indicator) -->
+        <div id="sh-status-banner" class="hidden p-3 rounded-2xl text-center text-xs sm:text-sm font-bold transition"></div>
+
+        <!-- Sentence Text Box -->
+        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-100 space-y-3">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <button onclick="toggleShadowHideDe()" id="sh-btn-hide-de" class="text-indigo-600 font-bold hover:underline">إخفاء النص الألماني</button>
+            <button onclick="toggleShadowHideAr()" id="sh-btn-hide-ar" class="text-slate-500 font-bold hover:underline">إخفاء الترجمة</button>
+          </div>
+
+          <p id="sh-sentence-de" dir="ltr" class="text-left text-lg sm:text-2xl font-extrabold text-slate-900 de-text leading-relaxed break-words"></p>
+
+          <p id="sh-sentence-ar" class="text-sm sm:text-base font-bold text-indigo-700 leading-relaxed"></p>
+
+          <div id="sh-focus-box" class="hidden pt-2 border-t border-slate-200/70 space-y-1 text-xs">
+            <div><span class="text-slate-500 font-semibold">التركيب الذهبي:</span> <span id="sh-focus-phrase" dir="ltr" class="de-text font-extrabold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md"></span></div>
+            <p id="sh-usage-note" class="text-slate-600 leading-relaxed"></p>
+          </div>
+        </div>
+
+        <!-- Main Audio Controls -->
+        <div class="grid grid-cols-2 gap-2">
+          <button id="sh-btn-play" onclick="playShadowClip()" class="py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-2xl transition shadow-sm">
+            ▶️ استماع للمقطع
+          </button>
+          <button id="sh-btn-loop" onclick="toggleShadowLoop()" class="py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-2xl transition shadow-sm">
+            🔁 شادونغ ذكي (تشغيل + صمت)
+          </button>
+        </div>
+
+        <!-- Speed & Prev/Next -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-1">
+            <span class="text-[11px] text-slate-500 font-bold ml-1">السرعة:</span>
+            <button onclick="setShadowSpeed(0.75)" data-speed="0.75" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 de-text">0.75x</button>
+            <button onclick="setShadowSpeed(0.85)" data-speed="0.85" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-100 text-slate-700 de-text">0.85x</button>
+            <button onclick="setShadowSpeed(1)" data-speed="1" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white de-text">1.0x</button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button onclick="prevShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">السابقة</button>
+            <button onclick="nextShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">التالية</button>
+          </div>
+        </div>
+
+        <!-- Fine-Tune Trim Controls (±0.2s) -->
+        <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 grid grid-cols-2 gap-2 text-center">
+          <div class="space-y-1">
+            <div class="text-[10px] text-slate-500 font-bold">بداية القص: <span id="sh-start-lbl" class="de-text text-slate-800">00:00.0</span></div>
+            <div class="flex items-center justify-center gap-1.5">
+              <button onclick="adjustShadowTime('start', -0.2)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-[11px] font-bold hover:bg-slate-100 de-text">-0.2s</button>
+              <button onclick="adjustShadowTime('start', 0.2)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-[11px] font-bold hover:bg-slate-100 de-text">+0.2s</button>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="text-[10px] text-slate-500 font-bold">نهاية القص: <span id="sh-end-lbl" class="de-text text-slate-800">00:00.0</span></div>
+            <div class="flex items-center justify-center gap-1.5">
+              <button onclick="adjustShadowTime('end', -0.2)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-[11px] font-bold hover:bg-slate-100 de-text">-0.2s</button>
+              <button onclick="adjustShadowTime('end', 0.2)" class="px-2.5 py-1 bg-white border border-slate-300 rounded-lg text-[11px] font-bold hover:bg-slate-100 de-text">+0.2s</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sentences List -->
+      <div id="sh-sentences-list" class="space-y-2"></div>
+
+      <!-- Empty Shadowing State -->
+      <div id="sh-empty-state" class="bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2">
+        <div class="text-3xl">🎧</div>
+        <p class="text-slate-700 font-bold text-sm">لا توجد حلقات شادونغ مضافة بعد</p>
+        <p class="text-slate-400 text-xs">اضغط «+ إضافة حلقة شادونغ» في الأعلى، وارفع ملف الصوت + الـ SRT + ملف جمل Gemini للبدء فوراً.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: VOCABULARY BANK ==================== -->
     <section id="view-bank" class="hidden space-y-3">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
@@ -297,7 +473,7 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: IMPORT JSON ==================== -->
+    <!-- ==================== TAB 4: IMPORT VOCAB JSON ==================== -->
     <section id="view-import" class="hidden space-y-4">
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
@@ -342,16 +518,15 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: CLOUD & BACKUP ==================== -->
+    <!-- ==================== TAB 5: CLOUD & BACKUP ==================== -->
     <section id="view-backup" class="hidden space-y-4">
-      <!-- Cloud Account Card -->
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-indigo-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h2 class="text-base sm:text-lg font-bold text-slate-900">المزامنة السحابية (Firebase)</h2>
           <span id="cloud-card-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">غير متصل</span>
         </div>
         <p id="cloud-user-info" class="text-xs sm:text-sm text-slate-500">
-          سجّل الدخول بحسابك في جوجل لحفظ جميع مفرداتك وسجل الـ Streak أونلاين للأبد ومزامنتها بين أجهزتك.
+          سجّل الدخول بحسابك في جوجل لحفظ جميع مفرداتك وجمل الشادونغ وسجل الـ Streak أونلاين للأبد ومزامنتها بين أجهزتك.
         </p>
 
         <div class="flex flex-wrap gap-2 pt-1">
@@ -367,10 +542,9 @@
         </div>
       </div>
 
-      <!-- Local File Backup Card -->
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <h2 class="text-base sm:text-lg font-bold text-slate-900">النسخ الاحتياطي اليدوي (ملف JSON)</h2>
-        <p class="text-xs sm:text-sm text-slate-500">يمكنك أيضاً تحميل نسخة ملفية إضافية على جهازك في أي وقت.</p>
+        <p class="text-xs sm:text-sm text-slate-500">يمكنك تحميل نسخة احتياطية إضافية تشمل المفردات وجمل الشادونغ والتوقيت.</p>
 
         <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-1">
           <button onclick="exportBackup()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm rounded-xl text-center transition">
@@ -423,7 +597,6 @@
     let isSyncing = false;
     let lastCloudChunkCount = 0;
 
-    // Exact 8 Grammatical Types
     const VOCAB_TYPES = [
       { key: 'all', label: 'الكل', badgeCls: 'bg-slate-100 text-slate-700' },
       { key: 'Nomen', label: 'أسماء (أداة تعريف)', badgeCls: 'bg-blue-100 text-blue-800' },
@@ -447,6 +620,619 @@
     let sessionSeconds = 0;
     let timerInterval = null;
     let toastTimeout = null;
+
+    // Shadowing State
+    let pendingShadowAudioFile = null;
+    let pendingShadowSrtMap = null;
+    let activeEpisodeId = null;
+    let activeSentenceIdx = 0;
+    let currentAudioUrl = null;
+    let hasActiveAudio = false;
+    let shadowSpeed = 1.0;
+    let shadowHideDe = false;
+    let shadowHideAr = false;
+    let shadowPlayWatcher = null;
+    let shadowLoopActive = false;
+    let shadowPauseTimer = null;
+    let shadowCountdownInterval = null;
+
+    // ==================== INDEXEDDB FOR AUDIO FILES ====================
+    function openAudioDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open('shadowing_audio_store_v1', 1);
+        req.onupgradeneeded = (e) => {
+          const idb = e.target.result;
+          if (!idb.objectStoreNames.contains('audios')) {
+            idb.createObjectStore('audios', { keyPath: 'id' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function saveAudioBlob(episodeId, fileBlob) {
+      const idb = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction('audios', 'readwrite');
+        tx.objectStore('audios').put({ id: episodeId, blob: fileBlob, name: fileBlob.name || 'audio' });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function getAudioBlob(episodeId) {
+      const idb = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction('audios', 'readonly');
+        const req = tx.objectStore('audios').get(episodeId);
+        req.onsuccess = () => resolve(req.result ? req.result.blob : null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function deleteAudioBlob(episodeId) {
+      const idb = await openAudioDB();
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction('audios', 'readwrite');
+        tx.objectStore('audios').delete(episodeId);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // ==================== SRT & TIME PARSING ====================
+    function parseTimeToSeconds(str) {
+      if (typeof str === 'number') return str;
+      const clean = (str || '').toString().trim().replace(',', '.');
+      const parts = clean.split(':').map(Number);
+      if (parts.some(isNaN)) return 0;
+      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      if (parts.length === 2) return parts[0] * 60 + parts[1];
+      return parts[0] || 0;
+    }
+
+    function formatSecDisplay(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const rem = (s % 60).toFixed(1).padStart(4, '0');
+      return hrs > 0
+        ? `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${rem}`
+        : `${String(mins).padStart(2, '0')}:${rem}`;
+    }
+
+    function parseSrtContent(srtText) {
+      const map = new Map();
+      const blocks = srtText.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim().split(/\n\s*\n/);
+      for (const block of blocks) {
+        const lines = block.trim().split('\n');
+        if (lines.length < 2) continue;
+        const idNum = parseInt(lines[0].trim(), 10);
+        const timeLine = lines.find(l => l.includes('-->'));
+        if (!timeLine) continue;
+        const [startStr, endStr] = timeLine.split('-->').map(s => s.trim().split(' ')[0]);
+        const startSec = parseTimeToSeconds(startStr);
+        const endSec = parseTimeToSeconds(endStr);
+        if (!isNaN(idNum) && endSec > startSec) {
+          map.set(idNum, { startSec, endSec });
+        }
+      }
+      return map;
+    }
+
+    // ==================== SHADOWING STUDIO LOGIC ====================
+    function toggleShadowAddPanel(forceState) {
+      const panel = document.getElementById('shadow-add-panel');
+      const show = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !show);
+    }
+
+    function handleShadowAudioSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      pendingShadowAudioFile = file;
+      document.getElementById('sh-audio-status').textContent = `✅ جاهز: ${file.name}`;
+      if (!document.getElementById('sh-title').value.trim()) {
+        document.getElementById('sh-title').value = file.name.replace(/\.[^.]+$/, '');
+      }
+    }
+
+    function handleShadowSrtSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingShadowSrtMap = parseSrtContent(e.target.result);
+        document.getElementById('sh-srt-status').textContent = `✅ تم تحليل ${pendingShadowSrtMap.size} بلوك توقيت بدقة`;
+      };
+      reader.readAsText(file);
+    }
+
+    function handleShadowJsonFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('sh-json-paste').value = e.target.result;
+      };
+      reader.readAsText(file);
+    }
+
+    async function createShadowEpisode() {
+      const title = document.getElementById('sh-title').value.trim() || `حلقة شادونغ #${db.shadowing.length + 1}`;
+      const rawJson = document.getElementById('sh-json-paste').value;
+
+      if (!pendingShadowAudioFile) {
+        showToast('الرجاء اختيار ملف الصوت (MP3 أو M4A) أولاً.');
+        return;
+      }
+      if (!rawJson.trim()) {
+        showToast('الرجاء رفع أو لصق ملف جمل الشادونغ (JSON من Gemini).');
+        return;
+      }
+
+      let items;
+      try {
+        items = JSON.parse(cleanJsonString(rawJson));
+        if (!Array.isArray(items) || items.length === 0) throw new Error('الملف يجب أن يكون مصفوفة جمل JSON');
+      } catch (err) {
+        showToast(`خطأ في صيغة JSON: ${err.message}`);
+        return;
+      }
+
+      let srtVerifiedCount = 0;
+      const sentences = [];
+
+      items.forEach((item, idx) => {
+        const sentenceDe = (item.sentence_de || '').trim();
+        if (!sentenceDe) return;
+
+        let startSec = parseTimeToSeconds(item.start_time);
+        let endSec = parseTimeToSeconds(item.end_time);
+
+        // Zero-Error Lock: verify timestamps directly against uploaded SRT file via srt_ids
+        if (pendingShadowSrtMap && Array.isArray(item.srt_ids) && item.srt_ids.length > 0) {
+          const validBlocks = item.srt_ids.map(id => pendingShadowSrtMap.get(Number(id))).filter(Boolean);
+          if (validBlocks.length > 0) {
+            startSec = validBlocks[0].startSec;
+            endSec = validBlocks[validBlocks.length - 1].endSec;
+            srtVerifiedCount++;
+          }
+        }
+
+        if (endSec <= startSec) endSec = startSec + 4;
+
+        sentences.push({
+          id: `s_${Date.now()}_${idx}`,
+          startSec: Number(startSec.toFixed(3)),
+          endSec: Number(endSec.toFixed(3)),
+          sentence_de: sentenceDe,
+          translation_ar: (item.translation_ar || '').trim(),
+          focus_phrase: (item.focus_phrase || '').trim(),
+          usage_note: (item.usage_note || '').trim(),
+          level: (item.level || 'B2').toUpperCase().trim(),
+          category: (item.category || 'عام').trim(),
+          practiced: 0,
+          mastered: false
+        });
+      });
+
+      if (sentences.length === 0) {
+        showToast('لم يتم العثور على جمل صالحة داخل الملف.');
+        return;
+      }
+
+      const episodeId = `ep_${Date.now()}`;
+      try {
+        await saveAudioBlob(episodeId, pendingShadowAudioFile);
+      } catch (err) {
+        showToast('تعذر حفظ ملف الصوت محلياً: ' + err.message);
+        return;
+      }
+
+      db.shadowing.unshift({
+        id: episodeId,
+        title,
+        date: new Date().toLocaleDateString('ar-EG'),
+        audioName: pendingShadowAudioFile.name,
+        sentences
+      });
+
+      // Reset form
+      pendingShadowAudioFile = null;
+      pendingShadowSrtMap = null;
+      document.getElementById('sh-title').value = '';
+      document.getElementById('sh-audio-file').value = '';
+      document.getElementById('sh-srt-file').value = '';
+      document.getElementById('sh-json-file').value = '';
+      document.getElementById('sh-json-paste').value = '';
+      document.getElementById('sh-audio-status').textContent = 'يُحفظ محلياً لتشغيل فوري';
+      document.getElementById('sh-srt-status').textContent = 'يطابق أرقام srt_ids بالمللي ثانية';
+      toggleShadowAddPanel(false);
+
+      activeEpisodeId = episodeId;
+      activeSentenceIdx = 0;
+      saveDB(true);
+      await loadEpisodeAudio(episodeId);
+
+      showToast(
+        srtVerifiedCount > 0
+          ? `تمت إضافة «${title}» (${sentences.length} جملة — ${srtVerifiedCount} مطابقة بدقة الـ SRT).`
+          : `تمت إضافة «${title}» (${sentences.length} جملة جاهزة للشادونغ).`
+      );
+    }
+
+    function getActiveEpisode() {
+      if (!db.shadowing.length) return null;
+      return db.shadowing.find(e => e.id === activeEpisodeId) || db.shadowing[0];
+    }
+
+    function getFilteredShadowSentences(ep) {
+      if (!ep) return [];
+      const cat = document.getElementById('sh-filter-cat').value;
+      return ep.sentences.filter(s => cat === 'all' || s.category === cat);
+    }
+
+    async function loadEpisodeAudio(episodeId) {
+      stopShadowPlayback();
+      const audioEl = document.getElementById('shadow-audio-el');
+      if (currentAudioUrl) {
+        URL.revokeObjectURL(currentAudioUrl);
+        currentAudioUrl = null;
+      }
+      try {
+        const blob = await getAudioBlob(episodeId);
+        if (blob) {
+          currentAudioUrl = URL.createObjectURL(blob);
+          audioEl.src = currentAudioUrl;
+          audioEl.playbackRate = shadowSpeed;
+          hasActiveAudio = true;
+          document.getElementById('sh-missing-audio-banner').classList.add('hidden');
+        } else {
+          audioEl.removeAttribute('src');
+          hasActiveAudio = false;
+          document.getElementById('sh-missing-audio-banner').classList.remove('hidden');
+        }
+      } catch (err) {
+        hasActiveAudio = false;
+        document.getElementById('sh-missing-audio-banner').classList.remove('hidden');
+      }
+    }
+
+    async function reattachEpisodeAudio(event) {
+      const file = event.target.files[0];
+      const ep = getActiveEpisode();
+      if (!file || !ep) return;
+      await saveAudioBlob(ep.id, file);
+      await loadEpisodeAudio(ep.id);
+      showToast('تم ربط ملف الصوت بالحلقة بنجاح!');
+    }
+
+    async function selectShadowEpisode(epId) {
+      stopShadowPlayback();
+      activeEpisodeId = epId;
+      activeSentenceIdx = 0;
+      renderShadowUI();
+      await loadEpisodeAudio(epId);
+    }
+
+    async function deleteShadowEpisode() {
+      const ep = getActiveEpisode();
+      if (!ep) return;
+      if (!confirm(`هل تريد حذف حلقة «${ep.title}» وجميع جملها؟`)) return;
+      stopShadowPlayback();
+      await deleteAudioBlob(ep.id);
+      db.shadowing = db.shadowing.filter(e => e.id !== ep.id);
+      activeEpisodeId = db.shadowing[0]?.id || null;
+      activeSentenceIdx = 0;
+      saveDB(true);
+      if (activeEpisodeId) await loadEpisodeAudio(activeEpisodeId);
+      showToast('تم حذف الحلقة.');
+    }
+
+    function renderShadowUI() {
+      const bar = document.getElementById('shadow-episodes-bar');
+      const player = document.getElementById('sh-player-card');
+      const empty = document.getElementById('sh-empty-state');
+      const list = document.getElementById('sh-sentences-list');
+
+      if (!db.shadowing.length) {
+        bar.classList.add('hidden');
+        player.classList.add('hidden');
+        document.getElementById('sh-missing-audio-banner').classList.add('hidden');
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+
+      empty.classList.add('hidden');
+      bar.classList.remove('hidden');
+
+      const ep = getActiveEpisode();
+      activeEpisodeId = ep.id;
+
+      const epSelect = document.getElementById('sh-episode-select');
+      epSelect.innerHTML = db.shadowing.map(e =>
+        `<option value="${e.id}" ${e.id === ep.id ? 'selected' : ''}>${escapeHtml(e.title)} (${e.sentences.length})</option>`
+      ).join('');
+
+      const catSelect = document.getElementById('sh-filter-cat');
+      const prevCat = catSelect.value;
+      const cats = [...new Set(ep.sentences.map(s => s.category).filter(Boolean))].sort();
+      catSelect.innerHTML = '<option value="all">كل المجالات</option>' +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (cats.includes(prevCat)) catSelect.value = prevCat;
+
+      renderShadowSentences();
+    }
+
+    function renderShadowSentences() {
+      const ep = getActiveEpisode();
+      const player = document.getElementById('sh-player-card');
+      const list = document.getElementById('sh-sentences-list');
+      if (!ep) return;
+
+      const filtered = getFilteredShadowSentences(ep);
+      if (filtered.length === 0) {
+        player.classList.add('hidden');
+        list.innerHTML = '<div class="bg-white p-6 rounded-2xl text-center text-xs text-slate-400">لا توجد جمل ضمن هذا الفلتر.</div>';
+        return;
+      }
+
+      if (activeSentenceIdx >= filtered.length) activeSentenceIdx = 0;
+      const s = filtered[activeSentenceIdx];
+
+      player.classList.remove('hidden');
+      document.getElementById('sh-card-index').textContent = `${activeSentenceIdx + 1} / ${filtered.length}`;
+      document.getElementById('sh-card-badges').innerHTML = `
+        ${levelBadge(s.level)}
+        <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md text-[11px] font-bold">${escapeHtml(s.category)}</span>
+        <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded-md text-[11px] font-bold">🔁 ×${s.practiced || 0}</span>
+      `;
+
+      const mBtn = document.getElementById('sh-btn-mastered');
+      if (s.mastered) {
+        mBtn.textContent = '✅ متقنة';
+        mBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-emerald-100 text-emerald-800 border-emerald-200';
+      } else {
+        mBtn.textContent = 'تمييز كمتقنة';
+        mBtn.className = 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-white text-slate-600 border-slate-200 hover:bg-slate-50';
+      }
+
+      const deEl = document.getElementById('sh-sentence-de');
+      const arEl = document.getElementById('sh-sentence-ar');
+      deEl.textContent = s.sentence_de;
+      arEl.textContent = s.translation_ar;
+      deEl.classList.toggle('blur-md', shadowHideDe);
+      deEl.classList.toggle('select-none', shadowHideDe);
+      arEl.classList.toggle('hidden', shadowHideAr);
+
+      document.getElementById('sh-btn-hide-de').textContent = shadowHideDe ? 'إظهار النص الألماني' : 'إخفاء النص الألماني';
+      document.getElementById('sh-btn-hide-ar').textContent = shadowHideAr ? 'إظهار الترجمة' : 'إخفاء الترجمة';
+
+      const focusBox = document.getElementById('sh-focus-box');
+      if (s.focus_phrase || s.usage_note) {
+        focusBox.classList.remove('hidden');
+        document.getElementById('sh-focus-phrase').textContent = s.focus_phrase || '—';
+        document.getElementById('sh-usage-note').textContent = s.usage_note || '';
+      } else {
+        focusBox.classList.add('hidden');
+      }
+
+      document.getElementById('sh-start-lbl').textContent = formatSecDisplay(s.startSec);
+      document.getElementById('sh-end-lbl').textContent = formatSecDisplay(s.endSec);
+
+      // Render sentences list
+      list.innerHTML = filtered.map((item, idx) => {
+        const isCurrent = idx === activeSentenceIdx;
+        return `
+          <button onclick="selectShadowSentence(${idx})"
+            class="w-full text-right p-3 rounded-2xl border transition flex items-start justify-between gap-2 ${
+              isCurrent ? 'bg-indigo-50 border-indigo-400 shadow-sm' : 'bg-white border-slate-200 hover:bg-slate-50'
+            }">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+                <span class="font-extrabold text-slate-600">#${idx + 1}</span>
+                <span class="de-text">${formatSecDisplay(item.startSec)} – ${formatSecDisplay(item.endSec)}</span>
+                ${item.mastered ? '<span class="text-emerald-600 font-bold">✅ متقنة</span>' : ''}
+              </div>
+              <p dir="ltr" class="text-left de-text text-xs sm:text-sm font-bold text-slate-800 truncate">${escapeHtml(item.sentence_de)}</p>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(item.translation_ar)}</p>
+            </div>
+            <span class="shrink-0 text-xs font-bold text-indigo-600 mt-1">${isCurrent ? '🎧' : '▶️'}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectShadowSentence(idx) {
+      stopShadowPlayback();
+      activeSentenceIdx = idx;
+      renderShadowSentences();
+      if (hasActiveAudio) playShadowClip();
+    }
+
+    function prevShadowSentence() {
+      const ep = getActiveEpisode();
+      const filtered = getFilteredShadowSentences(ep);
+      if (!filtered.length) return;
+      stopShadowPlayback();
+      activeSentenceIdx = (activeSentenceIdx - 1 + filtered.length) % filtered.length;
+      renderShadowSentences();
+    }
+
+    function nextShadowSentence() {
+      const ep = getActiveEpisode();
+      const filtered = getFilteredShadowSentences(ep);
+      if (!filtered.length) return;
+      stopShadowPlayback();
+      activeSentenceIdx = (activeSentenceIdx + 1) % filtered.length;
+      renderShadowSentences();
+    }
+
+    function setShadowStatus(text, tone) {
+      const banner = document.getElementById('sh-status-banner');
+      if (!text) {
+        banner.classList.add('hidden');
+        return;
+      }
+      banner.classList.remove('hidden', 'bg-indigo-50', 'text-indigo-800', 'bg-emerald-50', 'text-emerald-800');
+      if (tone === 'listen') banner.classList.add('bg-indigo-50', 'text-indigo-800');
+      else banner.classList.add('bg-emerald-50', 'text-emerald-800');
+      banner.textContent = text;
+    }
+
+    function stopShadowPlayback() {
+      shadowLoopActive = false;
+      clearInterval(shadowPlayWatcher);
+      shadowPlayWatcher = null;
+      clearTimeout(shadowPauseTimer);
+      shadowPauseTimer = null;
+      clearInterval(shadowCountdownInterval);
+      shadowCountdownInterval = null;
+
+      const audioEl = document.getElementById('shadow-audio-el');
+      if (audioEl) audioEl.pause();
+
+      const loopBtn = document.getElementById('sh-btn-loop');
+      if (loopBtn) {
+        loopBtn.textContent = '🔁 شادونغ ذكي (تشغيل + صمت)';
+        loopBtn.className = 'py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-2xl transition shadow-sm';
+      }
+      setShadowStatus(null);
+    }
+
+    function playCurrentSnippet(onFinished) {
+      if (!hasActiveAudio) {
+        showToast('الرجاء ربط ملف الصوت للحلقة أولاً.');
+        stopShadowPlayback();
+        return;
+      }
+      const ep = getActiveEpisode();
+      const filtered = getFilteredShadowSentences(ep);
+      const s = filtered[activeSentenceIdx];
+      if (!s) return;
+
+      const audioEl = document.getElementById('shadow-audio-el');
+      clearInterval(shadowPlayWatcher);
+      audioEl.pause();
+      audioEl.currentTime = s.startSec;
+      audioEl.playbackRate = shadowSpeed;
+
+      setShadowStatus('🎧 استمع جيداً للإيقاع والنطق...', 'listen');
+
+      audioEl.play().catch(err => {
+        showToast('تعذر تشغيل الصوت: اضغط مرة أخرى للسماح بالتشغيل.');
+        stopShadowPlayback();
+      });
+
+      shadowPlayWatcher = setInterval(() => {
+        if (audioEl.currentTime >= s.endSec || audioEl.ended) {
+          clearInterval(shadowPlayWatcher);
+          shadowPlayWatcher = null;
+          audioEl.pause();
+          s.practiced = (s.practiced || 0) + 1;
+          recordDailyStudy();
+          saveDB(true);
+          if (onFinished) onFinished(s);
+          else setShadowStatus(null);
+        }
+      }, 30);
+    }
+
+    function playShadowClip() {
+      stopShadowPlayback();
+      playCurrentSnippet();
+    }
+
+    function toggleShadowLoop() {
+      if (shadowLoopActive) {
+        stopShadowPlayback();
+        return;
+      }
+      if (!hasActiveAudio) {
+        showToast('الرجاء ربط ملف الصوت للحلقة أولاً.');
+        return;
+      }
+
+      shadowLoopActive = true;
+      const loopBtn = document.getElementById('sh-btn-loop');
+      loopBtn.textContent = '⏹️ إيقاف الشادونغ';
+      loopBtn.className = 'py-3 bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs sm:text-sm rounded-2xl transition shadow-sm';
+
+      const runCycle = () => {
+        if (!shadowLoopActive) return;
+        playCurrentSnippet((s) => {
+          if (!shadowLoopActive) return;
+          const clipDur = Math.max(1.5, (s.endSec - s.startSec) / shadowSpeed);
+          const pauseDur = clipDur + 0.8;
+          let rem = pauseDur;
+          setShadowStatus(`🗣️ دورك الآن! كرّر الجملة بصوتك (${rem.toFixed(1)} ث)`, 'speak');
+
+          clearInterval(shadowCountdownInterval);
+          shadowCountdownInterval = setInterval(() => {
+            rem = Math.max(0, rem - 0.1);
+            if (shadowLoopActive) {
+              setShadowStatus(`🗣️ دورك الآن! كرّر الجملة بصوتك (${rem.toFixed(1)} ث)`, 'speak');
+            }
+          }, 100);
+
+          shadowPauseTimer = setTimeout(() => {
+            clearInterval(shadowCountdownInterval);
+            if (shadowLoopActive) runCycle();
+          }, pauseDur * 1000);
+        });
+      };
+
+      runCycle();
+    }
+
+    function setShadowSpeed(rate) {
+      shadowSpeed = rate;
+      const audioEl = document.getElementById('shadow-audio-el');
+      if (audioEl) audioEl.playbackRate = rate;
+      document.querySelectorAll('.sh-speed-btn').forEach(btn => {
+        const active = Number(btn.dataset.speed) === rate;
+        btn.className = `sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold de-text ${
+          active ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700'
+        }`;
+      });
+    }
+
+    function adjustShadowTime(which, delta) {
+      const ep = getActiveEpisode();
+      const filtered = getFilteredShadowSentences(ep);
+      const s = filtered[activeSentenceIdx];
+      if (!s) return;
+
+      if (which === 'start') {
+        s.startSec = Number(Math.max(0, Math.min(s.endSec - 0.4, s.startSec + delta)).toFixed(2));
+      } else {
+        s.endSec = Number(Math.max(s.startSec + 0.4, s.endSec + delta).toFixed(2));
+      }
+      saveDB(true);
+      if (hasActiveAudio) playShadowClip();
+    }
+
+    function toggleShadowHideDe() {
+      shadowHideDe = !shadowHideDe;
+      renderShadowSentences();
+    }
+
+    function toggleShadowHideAr() {
+      shadowHideAr = !shadowHideAr;
+      renderShadowSentences();
+    }
+
+    function toggleShadowMastered() {
+      const ep = getActiveEpisode();
+      const filtered = getFilteredShadowSentences(ep);
+      const s = filtered[activeSentenceIdx];
+      if (!s) return;
+      s.mastered = !s.mastered;
+      saveDB(true);
+    }
 
     // ==================== CLOUD AUTH & SYNC ====================
     function setCloudStatus(text, tone = 'neutral') {
@@ -479,9 +1265,9 @@
 
       const info = document.getElementById('cloud-user-info');
       if (loggedIn) {
-        info.innerHTML = `متصل بحسابك: <b class="de-text text-slate-800">${escapeHtml(user.email || user.displayName)}</b>. يتم حفظ ومزامنة جميع المفردات وسجل الـ Streak تلقائياً.`;
+        info.innerHTML = `متصل بحسابك: <b class="de-text text-slate-800">${escapeHtml(user.email || user.displayName)}</b>. يتم حفظ ومزامنة جميع المفردات وجمل الشادونغ وسجل الـ Streak تلقائياً.`;
       } else {
-        info.textContent = 'سجّل الدخول بحسابك في جوجل لحفظ جميع مفرداتك وسجل الـ Streak أونلاين للأبد ومزامنتها بين أجهزتك.';
+        info.textContent = 'سجّل الدخول بحسابك في جوجل لحفظ جميع مفرداتك وجمل الشادونغ وسجل الـ Streak أونلاين للأبد ومزامنتها بين أجهزتك.';
         setCloudStatus('محلي (غير مسجل)', 'neutral');
       }
     }
@@ -537,13 +1323,18 @@
           updatedAt: new Date().toISOString()
         }));
 
+        const shadowRef = doc(firestore, 'users', uid, 'app', 'shadowing');
+        batch.set(shadowRef, sanitizeForFirestore({
+          episodes: db.shadowing || [],
+          updatedAt: new Date().toISOString()
+        }));
+
         for (let i = 0; i < totalChunks; i++) {
           const slice = db.vocab.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
           const chunkRef = doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${i}`);
           batch.set(chunkRef, sanitizeForFirestore({ index: i, items: slice }));
         }
 
-        // Delete any extra old chunks if vocab shrunk
         for (let j = totalChunks; j < lastCloudChunkCount; j++) {
           const oldRef = doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${j}`);
           batch.delete(oldRef);
@@ -566,24 +1357,22 @@
       setCloudStatus('⏳ جاري الجلب...', 'warn');
       try {
         const uid = user.uid;
-        const metaRef = doc(firestore, 'users', uid, 'app', 'meta');
-        const metaSnap = await getDoc(metaRef);
+        const metaSnap = await getDoc(doc(firestore, 'users', uid, 'app', 'meta'));
+        const shadowSnap = await getDoc(doc(firestore, 'users', uid, 'app', 'shadowing'));
         const chunksSnap = await getDocs(collection(firestore, 'users', uid, 'vocab_chunks'));
 
         lastCloudChunkCount = chunksSnap.size;
         const chunkList = [];
         chunksSnap.forEach(d => {
           const data = d.data();
-          if (Array.isArray(data.items)) {
-            chunkList.push({ index: data.index || 0, items: data.items });
-          }
+          if (Array.isArray(data.items)) chunkList.push({ index: data.index || 0, items: data.items });
         });
         chunkList.sort((a, b) => a.index - b.index);
         const cloudVocab = chunkList.flatMap(c => c.items);
+        const cloudShadowing = shadowSnap.exists() && Array.isArray(shadowSnap.data().episodes) ? shadowSnap.data().episodes : [];
 
-        if (!metaSnap.exists() && cloudVocab.length === 0) {
-          // First time ever on cloud -> push local data up immediately
-          if (db.vocab.length > 0 || db.podcasts.length > 0 || (db.stats.totalSeconds || 0) > 0) {
+        if (!metaSnap.exists() && cloudVocab.length === 0 && cloudShadowing.length === 0) {
+          if (db.vocab.length > 0 || db.shadowing.length > 0 || (db.stats.totalSeconds || 0) > 0) {
             await syncToCloud(false);
             showToast('تم رفع بياناتك المحلية إلى السحابة بنجاح!');
           } else {
@@ -596,7 +1385,7 @@
         const cloudPodcasts = Array.isArray(cloudMeta.podcasts) ? cloudMeta.podcasts : [];
         const cloudStats = cloudMeta.stats || { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} };
 
-        // Smart merge: Cloud + Local without losing anything
+        // Merge vocab
         const mergedMap = new Map();
         let localAddedNew = false;
 
@@ -613,35 +1402,36 @@
             localAddedNew = true;
           } else {
             const cv = mergedMap.get(key);
-            // Keep more progressed SRS state
-            if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) {
-              cv.srs = lv.srs;
-              localAddedNew = true;
-            }
-            // Merge unique examples
+            if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) { cv.srs = lv.srs; localAddedNew = true; }
             (lv.examples || []).forEach(ex => {
               if (!cv.examples.some(cex => cex.de.toLowerCase() === ex.de.toLowerCase())) {
-                cv.examples.push(ex);
-                localAddedNew = true;
+                cv.examples.push(ex); localAddedNew = true;
               }
             });
           }
         });
 
-        // Merge podcasts
+        // Merge shadowing episodes
+        const shadowMap = new Map();
+        cloudShadowing.forEach(ep => shadowMap.set(ep.id, ep));
+        (db.shadowing || []).forEach(ep => {
+          if (!shadowMap.has(ep.id)) {
+            shadowMap.set(ep.id, ep);
+            localAddedNew = true;
+          }
+        });
+
+        // Merge podcasts & stats
         const podMap = new Map();
         [...cloudPodcasts, ...db.podcasts].forEach(p => {
           const pk = `${p.title}__${p.date}`;
           if (!podMap.has(pk)) podMap.set(pk, p);
         });
 
-        // Merge stats
         const mergedLogs = { ...(cloudStats.dailyLogs || {}) };
         Object.entries(db.stats.dailyLogs || {}).forEach(([day, log]) => {
-          if (!mergedLogs[day]) {
-            mergedLogs[day] = log;
-            localAddedNew = true;
-          } else {
+          if (!mergedLogs[day]) { mergedLogs[day] = log; localAddedNew = true; }
+          else {
             mergedLogs[day] = {
               reviewed: Math.max(mergedLogs[day].reviewed || 0, log.reviewed || 0),
               seconds: Math.max(mergedLogs[day].seconds || 0, log.seconds || 0)
@@ -649,12 +1439,12 @@
           }
         });
 
-        const latestStudyDate = [cloudStats.lastStudyDate, db.stats.lastStudyDate]
-          .filter(Boolean).sort().pop() || null;
+        const latestStudyDate = [cloudStats.lastStudyDate, db.stats.lastStudyDate].filter(Boolean).sort().pop() || null;
 
         db = {
           vocab: Array.from(mergedMap.values()),
           podcasts: Array.from(podMap.values()),
+          shadowing: Array.from(shadowMap.values()),
           stats: {
             streak: Math.max(cloudStats.streak || 0, db.stats.streak || 0),
             lastStudyDate: latestStudyDate,
@@ -665,13 +1455,13 @@
 
         saveLocalOnly();
         renderAllUI();
-
-        if (localAddedNew) {
-          await syncToCloud(false);
-        } else {
-          setCloudStatus('☁️ محفوظ أونلاين', 'ok');
+        if (db.shadowing.length > 0 && currentTab === 'shadow') {
+          await loadEpisodeAudio(getActiveEpisode().id);
         }
-        showToast(`تمت المزامنة: ${db.vocab.length} مفردة جاهزة.`);
+
+        if (localAddedNew) await syncToCloud(false);
+        else setCloudStatus('☁️ محفوظ أونلاين', 'ok');
+        showToast(`تمت المزامنة: ${db.vocab.length} مفردة و ${db.shadowing.length} حلقة شادونغ.`);
       } catch (err) {
         console.error('Load from cloud error:', err);
         setCloudStatus('⚠️ خطأ مزامنة', 'err');
@@ -682,16 +1472,11 @@
     onAuthStateChanged(auth, async (user) => {
       currentUser = user;
       updateAuthUI(user);
-      if (user) {
-        await loadFromCloudAndMerge(user);
-      }
+      if (user) await loadFromCloudAndMerge(user);
     });
 
     function forceCloudSync() {
-      if (!currentUser) {
-        loginWithGoogle();
-        return;
-      }
+      if (!currentUser) { loginWithGoogle(); return; }
       syncToCloud(true);
     }
 
@@ -732,6 +1517,7 @@
       const fallback = {
         vocab: [],
         podcasts: [],
+        shadowing: [],
         stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} }
       };
       try {
@@ -740,6 +1526,7 @@
           const parsed = JSON.parse(raw);
           parsed.vocab = Array.isArray(parsed.vocab) ? parsed.vocab : [];
           parsed.podcasts = Array.isArray(parsed.podcasts) ? parsed.podcasts : [];
+          parsed.shadowing = Array.isArray(parsed.shadowing) ? parsed.shadowing : [];
           parsed.stats = parsed.stats || fallback.stats;
           parsed.stats.dailyLogs = parsed.stats.dailyLogs || {};
           parsed.stats.totalSeconds = parsed.stats.totalSeconds || 0;
@@ -749,9 +1536,7 @@
           });
           return parsed;
         }
-      } catch (e) {
-        console.error('Error loading DB:', e);
-      }
+      } catch (e) { console.error('Error loading DB:', e); }
       return fallback;
     }
 
@@ -767,6 +1552,7 @@
       renderPodcastHistory();
       updateReviewPreview();
       renderActivityStrip();
+      renderShadowUI();
     }
 
     function saveDB(triggerCloud = true) {
@@ -785,15 +1571,8 @@
 
     // ==================== GERMAN TTS ====================
     function speakGerman(rawText) {
-      if (!('speechSynthesis' in window)) {
-        showToast('متصفحك لا يدعم النطق الصوتي.');
-        return;
-      }
-      const clean = (rawText || '')
-        .replace(/\|/g, '')
-        .replace(/\+\s*(Akk|Dat|Gen|Nebensatz)/gi, '')
-        .replace(/\(.*?\)/g, '')
-        .trim();
+      if (!('speechSynthesis' in window)) { showToast('متصفحك لا يدعم النطق الصوتي.'); return; }
+      const clean = (rawText || '').replace(/\|/g, '').replace(/\+\s*(Akk|Dat|Gen|Nebensatz)/gi, '').replace(/\(.*?\)/g, '').trim();
       if (!clean) return;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(clean);
@@ -807,17 +1586,23 @@
     function speakWordById(id) { const item = db.vocab.find(v => v.id === id); if (item) speakGerman(item.display_form); }
     function speakExampleById(id, idx) { const item = db.vocab.find(v => v.id === id); if (item?.examples?.[idx]) speakGerman(item.examples[idx].de); }
 
-    function switchTab(tab) {
+    async function switchTab(tab) {
       currentTab = tab;
       if (tab !== 'review' && sessionActive) stopTimer();
       else if (tab === 'review' && sessionActive) startTimer();
 
-      ['review', 'bank', 'import', 'backup'].forEach(t => {
+      if (tab !== 'shadow') stopShadowPlayback();
+      else if (db.shadowing.length > 0 && !currentAudioUrl) {
+        const ep = getActiveEpisode();
+        if (ep) await loadEpisodeAudio(ep.id);
+      }
+
+      ['review', 'shadow', 'bank', 'import', 'backup'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         btn.className = (t === tab)
-          ? 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition'
-          : 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition';
+          ? 'px-1 py-2 rounded-lg text-[10px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition'
+          : 'px-1 py-2 rounded-lg text-[10px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition';
       });
     }
 
@@ -861,7 +1646,7 @@
     }
 
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) stopTimer();
+      if (document.hidden) { stopTimer(); stopShadowPlayback(); }
       else if (sessionActive && currentTab === 'review') startTimer();
     });
 
@@ -1083,7 +1868,7 @@
       showNextCard();
     }
 
-    // ==================== IMPORT & DEDUPLICATION ====================
+    // ==================== IMPORT VOCAB ====================
     function normalizeLemma(str) {
       return (str || '').toString().trim().toLowerCase()
         .replace(/^(der|die|das|ein|eine|sich)\s+/i, '')
@@ -1403,6 +2188,7 @@
           const parsed = JSON.parse(e.target.result);
           if (!Array.isArray(parsed.vocab)) throw new Error('ملف غير صالح');
           db = parsed;
+          db.shadowing = Array.isArray(db.shadowing) ? db.shadowing : [];
           db.vocab.forEach(v => v.type = normalizeType(v.type, v.display_form));
           saveDB(true);
           showToast('تمت استعادة النسخة الاحتياطية ومزامنتها بنجاح!');
@@ -1414,8 +2200,9 @@
     }
 
     function clearAllData() {
-      if (!confirm('تحذير: سيتم مسح جميع المفردات وسجل الـ Streak محلياً وسحابياً. هل أنت متأكد؟')) return;
-      db = { vocab: [], podcasts: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} } };
+      if (!confirm('تحذير: سيتم مسح جميع المفردات وحلقات الشادونغ وسجل الـ Streak محلياً وسحابياً. هل أنت متأكد؟')) return;
+      stopShadowPlayback();
+      db = { vocab: [], podcasts: [], shadowing: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} } };
       saveDB(true);
       showToast('تم تصفير القاعدة بالكامل.');
     }
@@ -1516,31 +2303,21 @@
       processImport(true);
     }
 
-    // Expose functions to HTML inline handlers
+    // Expose all handlers to window
     Object.assign(window, {
-      loginWithGoogle,
-      logoutFromGoogle,
-      forceCloudSync,
+      loginWithGoogle, logoutFromGoogle, forceCloudSync,
       switchTab,
-      updateReviewPreview,
-      startReviewSession,
-      endReviewSession,
-      speakCurrentWord,
-      showCardHint,
-      speakCurrentExample,
-      revealAnswer,
-      rateCard,
-      renderBank,
-      selectBankType,
-      loadSampleData,
-      speakWordById,
-      speakExampleById,
-      deleteWord,
-      handleFileUpload,
-      processImport,
-      exportBackup,
-      restoreBackup,
-      clearAllData
+      updateReviewPreview, startReviewSession, endReviewSession,
+      speakCurrentWord, showCardHint, speakCurrentExample, revealAnswer, rateCard,
+      toggleShadowAddPanel, handleShadowAudioSelect, handleShadowSrtSelect, handleShadowJsonFileSelect,
+      createShadowEpisode, selectShadowEpisode, deleteShadowEpisode, reattachEpisodeAudio,
+      renderShadowSentences, selectShadowSentence,
+      playShadowClip, toggleShadowLoop, stopShadowPlayback,
+      setShadowSpeed, adjustShadowTime, toggleShadowHideDe, toggleShadowHideAr, toggleShadowMastered,
+      prevShadowSentence, nextShadowSentence,
+      renderBank, selectBankType, loadSampleData, speakWordById, speakExampleById, deleteWord,
+      handleFileUpload, processImport,
+      exportBackup, restoreBackup, clearAllData
     });
 
     // Init
