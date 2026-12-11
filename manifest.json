@@ -1,0 +1,21 @@
+{
+  "name": "بنك المفردات الألماني الذكي",
+  "short_name": "مفرداتي DE",
+  "description": "بنك مفردات ألماني ذكي مع Anki واستوديو شادونغ",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F172A",
+  "theme_color": "#0F172A",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
