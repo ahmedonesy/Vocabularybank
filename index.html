@@ -18,27 +18,40 @@
   <!-- Header -->
   <header class="bg-slate-900 text-white shadow-md sticky top-0 z-30 w-full">
     <div class="max-w-5xl mx-auto px-3 py-3 space-y-2.5">
+      <!-- Top Row -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-8 h-8 shrink-0 rounded-xl bg-indigo-500 flex items-center justify-center font-extrabold text-xs">DE</div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-bold leading-tight truncate">بنك المفردات الذكي</h1>
-            <p class="text-[10px] text-slate-400 truncate">الإصدار 3.0 • تصنيف قواعدي + نطق صوتي</p>
+            <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+              <span>v4.0</span>
+              <span>•</span>
+              <span id="cloud-status-badge" class="text-slate-300">محلي (غير مسجل)</span>
+            </div>
           </div>
         </div>
 
+        <!-- Live Score + Auth -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-bold" title="أيام المواظبة المتتالية">
+          <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2 py-1 rounded-full text-xs font-bold" title="أيام المواظبة المتتالية">
             <span>🔥</span>
             <span id="hdr-streak" class="text-amber-400">0</span>
           </div>
-          <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2.5 py-1 rounded-full text-xs font-bold" title="إجمالي وقت الدراسة">
+          <div class="flex items-center gap-1 bg-slate-800 border border-slate-700 px-2 py-1 rounded-full text-xs font-bold" title="إجمالي وقت الدراسة">
             <span>⏱️</span>
             <span id="hdr-time" class="text-emerald-400 de-text">0m</span>
           </div>
+          <button id="btn-google-login" onclick="loginWithGoogle()" class="px-2.5 py-1 rounded-full bg-white text-slate-900 hover:bg-slate-100 text-[11px] font-extrabold transition shadow-sm">
+            دخول Google
+          </button>
+          <button id="btn-google-logout" onclick="logoutFromGoogle()" class="hidden px-2 py-1 rounded-full bg-slate-800 border border-slate-600 text-slate-200 hover:bg-slate-700 text-[11px] font-bold transition" title="تسجيل الخروج">
+            خروج
+          </button>
         </div>
       </div>
 
+      <!-- Navigation -->
       <nav class="grid grid-cols-4 gap-1.5 w-full">
         <button onclick="switchTab('review')" id="tab-review" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition">
           مراجعة (<span id="nav-due">0</span>)
@@ -50,7 +63,7 @@
           + استيراد
         </button>
         <button onclick="switchTab('backup')" id="tab-backup" class="px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition">
-          النسخ
+          السحابة
         </button>
       </nav>
     </div>
@@ -202,7 +215,7 @@
       <div id="review-done" class="hidden bg-white rounded-3xl border border-emerald-200 p-8 text-center space-y-3 shadow-sm">
         <div class="text-4xl">🎉</div>
         <h3 class="text-lg font-extrabold text-slate-900">أحسنت! أنهيت جلسة المراجعة</h3>
-        <p class="text-xs sm:text-sm text-slate-500">تم حفظ تقدمك وتحديث الـ Streak ووقت الدراسة تلقائياً.</p>
+        <p class="text-xs sm:text-sm text-slate-500">تم حفظ تقدمك وتحديث الـ Streak ووقت الدراسة ومزامنتها تلقائياً.</p>
         <button onclick="endReviewSession()" class="px-6 py-2.5 bg-indigo-600 text-white text-sm font-bold rounded-xl">
           العودة لإعدادات المراجعة
         </button>
@@ -220,7 +233,6 @@
 
     <!-- ==================== TAB 2: VOCABULARY BANK ==================== -->
     <section id="view-bank" class="hidden space-y-3">
-      <!-- Stats Summary Bar -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm">
           <div class="text-[11px] text-slate-500 font-semibold">إجمالي المفردات</div>
@@ -240,10 +252,8 @@
         </div>
       </div>
 
-      <!-- Quick Grammatical Type Pills -->
       <div id="type-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <!-- Search & Filters -->
       <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-sm space-y-2.5">
         <input id="search-input" type="text" oninput="renderBank()" placeholder="ابحث بالألمانية أو العربية..."
           class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -279,10 +289,8 @@
         </div>
       </div>
 
-      <!-- Cards Grid -->
       <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
 
-      <!-- Empty State -->
       <div id="empty-state" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
         <p class="text-slate-600 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p>
         <p class="text-slate-400 text-xs mt-1">غيّر الفلتر أو استورد ملف JSON من تبويب «+ استيراد».</p>
@@ -294,7 +302,7 @@
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">استيراد مفردات بودكاست جديد</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1">ارفع ملف JSON الناتج من Gemini (وضع المهمة) أو الصقه هنا. سيطابق النظام كل كلمة ويوزعها تلقائياً على أقسامها القواعدية بدون تكرار.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1">ارفع ملف JSON الناتج من Gemini (وضع المهمة) أو الصقه هنا. سيطابق النظام كل كلمة ويمنع التكرار ويحفظها سحابياً تلقائياً.</p>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -334,19 +342,43 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: BACKUP & RESTORE ==================== -->
+    <!-- ==================== TAB 4: CLOUD & BACKUP ==================== -->
     <section id="view-backup" class="hidden space-y-4">
+      <!-- Cloud Account Card -->
+      <div class="bg-white p-4 sm:p-6 rounded-2xl border border-indigo-200 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">المزامنة السحابية (Firebase)</h2>
+          <span id="cloud-card-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">غير متصل</span>
+        </div>
+        <p id="cloud-user-info" class="text-xs sm:text-sm text-slate-500">
+          سجّل الدخول بحسابك في جوجل لحفظ جميع مفرداتك وسجل الـ Streak أونلاين للأبد ومزامنتها بين أجهزتك.
+        </p>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button id="card-btn-login" onclick="loginWithGoogle()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+            تسجيل الدخول بحساب Google
+          </button>
+          <button id="card-btn-sync" onclick="forceCloudSync()" class="hidden px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl transition">
+            ☁️ مزامنة فورية الآن
+          </button>
+          <button id="card-btn-logout" onclick="logoutFromGoogle()" class="hidden px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm rounded-xl transition">
+            تسجيل الخروج
+          </button>
+        </div>
+      </div>
+
+      <!-- Local File Backup Card -->
       <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-        <h2 class="text-base sm:text-lg font-bold text-slate-900">النسخ الاحتياطي وإدارة البيانات</h2>
-        <p class="text-xs sm:text-sm text-slate-500">تُحفظ بياناتك وسجل الـ Streak محلياً داخل متصفحك. حمّل نسخة احتياطية كل فترة لحفظها أو نقلها إلى جهاز آخر.</p>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900">النسخ الاحتياطي اليدوي (ملف JSON)</h2>
+        <p class="text-xs sm:text-sm text-slate-500">يمكنك أيضاً تحميل نسخة ملفية إضافية على جهازك في أي وقت.</p>
 
         <div class="flex flex-col sm:flex-row flex-wrap gap-2.5 pt-1">
-          <button onclick="exportBackup()" class="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl text-center transition">
-            تحميل نسخة احتياطية كاملة (JSON)
+          <button onclick="exportBackup()" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm rounded-xl text-center transition">
+            تحميل نسخة احتياطية (JSON)
           </button>
 
-          <label class="px-4 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs sm:text-sm rounded-xl text-center cursor-pointer transition">
-            استعادة من نسخة احتياطية
+          <label class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm rounded-xl text-center cursor-pointer transition">
+            استعادة من ملف JSON
             <input type="file" accept=".json" onchange="restoreBackup(event)" class="hidden" />
           </label>
 
@@ -362,10 +394,36 @@
   <!-- Toast -->
   <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg text-center"></div>
 
-  <script>
-    const STORAGE_KEY = 'german_vocab_bank_v1';
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // Exact 8 Grammatical Types Definition
+    // ==================== FIREBASE CONFIG ====================
+    const firebaseConfig = {
+      apiKey: "AIzaSyBwDqiwhA3RwMs4pwpEY6CYQV5NhLz4UiE",
+      authDomain: "vocabularyband.firebaseapp.com",
+      projectId: "vocabularyband",
+      storageBucket: "vocabularyband.firebasestorage.app",
+      messagingSenderId: "156698892116",
+      appId: "1:156698892116:web:59c0e5bb0a952f30cd5ac1",
+      measurementId: "G-92MG0SDEYC"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const firestore = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+
+    const STORAGE_KEY = 'german_vocab_bank_v1';
+    const CHUNK_SIZE = 250;
+
+    let currentUser = null;
+    let syncTimer = null;
+    let isSyncing = false;
+    let lastCloudChunkCount = 0;
+
+    // Exact 8 Grammatical Types
     const VOCAB_TYPES = [
       { key: 'all', label: 'الكل', badgeCls: 'bg-slate-100 text-slate-700' },
       { key: 'Nomen', label: 'أسماء (أداة تعريف)', badgeCls: 'bg-blue-100 text-blue-800' },
@@ -378,7 +436,7 @@
       { key: 'Redewendung', label: 'Redewendungen', badgeCls: 'bg-rose-100 text-rose-800' }
     ];
 
-    let db = loadDB();
+    let db = loadLocalDB();
     let currentTab = 'review';
     let activeBankType = 'all';
 
@@ -390,6 +448,254 @@
     let timerInterval = null;
     let toastTimeout = null;
 
+    // ==================== CLOUD AUTH & SYNC ====================
+    function setCloudStatus(text, tone = 'neutral') {
+      const badge = document.getElementById('cloud-status-badge');
+      const pill = document.getElementById('cloud-card-pill');
+      badge.textContent = text;
+      badge.className = tone === 'ok' ? 'text-emerald-400 font-bold'
+        : tone === 'warn' ? 'text-amber-400 font-bold'
+        : tone === 'err' ? 'text-rose-400 font-bold'
+        : 'text-slate-300';
+
+      if (pill) {
+        pill.textContent = text;
+        pill.className = 'px-2.5 py-1 rounded-full text-xs font-bold ' + (
+          tone === 'ok' ? 'bg-emerald-100 text-emerald-800'
+          : tone === 'warn' ? 'bg-amber-100 text-amber-800'
+          : tone === 'err' ? 'bg-rose-100 text-rose-800'
+          : 'bg-slate-100 text-slate-600'
+        );
+      }
+    }
+
+    function updateAuthUI(user) {
+      const loggedIn = Boolean(user);
+      document.getElementById('btn-google-login').classList.toggle('hidden', loggedIn);
+      document.getElementById('btn-google-logout').classList.toggle('hidden', !loggedIn);
+      document.getElementById('card-btn-login').classList.toggle('hidden', loggedIn);
+      document.getElementById('card-btn-sync').classList.toggle('hidden', !loggedIn);
+      document.getElementById('card-btn-logout').classList.toggle('hidden', !loggedIn);
+
+      const info = document.getElementById('cloud-user-info');
+      if (loggedIn) {
+        info.innerHTML = `متصل بحسابك: <b class="de-text text-slate-800">${escapeHtml(user.email || user.displayName)}</b>. يتم حفظ ومزامنة جميع المفردات وسجل الـ Streak تلقائياً.`;
+      } else {
+        info.textContent = 'سجّل الدخول بحسابك في جوجل لحفظ جميع مفرداتك وسجل الـ Streak أونلاين للأبد ومزامنتها بين أجهزتك.';
+        setCloudStatus('محلي (غير مسجل)', 'neutral');
+      }
+    }
+
+    async function loginWithGoogle() {
+      try {
+        setCloudStatus('⏳ جاري الدخول...', 'warn');
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        console.error('Login error:', err);
+        setCloudStatus('فشل الدخول', 'err');
+        showToast('تعذر تسجيل الدخول: ' + (err.code || err.message));
+      }
+    }
+
+    async function logoutFromGoogle() {
+      if (!confirm('هل تريد تسجيل الخروج من حساب جوجل؟ ستبقى بياناتك محفوظة في السحابة.')) return;
+      try {
+        await signOut(auth);
+        showToast('تم تسجيل الخروج بنجاح.');
+      } catch (err) {
+        showToast('حدث خطأ أثناء تسجيل الخروج.');
+      }
+    }
+
+    function sanitizeForFirestore(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function scheduleCloudSync(delayMs = 1200) {
+      if (!currentUser) return;
+      setCloudStatus('⏳ جاري الحفظ...', 'warn');
+      clearTimeout(syncTimer);
+      syncTimer = setTimeout(() => syncToCloud(false), delayMs);
+    }
+
+    async function syncToCloud(showSuccessToast = false) {
+      if (!currentUser || isSyncing) return;
+      isSyncing = true;
+      setCloudStatus('⏳ جاري المزامنة...', 'warn');
+
+      try {
+        const uid = currentUser.uid;
+        const batch = writeBatch(firestore);
+        const totalChunks = Math.ceil(db.vocab.length / CHUNK_SIZE);
+
+        const metaRef = doc(firestore, 'users', uid, 'app', 'meta');
+        batch.set(metaRef, sanitizeForFirestore({
+          podcasts: db.podcasts,
+          stats: db.stats,
+          chunkCount: totalChunks,
+          vocabCount: db.vocab.length,
+          updatedAt: new Date().toISOString()
+        }));
+
+        for (let i = 0; i < totalChunks; i++) {
+          const slice = db.vocab.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE);
+          const chunkRef = doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${i}`);
+          batch.set(chunkRef, sanitizeForFirestore({ index: i, items: slice }));
+        }
+
+        // Delete any extra old chunks if vocab shrunk
+        for (let j = totalChunks; j < lastCloudChunkCount; j++) {
+          const oldRef = doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${j}`);
+          batch.delete(oldRef);
+        }
+
+        await batch.commit();
+        lastCloudChunkCount = totalChunks;
+        setCloudStatus('☁️ محفوظ أونلاين', 'ok');
+        if (showSuccessToast) showToast('تمت المزامنة السحابية بنجاح!');
+      } catch (err) {
+        console.error('Cloud sync error:', err);
+        setCloudStatus('⚠️ خطأ مزامنة', 'err');
+        showToast('تعذرت المزامنة: ' + (err.code || err.message));
+      } finally {
+        isSyncing = false;
+      }
+    }
+
+    async function loadFromCloudAndMerge(user) {
+      setCloudStatus('⏳ جاري الجلب...', 'warn');
+      try {
+        const uid = user.uid;
+        const metaRef = doc(firestore, 'users', uid, 'app', 'meta');
+        const metaSnap = await getDoc(metaRef);
+        const chunksSnap = await getDocs(collection(firestore, 'users', uid, 'vocab_chunks'));
+
+        lastCloudChunkCount = chunksSnap.size;
+        const chunkList = [];
+        chunksSnap.forEach(d => {
+          const data = d.data();
+          if (Array.isArray(data.items)) {
+            chunkList.push({ index: data.index || 0, items: data.items });
+          }
+        });
+        chunkList.sort((a, b) => a.index - b.index);
+        const cloudVocab = chunkList.flatMap(c => c.items);
+
+        if (!metaSnap.exists() && cloudVocab.length === 0) {
+          // First time ever on cloud -> push local data up immediately
+          if (db.vocab.length > 0 || db.podcasts.length > 0 || (db.stats.totalSeconds || 0) > 0) {
+            await syncToCloud(false);
+            showToast('تم رفع بياناتك المحلية إلى السحابة بنجاح!');
+          } else {
+            setCloudStatus('☁️ متصل ومستعد', 'ok');
+          }
+          return;
+        }
+
+        const cloudMeta = metaSnap.exists() ? metaSnap.data() : {};
+        const cloudPodcasts = Array.isArray(cloudMeta.podcasts) ? cloudMeta.podcasts : [];
+        const cloudStats = cloudMeta.stats || { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} };
+
+        // Smart merge: Cloud + Local without losing anything
+        const mergedMap = new Map();
+        let localAddedNew = false;
+
+        cloudVocab.forEach(v => {
+          v.type = normalizeType(v.type, v.display_form);
+          if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' };
+          mergedMap.set(normalizeLemma(v.lemma), v);
+        });
+
+        db.vocab.forEach(lv => {
+          const key = normalizeLemma(lv.lemma);
+          if (!mergedMap.has(key)) {
+            mergedMap.set(key, lv);
+            localAddedNew = true;
+          } else {
+            const cv = mergedMap.get(key);
+            // Keep more progressed SRS state
+            if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) {
+              cv.srs = lv.srs;
+              localAddedNew = true;
+            }
+            // Merge unique examples
+            (lv.examples || []).forEach(ex => {
+              if (!cv.examples.some(cex => cex.de.toLowerCase() === ex.de.toLowerCase())) {
+                cv.examples.push(ex);
+                localAddedNew = true;
+              }
+            });
+          }
+        });
+
+        // Merge podcasts
+        const podMap = new Map();
+        [...cloudPodcasts, ...db.podcasts].forEach(p => {
+          const pk = `${p.title}__${p.date}`;
+          if (!podMap.has(pk)) podMap.set(pk, p);
+        });
+
+        // Merge stats
+        const mergedLogs = { ...(cloudStats.dailyLogs || {}) };
+        Object.entries(db.stats.dailyLogs || {}).forEach(([day, log]) => {
+          if (!mergedLogs[day]) {
+            mergedLogs[day] = log;
+            localAddedNew = true;
+          } else {
+            mergedLogs[day] = {
+              reviewed: Math.max(mergedLogs[day].reviewed || 0, log.reviewed || 0),
+              seconds: Math.max(mergedLogs[day].seconds || 0, log.seconds || 0)
+            };
+          }
+        });
+
+        const latestStudyDate = [cloudStats.lastStudyDate, db.stats.lastStudyDate]
+          .filter(Boolean).sort().pop() || null;
+
+        db = {
+          vocab: Array.from(mergedMap.values()),
+          podcasts: Array.from(podMap.values()),
+          stats: {
+            streak: Math.max(cloudStats.streak || 0, db.stats.streak || 0),
+            lastStudyDate: latestStudyDate,
+            totalSeconds: Math.max(cloudStats.totalSeconds || 0, db.stats.totalSeconds || 0),
+            dailyLogs: mergedLogs
+          }
+        };
+
+        saveLocalOnly();
+        renderAllUI();
+
+        if (localAddedNew) {
+          await syncToCloud(false);
+        } else {
+          setCloudStatus('☁️ محفوظ أونلاين', 'ok');
+        }
+        showToast(`تمت المزامنة: ${db.vocab.length} مفردة جاهزة.`);
+      } catch (err) {
+        console.error('Load from cloud error:', err);
+        setCloudStatus('⚠️ خطأ مزامنة', 'err');
+        showToast('تعذر جلب البيانات من السحابة: ' + (err.code || err.message));
+      }
+    }
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      updateAuthUI(user);
+      if (user) {
+        await loadFromCloudAndMerge(user);
+      }
+    });
+
+    function forceCloudSync() {
+      if (!currentUser) {
+        loginWithGoogle();
+        return;
+      }
+      syncToCloud(true);
+    }
+
+    // ==================== CORE DATA HELPERS ====================
     function normalizeType(rawType, displayForm = '') {
       const t = (rawType || '').toString().trim().toLowerCase();
       if (t.includes('trennbar')) return 'Trennbares Verb';
@@ -422,7 +728,7 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function loadDB() {
+    function loadLocalDB() {
       const fallback = {
         vocab: [],
         podcasts: [],
@@ -439,9 +745,7 @@
           parsed.stats.totalSeconds = parsed.stats.totalSeconds || 0;
           parsed.vocab.forEach(v => {
             v.type = normalizeType(v.type, v.display_form);
-            if (!v.srs) {
-              v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' };
-            }
+            if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' };
           });
           return parsed;
         }
@@ -451,8 +755,11 @@
       return fallback;
     }
 
-    function saveDB() {
+    function saveLocalOnly() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function renderAllUI() {
       updateStats();
       populateCategories();
       renderTypePills();
@@ -460,6 +767,12 @@
       renderPodcastHistory();
       updateReviewPreview();
       renderActivityStrip();
+    }
+
+    function saveDB(triggerCloud = true) {
+      saveLocalOnly();
+      renderAllUI();
+      if (triggerCloud) scheduleCloudSync();
     }
 
     function showToast(msg) {
@@ -470,13 +783,12 @@
       toastTimeout = setTimeout(() => el.classList.add('hidden'), 3200);
     }
 
-    // ==================== GERMAN TTS PRONUNCIATION ====================
+    // ==================== GERMAN TTS ====================
     function speakGerman(rawText) {
       if (!('speechSynthesis' in window)) {
         showToast('متصفحك لا يدعم النطق الصوتي.');
         return;
       }
-      // Clean formatting symbols for natural German pronunciation
       const clean = (rawText || '')
         .replace(/\|/g, '')
         .replace(/\+\s*(Akk|Dat|Gen|Nebensatz)/gi, '')
@@ -490,25 +802,10 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function speakCurrentWord() {
-      if (currentCard) speakGerman(currentCard.display_form);
-    }
-
-    function speakCurrentExample(idx) {
-      if (currentCard && currentCard.examples && currentCard.examples[idx]) {
-        speakGerman(currentCard.examples[idx].de);
-      }
-    }
-
-    function speakWordById(id) {
-      const item = db.vocab.find(v => v.id === id);
-      if (item) speakGerman(item.display_form);
-    }
-
-    function speakExampleById(id, idx) {
-      const item = db.vocab.find(v => v.id === id);
-      if (item && item.examples && item.examples[idx]) speakGerman(item.examples[idx].de);
-    }
+    function speakCurrentWord() { if (currentCard) speakGerman(currentCard.display_form); }
+    function speakCurrentExample(idx) { if (currentCard?.examples?.[idx]) speakGerman(currentCard.examples[idx].de); }
+    function speakWordById(id) { const item = db.vocab.find(v => v.id === id); if (item) speakGerman(item.display_form); }
+    function speakExampleById(id, idx) { const item = db.vocab.find(v => v.id === id); if (item?.examples?.[idx]) speakGerman(item.examples[idx].de); }
 
     function switchTab(tab) {
       currentTab = tab;
@@ -518,11 +815,9 @@
       ['review', 'bank', 'import', 'backup'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
-          btn.className = 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition';
-        } else {
-          btn.className = 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition';
-        }
+        btn.className = (t === tab)
+          ? 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-bold bg-indigo-600 text-white text-center truncate transition'
+          : 'px-1.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 text-center truncate transition';
       });
     }
 
@@ -531,15 +826,11 @@
       if (sec < 60) return `${sec}s`;
       const mins = Math.floor(sec / 60);
       if (mins < 60) return `${mins}m`;
-      const hrs = Math.floor(mins / 60);
-      const remM = mins % 60;
-      return `${hrs}h ${remM}m`;
+      return `${Math.floor(mins / 60)}h ${mins % 60}m`;
     }
 
     function formatClock(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
     }
 
     function startTimer() {
@@ -555,7 +846,8 @@
         document.getElementById('rev-session-timer').textContent = formatClock(sessionSeconds);
         document.getElementById('hdr-time').textContent = formatDurationShort(db.stats.totalSeconds);
 
-        if (sessionSeconds % 5 === 0) localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        if (sessionSeconds % 5 === 0) saveLocalOnly();
+        if (sessionSeconds % 30 === 0) scheduleCloudSync(500);
       }, 1000);
     }
 
@@ -563,7 +855,8 @@
       if (timerInterval) {
         clearInterval(timerInterval);
         timerInterval = null;
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        saveLocalOnly();
+        scheduleCloudSync(800);
       }
     }
 
@@ -640,15 +933,13 @@
     }
 
     function updateReviewPreview() {
-      const cards = getMatchingReviewCards();
-      document.getElementById('review-matching-count').textContent = `${cards.length} بطاقة جاهزة`;
+      document.getElementById('review-matching-count').textContent = `${getMatchingReviewCards().length} بطاقة جاهزة`;
     }
 
     function computeNextSrs(srs, rating) {
       let { interval = 0, ease = 2.5, reps = 0, lapses = 0 } = srs || {};
       const now = Date.now();
-      let nextMs = 0;
-      let label = '';
+      let nextMs = 0, label = '';
 
       if (rating === 1) {
         reps = 0; lapses += 1; interval = 0;
@@ -659,18 +950,18 @@
         interval = reps === 0 ? 1 : Math.max(1, Math.round(interval * 1.2));
         reps += 1;
         ease = Math.max(1.3, ease - 0.15);
-        nextMs = interval * 24 * 60 * 60 * 1000;
+        nextMs = interval * 86400000;
         label = interval === 1 ? '1 يوم' : `${interval} أيام`;
       } else if (rating === 3) {
         interval = reps === 0 ? 1 : (reps === 1 ? 4 : Math.round(interval * ease));
         reps += 1;
-        nextMs = interval * 24 * 60 * 60 * 1000;
+        nextMs = interval * 86400000;
         label = interval === 1 ? '1 يوم' : `${interval} أيام`;
       } else if (rating === 4) {
         interval = reps === 0 ? 4 : Math.round(interval * ease * 1.3);
         reps += 1;
         ease = Math.min(3.2, ease + 0.15);
-        nextMs = interval * 24 * 60 * 60 * 1000;
+        nextMs = interval * 86400000;
         label = `${interval} أيام`;
       }
 
@@ -712,7 +1003,7 @@
       document.getElementById('review-arena').classList.add('hidden');
       document.getElementById('review-done').classList.add('hidden');
       document.getElementById('review-setup').classList.remove('hidden');
-      saveDB();
+      saveDB(true);
     }
 
     function showNextCard() {
@@ -721,13 +1012,12 @@
         stopTimer();
         document.getElementById('review-arena').classList.add('hidden');
         document.getElementById('review-done').classList.remove('hidden');
-        saveDB();
+        saveDB(true);
         return;
       }
 
       currentCard = reviewQueue.shift();
       document.getElementById('arena-remaining').textContent = reviewQueue.length + 1;
-
       document.getElementById('card-badges').innerHTML = `
         ${levelBadge(currentCard.level)}
         ${freqBadge(currentCard.frequency)}
@@ -740,7 +1030,7 @@
       const hintBtn = document.getElementById('card-hint-btn');
       const hintBox = document.getElementById('card-hint-box');
       const hintText = document.getElementById('card-hint-text');
-      if (currentCard.examples && currentCard.examples.length > 0) {
+      if (currentCard.examples?.length > 0) {
         hintWrap.classList.remove('hidden');
         hintBtn.classList.remove('hidden');
         hintBox.classList.add('hidden');
@@ -753,8 +1043,7 @@
       document.getElementById('card-back').classList.add('hidden');
 
       [1, 2, 3, 4].forEach(r => {
-        const res = computeNextSrs(currentCard.srs, r);
-        document.getElementById(`lbl-rate-${r}`).textContent = res.label;
+        document.getElementById(`lbl-rate-${r}`).textContent = computeNextSrs(currentCard.srs, r).label;
       });
     }
 
@@ -769,7 +1058,7 @@
       document.getElementById('card-translation').textContent = currentCard.translation_ar;
 
       const exContainer = document.getElementById('card-examples');
-      if (currentCard.examples && currentCard.examples.length > 0) {
+      if (currentCard.examples?.length > 0) {
         exContainer.innerHTML = currentCard.examples.map((ex, i) => `
           <div class="bg-slate-50 p-3 rounded-xl text-xs space-y-1 border border-slate-100">
             <div class="flex items-start justify-between gap-2">
@@ -787,23 +1076,16 @@
 
     function rateCard(rating) {
       if (!currentCard) return;
-      const { nextSrs } = computeNextSrs(currentCard.srs, rating);
-      currentCard.srs = nextSrs;
-      if (rating === 1) {
-        const insertIdx = Math.min(2, reviewQueue.length);
-        reviewQueue.splice(insertIdx, 0, currentCard);
-      }
+      currentCard.srs = computeNextSrs(currentCard.srs, rating).nextSrs;
+      if (rating === 1) reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard);
       recordDailyStudy();
-      saveDB();
+      saveDB(true);
       showNextCard();
     }
 
     // ==================== IMPORT & DEDUPLICATION ====================
     function normalizeLemma(str) {
-      return (str || '')
-        .toString()
-        .trim()
-        .toLowerCase()
+      return (str || '').toString().trim().toLowerCase()
         .replace(/^(der|die|das|ein|eine|sich)\s+/i, '')
         .replace(/\|/g, '')
         .replace(/\s+/g, ' ');
@@ -844,21 +1126,14 @@
         return null;
       }
 
-      let newAdded = 0;
-      let mergedCount = 0;
-      let skippedInvalid = 0;
-
+      let newAdded = 0, mergedCount = 0, skippedInvalid = 0;
       const vocabMap = new Map();
       db.vocab.forEach(v => vocabMap.set(normalizeLemma(v.lemma), v));
-
       const nowIso = new Date().toISOString();
 
       items.forEach(item => {
         const lemmaNorm = normalizeLemma(item.lemma || item.display_form);
-        if (!lemmaNorm || !item.display_form) {
-          skippedInvalid++;
-          return;
-        }
+        if (!lemmaNorm || !item.display_form) { skippedInvalid++; return; }
 
         const newExample = (item.example_de || '').trim()
           ? { de: item.example_de.trim(), ar: (item.example_ar || '').trim(), podcast: title }
@@ -867,9 +1142,8 @@
         if (vocabMap.has(lemmaNorm)) {
           const existing = vocabMap.get(lemmaNorm);
           existing.occurrences = (existing.occurrences || 1) + 1;
-          if (newExample) {
-            const existsEx = existing.examples.some(ex => ex.de.toLowerCase() === newExample.de.toLowerCase());
-            if (!existsEx) existing.examples.push(newExample);
+          if (newExample && !existing.examples.some(ex => ex.de.toLowerCase() === newExample.de.toLowerCase())) {
+            existing.examples.push(newExample);
           }
           mergedCount++;
         } else {
@@ -903,7 +1177,7 @@
         merged: mergedCount
       });
 
-      saveDB();
+      saveDB(true);
       document.getElementById('json-paste-area').value = '';
       document.getElementById('podcast-title').value = '';
       document.getElementById('json-file-input').value = '';
@@ -929,7 +1203,7 @@
       box.innerHTML = html;
     }
 
-    // ==================== BANK & TYPE PILLS ====================
+    // ==================== BANK & UI ====================
     function selectBankType(typeKey) {
       activeBankType = typeKey;
       renderTypePills();
@@ -939,16 +1213,12 @@
     function renderTypePills() {
       const container = document.getElementById('type-pills');
       container.innerHTML = VOCAB_TYPES.map(t => {
-        const count = t.key === 'all'
-          ? db.vocab.length
-          : db.vocab.filter(v => v.type === t.key).length;
+        const count = t.key === 'all' ? db.vocab.length : db.vocab.filter(v => v.type === t.key).length;
         const active = activeBankType === t.key;
         return `
           <button onclick="selectBankType('${t.key}')"
             class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${
-              active
-                ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+              active ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
             }">
             ${escapeHtml(t.label)} <span class="opacity-75">(${count})</span>
           </button>
@@ -967,10 +1237,8 @@
       document.getElementById('nav-due').textContent = dueCount;
       document.getElementById('hdr-streak').textContent = getActiveStreak();
       document.getElementById('hdr-time').textContent = formatDurationShort(db.stats.totalSeconds || 0);
-
       document.getElementById('rev-stat-due').textContent = dueCount;
       document.getElementById('rev-stat-today').textContent = todayLog.reviewed;
-
       document.getElementById('stat-total').textContent = total;
       document.getElementById('stat-high').textContent = high;
       document.getElementById('stat-podcasts').textContent = db.podcasts.length;
@@ -1025,10 +1293,7 @@
         if (lvl !== 'all' && v.level !== lvl) return false;
         if (freq !== 'all' && v.frequency !== freq) return false;
         if (cat !== 'all' && v.category !== cat) return false;
-        if (q) {
-          const hay = `${v.lemma} ${v.display_form} ${v.translation_ar} ${v.category} ${v.type}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !`${v.lemma} ${v.display_form} ${v.translation_ar} ${v.category} ${v.type}`.toLowerCase().includes(q)) return false;
         return true;
       });
 
@@ -1067,7 +1332,7 @@
               ${escapeHtml(v.translation_ar)}
             </div>
 
-            ${v.examples && v.examples.length ? `
+            ${v.examples?.length ? `
               <div class="pt-2 space-y-2 border-t border-slate-100">
                 ${v.examples.map((ex, idx) => `
                   <div class="bg-slate-50 p-2.5 rounded-xl text-xs space-y-1">
@@ -1114,7 +1379,7 @@
     function deleteWord(id) {
       if (!confirm('هل تريد حذف هذه المفردة من البنك؟')) return;
       db.vocab = db.vocab.filter(v => v.id !== id);
-      saveDB();
+      saveDB(true);
       showToast('تم حذف المفردة.');
     }
 
@@ -1139,8 +1404,8 @@
           if (!Array.isArray(parsed.vocab)) throw new Error('ملف غير صالح');
           db = parsed;
           db.vocab.forEach(v => v.type = normalizeType(v.type, v.display_form));
-          saveDB();
-          showToast('تمت استعادة النسخة الاحتياطية بنجاح!');
+          saveDB(true);
+          showToast('تمت استعادة النسخة الاحتياطية ومزامنتها بنجاح!');
         } catch (err) {
           alert('فشل استعادة الملف: تأكد أنه ملف نسخة احتياطية صالح.');
         }
@@ -1149,9 +1414,9 @@
     }
 
     function clearAllData() {
-      if (!confirm('تحذير: سيتم مسح جميع المفردات وسجل الـ Streak نهائياً. هل أنت متأكد؟')) return;
+      if (!confirm('تحذير: سيتم مسح جميع المفردات وسجل الـ Streak محلياً وسحابياً. هل أنت متأكد؟')) return;
       db = { vocab: [], podcasts: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {} } };
-      saveDB();
+      saveDB(true);
       showToast('تم تصفير القاعدة بالكامل.');
     }
 
@@ -1251,8 +1516,35 @@
       processImport(true);
     }
 
+    // Expose functions to HTML inline handlers
+    Object.assign(window, {
+      loginWithGoogle,
+      logoutFromGoogle,
+      forceCloudSync,
+      switchTab,
+      updateReviewPreview,
+      startReviewSession,
+      endReviewSession,
+      speakCurrentWord,
+      showCardHint,
+      speakCurrentExample,
+      revealAnswer,
+      rateCard,
+      renderBank,
+      selectBankType,
+      loadSampleData,
+      speakWordById,
+      speakExampleById,
+      deleteWord,
+      handleFileUpload,
+      processImport,
+      exportBackup,
+      restoreBackup,
+      clearAllData
+    });
+
     // Init
-    saveDB();
+    renderAllUI();
     switchTab('review');
   </script>
 </body>
