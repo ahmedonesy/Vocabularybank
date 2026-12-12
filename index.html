@@ -33,9 +33,7 @@
       --accent-3: #FB923C;
     }
 
-    html {
-      font-size: 17.5px;
-    }
+    html { font-size: 17.5px; }
 
     html, body {
       font-family: 'Cairo', sans-serif;
@@ -124,9 +122,7 @@
     <div class="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
       <button onclick="switchTab('coach')" class="flex items-center gap-2.5 min-w-0 text-right group">
         <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 p-[1.5px] shadow-lg shadow-sky-500/20">
-          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-sm font-black text-sky-300 de-text">
-            DE
-          </div>
+          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-sm font-black text-sky-300 de-text">DE</div>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1.5">
@@ -157,7 +153,6 @@
 
     <!-- ==================== TAB 1: REVIEW + HANDS-FREE + BLITZ BOSS ==================== -->
     <section id="view-review" class="space-y-4 view-enter">
-      <!-- Live Stats -->
       <div class="grid grid-cols-3 gap-2">
         <div class="pro-card p-3 rounded-2xl text-center">
           <div class="text-xs text-slate-400 font-semibold">مستحق اليوم</div>
@@ -173,40 +168,26 @@
         </div>
       </div>
 
-      <!-- Mode Switcher (Anki / Hands-Free / Blitz Boss) -->
       <div class="grid grid-cols-3 gap-2">
-        <button onclick="setReviewMode('anki')" id="mode-btn-anki" class="py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">
-          🧠 مراجعة ذكية
-        </button>
-        <button onclick="setReviewMode('handsfree')" id="mode-btn-handsfree" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
-          🚶 صوتي بدون لمس
-        </button>
-        <button onclick="setReviewMode('blitz')" id="mode-btn-blitz" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
-          ⚔️ تحدي السرعة
-        </button>
+        <button onclick="setReviewMode('anki')" id="mode-btn-anki" class="py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">🧠 مراجعة ذكية</button>
+        <button onclick="setReviewMode('handsfree')" id="mode-btn-handsfree" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">🚶 صوتي بدون لمس</button>
+        <button onclick="setReviewMode('blitz')" id="mode-btn-blitz" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">⚔️ تحدي السرعة</button>
       </div>
 
-      <!-- MODE A: SMART REVIEW SETUP -->
       <div id="review-setup" class="pro-card p-4 rounded-3xl space-y-3.5">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold text-white">إعدادات جلسة المراجعة</h2>
           <span id="review-matching-count" class="text-xs font-bold text-sky-400">0 بطاقة جاهزة</span>
         </div>
 
-        <!-- Review Style Selector: Self-Rating vs Multiple Choice -->
         <div class="space-y-1.5">
           <div class="text-xs font-bold text-slate-300">طريقة المراجعة:</div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setReviewStyle('self')" id="style-btn-self" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">
-              📋 تقييم ذاتي (صعب / سهل)
-            </button>
-            <button type="button" onclick="setReviewStyle('mcq')" id="style-btn-mcq" class="py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
-              🎯 اختيار من متعدد (تفاعلي)
-            </button>
+            <button type="button" onclick="setReviewStyle('self')" id="style-btn-self" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">📋 تقييم ذاتي (صعب / سهل)</button>
+            <button type="button" onclick="setReviewStyle('mcq')" id="style-btn-mcq" class="py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">🎯 اختيار من متعدد (تفاعلي)</button>
           </div>
         </div>
 
-        <!-- Sort Order Selector -->
         <div class="space-y-1">
           <label class="block text-xs font-bold text-slate-300">ترتيب ظهور المفردات:</label>
           <select id="rev-sort" onchange="updateReviewPreview()" class="px-3 py-2.5 rounded-xl border text-xs w-full font-bold">
@@ -282,9 +263,7 @@
               </div>
 
               <div id="card-hint-wrapper" class="hidden">
-                <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-sky-300 font-bold bg-sky-500/10 border border-sky-400/20 px-3.5 py-1.5 rounded-full">
-                  إظهار جملة البودكاست كتلميح
-                </button>
+                <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-sky-300 font-bold bg-sky-500/10 border border-sky-400/20 px-3.5 py-1.5 rounded-full">إظهار جملة البودكاست كتلميح</button>
                 <div id="card-hint-box" class="hidden bg-slate-900/90 p-3 rounded-xl border border-slate-700/70 mt-2 flex items-center justify-between gap-2">
                   <p id="card-hint-text" dir="ltr" class="text-left text-sm text-slate-200 de-text leading-relaxed flex-1"></p>
                   <button onclick="speakCurrentExample(0)" class="shrink-0 text-sky-400 text-base px-2 py-1">🔊</button>
@@ -292,14 +271,10 @@
               </div>
             </div>
 
-            <!-- Self-Rating Reveal Button -->
             <div id="card-reveal-wrap">
-              <button onclick="revealAnswer()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">
-                إظهار الإجابة والترجمة
-              </button>
+              <button onclick="revealAnswer()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">إظهار الإجابة والترجمة</button>
             </div>
 
-            <!-- Multiple Choice Options (Interactive SRS Mode) -->
             <div id="card-mcq-wrap" class="hidden space-y-2.5">
               <div class="text-xs text-center text-slate-400 font-bold">اختر المعنى الصحيح:</div>
               <div id="card-mcq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
@@ -312,52 +287,32 @@
                 <div id="card-translation" class="text-2xl font-black text-amber-300"></div>
                 <div id="card-note-box" class="hidden text-xs bg-amber-500/10 border border-amber-400/30 text-amber-200 px-3 py-2 rounded-xl"></div>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <button onclick="explainCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-xs font-bold">
-                    ✨ اشرحلي بالذكاء
-                  </button>
-                  <button onclick="wortfamilieCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
-                    🌳 عائلة الكلمة
-                  </button>
+                  <button onclick="explainCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-xs font-bold">✨ اشرحلي بالذكاء</button>
+                  <button onclick="wortfamilieCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold">🌳 عائلة الكلمة</button>
                 </div>
               </div>
 
               <div id="card-examples" class="space-y-2"></div>
 
-              <!-- Manual Self-Rating Buttons -->
               <div id="card-self-ratings" class="pt-1">
                 <div class="text-xs text-center text-slate-400 font-semibold mb-2">كيف كان تذكّرك للمفردة؟</div>
                 <div class="grid grid-cols-4 gap-1.5">
-                  <button onclick="rateCard(1)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300">
-                    <span class="text-xs font-extrabold">مرة أخرى</span>
-                    <span id="lbl-rate-1" class="text-[11px] opacity-80 mt-0.5">10 د</span>
-                  </button>
-                  <button onclick="rateCard(2)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300">
-                    <span class="text-xs font-extrabold">صعب</span>
-                    <span id="lbl-rate-2" class="text-[11px] opacity-80 mt-0.5">1 ي</span>
-                  </button>
-                  <button onclick="rateCard(3)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
-                    <span class="text-xs font-extrabold">جيد</span>
-                    <span id="lbl-rate-3" class="text-[11px] opacity-80 mt-0.5">4 ي</span>
-                  </button>
-                  <button onclick="rateCard(4)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300">
-                    <span class="text-xs font-extrabold">سهل</span>
-                    <span id="lbl-rate-4" class="text-[11px] opacity-80 mt-0.5">6 ي</span>
-                  </button>
+                  <button onclick="rateCard(1)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300"><span class="text-xs font-extrabold">مرة أخرى</span><span id="lbl-rate-1" class="text-[11px] opacity-80 mt-0.5">10 د</span></button>
+                  <button onclick="rateCard(2)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300"><span class="text-xs font-extrabold">صعب</span><span id="lbl-rate-2" class="text-[11px] opacity-80 mt-0.5">1 ي</span></button>
+                  <button onclick="rateCard(3)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300"><span class="text-xs font-extrabold">جيد</span><span id="lbl-rate-3" class="text-[11px] opacity-80 mt-0.5">4 ي</span></button>
+                  <button onclick="rateCard(4)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300"><span class="text-xs font-extrabold">سهل</span><span id="lbl-rate-4" class="text-[11px] opacity-80 mt-0.5">6 ي</span></button>
                 </div>
               </div>
 
-              <!-- MCQ Next Button -->
               <div id="card-mcq-next-wrap" class="hidden pt-1">
-                <button onclick="showNextCard()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">
-                  البطاقة التالية ←
-                </button>
+                <button onclick="showNextCard()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">البطاقة التالية ←</button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- MODE B: HANDS-FREE AUDIO WALK MODE -->
+      <!-- MODE B: HANDS-FREE -->
       <div id="handsfree-panel" class="hidden glow-border">
         <div class="glow-border-inner p-5 space-y-4 text-center">
           <div class="space-y-1">
@@ -370,15 +325,11 @@
             <div id="hf-meaning" class="text-lg font-bold text-amber-300"></div>
             <div id="hf-example" dir="ltr" class="text-sm text-slate-300 de-text"></div>
           </div>
-          <div class="flex gap-2 justify-center">
-            <button id="hf-toggle-btn" onclick="toggleHandsFree()" class="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">
-              ▶️ تشغيل الوضع الصوتي
-            </button>
-          </div>
+          <button id="hf-toggle-btn" onclick="toggleHandsFree()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">▶️ تشغيل الوضع الصوتي</button>
         </div>
       </div>
 
-      <!-- MODE C: 60-SEC BLITZ & BOSS BATTLE -->
+      <!-- MODE C: BLITZ BOSS -->
       <div id="blitz-panel" class="hidden glow-border">
         <div class="glow-border-inner p-5 space-y-4">
           <div class="flex items-center justify-between">
@@ -391,7 +342,6 @@
               <div id="blitz-highscore" class="text-base font-black text-amber-400 de-text">0</div>
             </div>
           </div>
-
           <div id="blitz-hud" class="hidden space-y-2">
             <div class="flex items-center justify-between text-xs font-bold">
               <span class="text-rose-400">طاقة الزعيم (Boss HP): <b id="blitz-boss-hp" class="de-text">100%</b></span>
@@ -401,18 +351,10 @@
               <div id="blitz-boss-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-300" style="width: 100%"></div>
             </div>
           </div>
-
-          <div id="blitz-start-view" class="space-y-2.5">
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="startBlitz('articles')" class="py-3.5 bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-xs rounded-2xl">
-                🎯 تحدي der / die / das
-              </button>
-              <button onclick="startBlitz('meaning')" class="py-3.5 bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-extrabold text-xs rounded-2xl">
-                ⚡ تحدي المعاني السريع
-              </button>
-            </div>
+          <div id="blitz-start-view" class="grid grid-cols-2 gap-2">
+            <button onclick="startBlitz('articles')" class="py-3.5 bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-xs rounded-2xl">🎯 تحدي der / die / das</button>
+            <button onclick="startBlitz('meaning')" class="py-3.5 bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-extrabold text-xs rounded-2xl">⚡ تحدي المعاني السريع</button>
           </div>
-
           <div id="blitz-arena" class="hidden space-y-3 text-center">
             <div id="blitz-q-type" class="text-xs font-bold text-slate-400"></div>
             <div id="blitz-question" dir="ltr" class="text-2xl font-black text-white de-text py-3"></div>
@@ -422,7 +364,6 @@
         </div>
       </div>
 
-      <!-- Session Complete -->
       <div id="review-done" class="hidden pro-card rounded-3xl border-emerald-500/40 p-8 text-center space-y-3">
         <div class="text-4xl">🏆⚡</div>
         <h3 class="text-lg font-black text-white">أحسنت! أنهيت جلسة المراجعة!</h3>
@@ -430,7 +371,6 @@
         <button onclick="endReviewSession()" class="px-6 py-2.5 bg-sky-500 text-slate-950 text-sm font-black rounded-xl">العودة</button>
       </div>
 
-      <!-- 7-Day Activity Strip -->
       <div class="pro-card p-4 rounded-3xl">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-bold text-slate-300">نشاط آخر 7 أيام</h3>
@@ -440,10 +380,9 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: SHADOWING STUDIO + CLICKABLE DICTIONARY ==================== -->
+    <!-- ==================== TAB 2: SHADOWING STUDIO ==================== -->
     <section id="view-shadow" class="hidden space-y-4 view-enter">
       <audio id="shadow-audio-el" preload="auto" class="hidden"></audio>
-
       <div class="pro-card p-4 rounded-3xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -452,7 +391,6 @@
           </div>
           <button onclick="switchTab('import')" class="px-3.5 py-2 bg-sky-500 text-slate-950 text-xs font-black rounded-xl">+ حلقة</button>
         </div>
-
         <div id="shadow-episodes-bar" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
           <select id="sh-episode-select" onchange="selectShadowEpisode(this.value)" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border text-xs font-bold"></select>
           <select id="sh-filter-cat" onchange="renderShadowSentences()" class="px-2.5 py-2 rounded-xl border text-xs"><option value="all">كل المجالات</option></select>
@@ -462,10 +400,7 @@
 
       <div id="sh-missing-audio-banner" class="hidden bg-amber-500/15 border border-amber-400/30 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
         <div class="text-xs text-amber-200"><b>ملف الصوت غير مربوط على هذا الجهاز:</b> اختر ملف MP3/M4A للحلقة.</div>
-        <label class="px-3.5 py-2 bg-amber-500 text-slate-950 text-xs font-extrabold rounded-xl cursor-pointer shrink-0">
-          ربط الصوت الآن
-          <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="reattachEpisodeAudio(event)" class="hidden" />
-        </label>
+        <label class="px-3.5 py-2 bg-amber-500 text-slate-950 text-xs font-extrabold rounded-xl cursor-pointer shrink-0">ربط الصوت الآن<input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="reattachEpisodeAudio(event)" class="hidden" /></label>
       </div>
 
       <div id="sh-player-card" class="hidden glow-border">
@@ -477,30 +412,24 @@
               <button id="sh-btn-mastered" onclick="toggleShadowMastered()" class="px-2.5 py-1 rounded-full text-xs font-bold border transition">تمييز كمتقنة</button>
             </div>
           </div>
-
           <div id="sh-status-banner" class="hidden p-3 rounded-2xl text-center text-sm font-bold"></div>
-
           <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 space-y-3">
             <div class="flex items-center justify-between gap-2 text-xs">
               <button onclick="toggleShadowHideDe()" id="sh-btn-hide-de" class="text-sky-400 font-bold">إخفاء الألماني</button>
               <span class="text-[11px] text-slate-500">اضغط أي كلمة للقاموس</span>
               <button onclick="toggleShadowHideAr()" id="sh-btn-hide-ar" class="text-slate-400 font-bold">إخفاء الترجمة</button>
             </div>
-
             <div id="sh-sentence-de" dir="ltr" class="text-left text-xl font-extrabold text-white de-text leading-relaxed break-words"></div>
             <p id="sh-sentence-ar" class="text-base font-bold text-amber-300 leading-relaxed"></p>
-
             <div id="sh-focus-box" class="hidden pt-2 border-t border-slate-800 space-y-1 text-xs">
               <div><span class="text-slate-400 font-semibold">التركيب الذهبي:</span> <span id="sh-focus-phrase" dir="ltr" class="de-text font-extrabold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md"></span></div>
               <p id="sh-usage-note" class="text-slate-300 leading-relaxed"></p>
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-2">
             <button onclick="playShadowClip()" class="py-3 bg-slate-800 text-white font-bold text-sm rounded-2xl border border-slate-700">▶️ استماع</button>
             <button id="sh-btn-loop" onclick="toggleShadowLoop()" class="py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">🔁 شادونغ ذكي</button>
           </div>
-
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1">
               <button onclick="setShadowSpeed(0.75)" data-speed="0.75" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 de-text">0.75x</button>
@@ -512,7 +441,6 @@
               <button onclick="nextShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">التالية</button>
             </div>
           </div>
-
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 grid grid-cols-2 gap-2 text-center">
             <div class="space-y-1">
               <div class="text-xs text-slate-400 font-bold">بداية القص: <span id="sh-start-lbl" class="de-text text-sky-300">00:00.0</span></div>
@@ -533,13 +461,10 @@
       </div>
 
       <div id="sh-sentences-list" class="space-y-2"></div>
-      <div id="sh-empty-state" class="pro-card rounded-3xl border-dashed p-10 text-center space-y-2">
-        <div class="text-3xl">🎧</div>
-        <p class="text-slate-200 font-bold text-sm">لا توجد حلقات شادونغ بعد</p>
-      </div>
+      <div id="sh-empty-state" class="pro-card rounded-3xl border-dashed p-10 text-center space-y-2"><div class="text-3xl">🎧</div><p class="text-slate-200 font-bold text-sm">لا توجد حلقات شادونغ بعد</p></div>
     </section>
 
-    <!-- ==================== TAB 3: VOCABULARY BANK (PAGINATED + EDITABLE) ==================== -->
+    <!-- ==================== TAB 3: VOCABULARY BANK ==================== -->
     <section id="view-bank" class="hidden space-y-3 view-enter">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">إجمالي المفردات</div><div id="stat-total" class="text-xl font-black text-white mt-0.5">0</div></div>
@@ -547,45 +472,32 @@
         <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">البودكاستات</div><div id="stat-podcasts" class="text-xl font-black text-sky-400 mt-0.5">0</div></div>
         <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">أمثلة مدمجة</div><div id="stat-examples" class="text-xl font-black text-amber-400 mt-0.5">0</div></div>
       </div>
-
       <div id="type-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
-
       <div class="pro-card p-3.5 rounded-3xl space-y-2.5">
         <input id="search-input" type="text" oninput="resetBankPagination(); renderBank();" placeholder="ابحث بالألمانية أو العربية..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
         <div class="grid grid-cols-3 gap-2">
           <select id="filter-level" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full">
-            <option value="all">كل المستويات</option>
-            <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
-            <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
+            <option value="all">كل المستويات</option><option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option><option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
           </select>
           <select id="filter-freq" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full">
-            <option value="all">كل الشيوع</option>
-            <option value="high">شائع</option><option value="medium">متوسط</option><option value="low">نادر</option>
+            <option value="all">كل الشيوع</option><option value="high">شائع</option><option value="medium">متوسط</option><option value="low">نادر</option>
           </select>
-          <select id="filter-category" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full">
-            <option value="all">كل المجالات</option>
-          </select>
+          <select id="filter-category" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full"><option value="all">كل المجالات</option></select>
         </div>
         <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
           <div>النتائج: <span id="filtered-count" class="font-bold text-white">0</span></div>
           <button onclick="loadSampleData()" class="text-sky-400 font-bold">+ بيانات تجريبية</button>
         </div>
       </div>
-
       <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       <div id="bank-load-more-wrap" class="hidden text-center pt-2">
-        <button onclick="loadMoreBankItems()" class="px-6 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-sky-300 text-sm font-extrabold">
-          عرض المزيد من المفردات ↓
-        </button>
+        <button onclick="loadMoreBankItems()" class="px-6 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-sky-300 text-sm font-extrabold">عرض المزيد من المفردات ↓</button>
       </div>
-      <div id="empty-state" class="hidden pro-card rounded-3xl border-dashed p-10 text-center">
-        <p class="text-slate-300 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p>
-      </div>
+      <div id="empty-state" class="hidden pro-card rounded-3xl border-dashed p-10 text-center"><p class="text-slate-300 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p></div>
     </section>
 
-    <!-- ==================== TAB 4: AI LAB + DYNAMIC ENERGY CORE + ANALYTICS ==================== -->
+    <!-- ==================== TAB 4: AI LAB + CORE + ANALYTICS ==================== -->
     <section id="view-coach" class="hidden space-y-4 view-enter">
-      <!-- Dynamic Interactive HTML5 Canvas Core -->
       <div class="glow-border">
         <div class="glow-border-inner p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-[#0A1228] to-[#060A17]">
           <div class="flex items-center justify-between gap-2 relative z-10">
@@ -598,42 +510,33 @@
               <div class="text-[11px] text-sky-300 de-text"><span id="core-xp">0</span> / <span id="core-next-xp">100</span> XP</div>
             </div>
           </div>
-
-          <div class="flex justify-center my-1 relative z-10">
-            <canvas id="energy-core-canvas" width="260" height="190" onclick="pulseCore()" class="cursor-pointer max-w-full"></canvas>
-          </div>
-
+          <div class="flex justify-center my-1 relative z-10"><canvas id="energy-core-canvas" width="260" height="190" onclick="pulseCore()" class="cursor-pointer max-w-full"></canvas></div>
           <div class="space-y-2 relative z-10">
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden" dir="ltr">
-              <div id="core-xp-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-400 to-amber-400 rounded-full transition-all duration-500" style="width: 5%"></div>
-            </div>
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div id="core-xp-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-400 to-amber-400 rounded-full transition-all duration-500" style="width: 5%"></div></div>
             <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span id="core-next-unlock">الطور القادم عند Lv.5</span>
               <div class="flex items-center gap-1.5">
                 <span class="text-xs">الثيم:</span>
-                <button onclick="setAppTheme('cyber')" class="w-5 h-5 rounded-full bg-sky-500 border-2 border-white/50" title="أزرق نينون"></button>
-                <button onclick="setAppTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-500 border-2 border-white/50" title="زمردي"></button>
-                <button onclick="setAppTheme('crimson')" class="w-5 h-5 rounded-full bg-rose-500 border-2 border-white/50" title="أحمر قرمزي"></button>
+                <button onclick="setAppTheme('cyber')" class="w-5 h-5 rounded-full bg-sky-500 border-2 border-white/50"></button>
+                <button onclick="setAppTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-500 border-2 border-white/50"></button>
+                <button onclick="setAppTheme('crimson')" class="w-5 h-5 rounded-full bg-rose-500 border-2 border-white/50"></button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- AI ACTIVE LAB -->
       <div class="pro-card p-4 sm:p-5 rounded-3xl space-y-4">
         <div>
           <h3 class="text-base font-black text-white">🧪 مختبر الإنتاج النشط (Gemini AI)</h3>
           <p class="text-xs text-slate-400 mt-0.5">حوّل مفرداتك من حفظ سلبي إلى كتابة وتعبير حقيقي بمستوى B2/C1</p>
         </div>
-
         <div class="grid grid-cols-3 gap-1.5">
           <button onclick="openAiLabTool('sentence')" id="lab-tab-sentence" class="py-2 px-1 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200">✍️ مصنع الجمل</button>
           <button onclick="openAiLabTool('goethe')" id="lab-tab-goethe" class="py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400">📝 محاكي غوته</button>
           <button onclick="openAiLabTool('story')" id="lab-tab-story" class="py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400">📖 مولّد القصص</button>
         </div>
 
-        <!-- Tool 1: Sentence Factory -->
         <div id="lab-panel-sentence" class="space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-300">استخدم هذه الكلمات في جملة أو فقرة:</span>
@@ -641,13 +544,10 @@
           </div>
           <div id="lab-sentence-words" class="flex flex-wrap gap-1.5"></div>
           <textarea id="lab-sentence-input" rows="3" dir="ltr" placeholder="Schreib hier deinen Satz oder kurzen Absatz auf Deutsch..." class="w-full p-3 rounded-2xl border text-sm de-text"></textarea>
-          <button onclick="evaluateLabSentence()" class="w-full py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">
-            ✨ صحّح جملتي وأعطني صياغة C1 (+25 XP)
-          </button>
+          <button onclick="evaluateLabSentence()" class="w-full py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">✨ صحّح جملتي وأعطني صياغة C1 (+25 XP)</button>
           <div id="lab-sentence-result" class="hidden bg-slate-900/90 border border-sky-500/30 p-3.5 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         </div>
 
-        <!-- Tool 2: Goethe B2 Schreiben Trainer -->
         <div id="lab-panel-goethe" class="hidden space-y-3">
           <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl space-y-1.5">
             <div class="flex items-center justify-between">
@@ -659,28 +559,20 @@
             <div id="lab-goethe-words" class="flex flex-wrap gap-1.5"></div>
           </div>
           <textarea id="lab-goethe-input" rows="5" dir="ltr" placeholder="Schreib deinen Forumsbeitrag (ca. 80-150 Wörter)..." class="w-full p-3 rounded-2xl border text-sm de-text"></textarea>
-          <button onclick="evaluateGoetheText()" class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">
-            📝 قيّم نصي بمعايير Goethe B2 الرسمية (+40 XP)
-          </button>
+          <button onclick="evaluateGoetheText()" class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">📝 قيّم نصي بمعايير Goethe B2 الرسمية (+40 XP)</button>
           <div id="lab-goethe-result" class="hidden bg-slate-900/90 border border-violet-500/30 p-3.5 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         </div>
 
-        <!-- Tool 3: AI Story Mode -->
         <div id="lab-panel-story" class="hidden space-y-3">
           <p class="text-xs text-slate-300">يسحب التطبيق 7 كلمات جديدة أو صعبة من بنكك ويكتب بها قصة ألمانية قصيرة بمستوى B2/C1 مع نطق صوتي.</p>
-          <button onclick="generateAiStory()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">
-            📖 ولّد قصة جديدة من كلماتي (+20 XP)
-          </button>
+          <button onclick="generateAiStory()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">📖 ولّد قصة جديدة من كلماتي (+20 XP)</button>
           <div id="lab-story-wrap" class="hidden space-y-2">
-            <div class="flex justify-end">
-              <button onclick="speakGeneratedStory()" class="px-3.5 py-1.5 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">🔊 استمع للقصة بالألمانية</button>
-            </div>
+            <div class="flex justify-end"><button onclick="speakGeneratedStory()" class="px-3.5 py-1.5 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">🔊 استمع للقصة بالألمانية</button></div>
             <div id="lab-story-result" class="bg-slate-900/90 border border-emerald-500/30 p-4 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
           </div>
         </div>
       </div>
 
-      <!-- CEFR Fluency & Fixed LTR Progress Bar -->
       <div class="pro-card p-5 rounded-3xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -688,69 +580,30 @@
             <p class="text-xs text-slate-400 mt-0.5">يُحسب من المفردات المتقنة وقيد التعلم وتدريبات الشادونغ</p>
           </div>
           <div class="flex items-center gap-2.5 bg-slate-900/90 border border-sky-500/30 px-4 py-2 rounded-2xl">
-            <div class="text-center">
-              <div class="text-[11px] text-sky-400 font-bold">المستوى</div>
-              <div id="ai-cefr-level" class="text-2xl font-black text-white de-text">A1</div>
-            </div>
+            <div class="text-center"><div class="text-[11px] text-sky-400 font-bold">المستوى</div><div id="ai-cefr-level" class="text-2xl font-black text-white de-text">A1</div></div>
             <div class="h-8 w-px bg-slate-700"></div>
-            <div class="text-center">
-              <div class="text-[11px] text-amber-400 font-bold">التقدم</div>
-              <div id="ai-fluency-score" class="text-2xl font-black text-amber-300 de-text">0%</div>
-            </div>
+            <div class="text-center"><div class="text-[11px] text-amber-400 font-bold">التقدم</div><div id="ai-fluency-score" class="text-2xl font-black text-amber-300 de-text">0%</div></div>
           </div>
         </div>
-
         <div class="space-y-1.5" dir="ltr">
-          <div class="flex justify-between text-xs font-bold text-slate-400 de-text">
-            <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
-          </div>
-          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-            <div id="ai-fluency-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-700" style="width: 4%"></div>
-          </div>
+          <div class="flex justify-between text-xs font-bold text-slate-400 de-text"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span></div>
+          <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800"><div id="ai-fluency-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-700" style="width: 4%"></div></div>
         </div>
         <p id="ai-fluency-summary" class="text-sm text-slate-300 leading-relaxed"></p>
-
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-xs text-slate-400">متقنة تماماً</div>
-            <div id="ai-m-mastered" class="text-lg font-black text-emerald-400 mt-0.5">0</div>
-          </div>
-          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-xs text-slate-400">قيد التعلم</div>
-            <div id="ai-m-learning" class="text-lg font-black text-sky-400 mt-0.5">0</div>
-          </div>
-          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-xs text-slate-400">كلمات صعبة</div>
-            <div id="ai-m-leeches" class="text-lg font-black text-rose-400 mt-0.5">0</div>
-          </div>
-          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-xs text-slate-400">قوة الذاكرة</div>
-            <div id="ai-m-retention" class="text-lg font-black text-amber-400 mt-0.5 de-text">—</div>
-          </div>
+          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center"><div class="text-xs text-slate-400">متقنة تماماً</div><div id="ai-m-mastered" class="text-lg font-black text-emerald-400 mt-0.5">0</div></div>
+          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center"><div class="text-xs text-slate-400">قيد التعلم</div><div id="ai-m-learning" class="text-lg font-black text-sky-400 mt-0.5">0</div></div>
+          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center"><div class="text-xs text-slate-400">كلمات صعبة</div><div id="ai-m-leeches" class="text-lg font-black text-rose-400 mt-0.5">0</div></div>
+          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center"><div class="text-xs text-slate-400">قوة الذاكرة</div><div id="ai-m-retention" class="text-lg font-black text-amber-400 mt-0.5 de-text">—</div></div>
         </div>
-
-        <button onclick="runGeminiFluencyReport()" id="btn-gemini-report" class="w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-sm rounded-2xl">
-          ✨ اطلب خطة تشخيصية ذكية من Gemini
-        </button>
+        <button onclick="runGeminiFluencyReport()" id="btn-gemini-report" class="w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-sm rounded-2xl">✨ اطلب خطة تشخيصية ذكية من Gemini</button>
         <div id="gemini-report-box" class="hidden bg-slate-900/90 border border-sky-500/30 p-4 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
       </div>
 
-      <!-- Achievements -->
-      <div class="pro-card p-4 rounded-3xl space-y-3">
-        <h3 class="text-sm font-extrabold text-white">🏆 الأوسمة والإنجازات</h3>
-        <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
-      </div>
-
-      <!-- CEFR & Type Bars -->
+      <div class="pro-card p-4 rounded-3xl space-y-3"><h3 class="text-sm font-extrabold text-white">🏆 الأوسمة والإنجازات</h3><div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div></div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="pro-card p-4 rounded-3xl space-y-3">
-          <h3 class="text-xs font-extrabold text-slate-300">تقدم مستويات غوته (A1–C2)</h3>
-          <div id="ai-cefr-bars" class="space-y-2.5"></div>
-        </div>
-        <div class="pro-card p-4 rounded-3xl space-y-3">
-          <h3 class="text-xs font-extrabold text-slate-300">توازن الأنواع القواعدية</h3>
-          <div id="ai-type-bars" class="space-y-2"></div>
-        </div>
+        <div class="pro-card p-4 rounded-3xl space-y-3"><h3 class="text-xs font-extrabold text-slate-300">تقدم مستويات غوته (A1–C2)</h3><div id="ai-cefr-bars" class="space-y-2.5"></div></div>
+        <div class="pro-card p-4 rounded-3xl space-y-3"><h3 class="text-xs font-extrabold text-slate-300">توازن الأنواع القواعدية</h3><div id="ai-type-bars" class="space-y-2"></div></div>
       </div>
     </section>
 
@@ -791,14 +644,10 @@
         </div>
         <div id="import-result" class="hidden p-3.5 rounded-2xl text-xs"></div>
       </div>
-
-      <div class="pro-card p-4 rounded-3xl">
-        <h3 class="text-sm font-bold text-white mb-3">سجل البودكاستات المستوردة</h3>
-        <div id="podcast-history" class="space-y-2 text-xs text-slate-300"></div>
-      </div>
+      <div class="pro-card p-4 rounded-3xl"><h3 class="text-sm font-bold text-white mb-3">سجل البودكاستات المستوردة</h3><div id="podcast-history" class="space-y-2 text-xs text-slate-300"></div></div>
     </section>
 
-    <!-- ==================== TAB 6 (SETTINGS): GEMINI API + CLOUD + BACKUP ==================== -->
+    <!-- ==================== TAB 6 (SETTINGS): GEMINI API + DIAGNOSTIC + CLOUD ==================== -->
     <section id="view-backup" class="hidden space-y-4 view-enter">
       <div class="glow-border">
         <div class="glow-border-inner p-5 space-y-3">
@@ -806,11 +655,15 @@
             <h2 class="text-base font-black text-white">✨ مفتاح Gemini AI API</h2>
             <span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير مفعّل</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">يُحفظ المفتاح على جهازك فقط. يكتشف التطبيق تلقائياً أفضل نموذج نصي متاح لمفتاحك دون خطأ 404 أو 400.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">اضغط «فحص الاتصال» لاكتشاف وتثبيت أفضل نموذج شغال لمفتاحك تلقائياً.</p>
           <div class="flex gap-2">
             <input id="gemini-api-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-mono" />
             <button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">حفظ</button>
           </div>
+          <button onclick="testGeminiConnection()" id="btn-test-gemini" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-xs rounded-xl">
+            🔍 فحص وتشخيص الاتصال تلقائياً
+          </button>
+          <div id="gemini-diag-box" class="hidden bg-slate-900/95 border border-slate-700 p-3 rounded-xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         </div>
       </div>
 
@@ -831,10 +684,7 @@
         <h2 class="text-base font-bold text-white">💾 النسخ الاحتياطي اليدوي</h2>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportBackup()" class="px-4 py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl border border-slate-700">تحميل JSON</button>
-          <label class="px-4 py-2.5 bg-slate-800 text-sky-300 font-bold text-xs rounded-xl border border-slate-700 cursor-pointer">
-            استعادة JSON
-            <input type="file" accept=".json" onchange="restoreBackup(event)" class="hidden" />
-          </label>
+          <label class="px-4 py-2.5 bg-slate-800 text-sky-300 font-bold text-xs rounded-xl border border-slate-700 cursor-pointer">استعادة JSON<input type="file" accept=".json" onchange="restoreBackup(event)" class="hidden" /></label>
           <button onclick="clearAllData()" class="px-4 py-2.5 bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold text-xs rounded-xl mr-auto">تصفير القاعدة</button>
         </div>
       </div>
@@ -842,33 +692,16 @@
 
   </main>
 
-  <!-- ==================== NATIVE BOTTOM NAVIGATION BAR ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#060A17]/95 backdrop-blur-xl border-t border-slate-800/90 px-2 pb-2 pt-1.5">
     <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1">
-      <button onclick="switchTab('review')" id="tab-review" class="flex flex-col items-center py-1 rounded-xl text-sky-400 transition">
-        <span class="text-lg leading-none">⚔️</span>
-        <span class="text-[10px] font-extrabold mt-1">مراجعة (<span id="nav-due">0</span>)</span>
-      </button>
-      <button onclick="switchTab('shadow')" id="tab-shadow" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
-        <span class="text-lg leading-none">🎧</span>
-        <span class="text-[10px] font-bold mt-1">شادونغ</span>
-      </button>
-      <button onclick="switchTab('bank')" id="tab-bank" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
-        <span class="text-lg leading-none">📚</span>
-        <span class="text-[10px] font-bold mt-1">البنك (<span id="nav-count">0</span>)</span>
-      </button>
-      <button onclick="switchTab('coach')" id="tab-coach" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
-        <span class="text-lg leading-none">🧠</span>
-        <span class="text-[10px] font-bold mt-1">المختبر</span>
-      </button>
-      <button onclick="switchTab('import')" id="tab-import" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
-        <span class="text-lg leading-none">⚡</span>
-        <span class="text-[10px] font-bold mt-1">استيراد</span>
-      </button>
+      <button onclick="switchTab('review')" id="tab-review" class="flex flex-col items-center py-1 rounded-xl text-sky-400 transition"><span class="text-lg leading-none">⚔️</span><span class="text-[10px] font-extrabold mt-1">مراجعة (<span id="nav-due">0</span>)</span></button>
+      <button onclick="switchTab('shadow')" id="tab-shadow" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition"><span class="text-lg leading-none">🎧</span><span class="text-[10px] font-bold mt-1">شادونغ</span></button>
+      <button onclick="switchTab('bank')" id="tab-bank" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition"><span class="text-lg leading-none">📚</span><span class="text-[10px] font-bold mt-1">البنك (<span id="nav-count">0</span>)</span></button>
+      <button onclick="switchTab('coach')" id="tab-coach" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition"><span class="text-lg leading-none">🧠</span><span class="text-[10px] font-bold mt-1">المختبر</span></button>
+      <button onclick="switchTab('import')" id="tab-import" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition"><span class="text-lg leading-none">⚡</span><span class="text-[10px] font-bold mt-1">استيراد</span></button>
     </div>
   </nav>
 
-  <!-- ==================== AI / DICTIONARY MODAL ==================== -->
   <div id="ai-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="glow-border w-full max-w-lg">
       <div class="glow-border-inner p-5 space-y-3 max-h-[82vh] overflow-y-auto">
@@ -882,7 +715,6 @@
     </div>
   </div>
 
-  <!-- ==================== EDIT WORD MODAL ==================== -->
   <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="pro-card w-full max-w-md rounded-3xl p-5 space-y-3 border border-slate-700">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
@@ -891,18 +723,9 @@
       </div>
       <input type="hidden" id="edit-word-id" />
       <div class="space-y-2.5 text-sm">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">الكلمة الألمانية (مع الأداة)</label>
-          <input id="edit-display" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border de-text" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">المعنى بالعربية</label>
-          <input id="edit-ar" type="text" class="w-full px-3 py-2 rounded-xl border" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">ملاحظة ذاكرة شخصية (تظهر لك أثناء المراجعة)</label>
-          <textarea id="edit-note" rows="2" placeholder="مثال: أربطها بكلمة كذا، أو تنتبه لحرف الجر..." class="w-full p-2.5 rounded-xl border"></textarea>
-        </div>
+        <div><label class="block text-xs text-slate-400 mb-1">الكلمة الألمانية (مع الأداة)</label><input id="edit-display" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border de-text" /></div>
+        <div><label class="block text-xs text-slate-400 mb-1">المعنى بالعربية</label><input id="edit-ar" type="text" class="w-full px-3 py-2 rounded-xl border" /></div>
+        <div><label class="block text-xs text-slate-400 mb-1">ملاحظة ذاكرة شخصية</label><textarea id="edit-note" rows="2" class="w-full p-2.5 rounded-xl border"></textarea></div>
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="saveWordEdit()" class="flex-1 py-2.5 bg-sky-500 text-slate-950 font-black text-sm rounded-xl">حفظ التعديلات</button>
@@ -935,180 +758,180 @@
 
     const STORAGE_KEY = 'german_vocab_bank_v1';
     const GEMINI_KEY_STORAGE = 'de_vocab_gemini_api_key';
+    const GEMINI_WORKING_MODEL_STORAGE = 'de_vocab_gemini_working_endpoint';
     const CHUNK_SIZE = 250;
 
     let currentUser = null, syncTimer = null, isSyncing = false;
     let lastCloudChunkCount = 0, lastCloudEpisodeIds = new Set();
 
-    // ==================== SFX ENGINE ====================
-    let sfxEnabled = localStorage.getItem('de_vocab_sfx') !== 'off';
-    let audioCtx = null;
-    function getAudioCtx() {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
-    }
+    // ==================== SFX & THEME ====================
+    let sfxEnabled = localStorage.getItem('de_vocab_sfx') !== 'off', audioCtx = null;
+    function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
     function playTone(f1, f2, dur = 0.12, type = 'sine', vol = 0.06) {
       if (!sfxEnabled) return;
       try {
         const ctx = getAudioCtx(), osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(f1, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur);
-        g.gain.setValueAtTime(vol, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur + 0.02);
-        osc.connect(g); g.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + dur + 0.03);
+        osc.type = type; osc.frequency.setValueAtTime(f1, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur);
+        g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur + 0.02);
+        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + dur + 0.03);
       } catch (e) {}
     }
     function playWhoosh() { playTone(240, 520, 0.09, 'sine', 0.05); }
     function playSuccessSfx() { playTone(440, 880, 0.18, 'triangle', 0.07); }
     function playErrorSfx() { playTone(200, 110, 0.18, 'sawtooth', 0.05); }
     function playLevelUpSfx() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, f * 1.05, 0.16, 'triangle', 0.07), i * 85)); }
-    function toggleSfx() {
-      sfxEnabled = !sfxEnabled; localStorage.setItem('de_vocab_sfx', sfxEnabled ? 'on' : 'off');
-      document.getElementById('btn-sfx-toggle').textContent = sfxEnabled ? '🔊' : '🔇';
-      if (sfxEnabled) playWhoosh();
-    }
-
-    // ==================== THEME ENGINE ====================
-    function setAppTheme(t) {
-      document.body.setAttribute('data-theme', t);
-      localStorage.setItem('de_vocab_theme', t);
-      playWhoosh();
-    }
+    function toggleSfx() { sfxEnabled = !sfxEnabled; localStorage.setItem('de_vocab_sfx', sfxEnabled ? 'on' : 'off'); document.getElementById('btn-sfx-toggle').textContent = sfxEnabled ? '🔊' : '🔇'; if (sfxEnabled) playWhoosh(); }
+    function setAppTheme(t) { document.body.setAttribute('data-theme', t); localStorage.setItem('de_vocab_theme', t); playWhoosh(); }
     setAppTheme(localStorage.getItem('de_vocab_theme') || 'cyber');
 
-    // ==================== DYNAMIC 60FPS HTML5 CANVAS ENERGY CORE ====================
+    // ==================== CANVAS ENERGY CORE ====================
     let corePulse = 0;
-    const coreParticles = Array.from({ length: 34 }, (_, i) => ({
-      angle: (Math.PI * 2 * i) / 34,
-      radius: 42 + (i % 3) * 18,
-      speed: (i % 2 === 0 ? 1 : -1) * (0.008 + (i % 5) * 0.003),
-      size: 1.5 + (i % 3) * 1.1
-    }));
-
+    const coreParticles = Array.from({ length: 34 }, (_, i) => ({ angle: (Math.PI * 2 * i) / 34, radius: 42 + (i % 3) * 18, speed: (i % 2 === 0 ? 1 : -1) * (0.008 + (i % 5) * 0.003), size: 1.5 + (i % 3) * 1.1 }));
     function pulseCore() { corePulse = 1; playSuccessSfx(); }
-
     function drawEnergyCore() {
       const canvas = document.getElementById('energy-core-canvas');
       if (canvas && currentTab === 'coach' && !document.hidden) {
-        const ctx = canvas.getContext('2d');
-        const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+        const ctx = canvas.getContext('2d'), w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
         ctx.clearRect(0, 0, w, h);
-
         const lvl = getLevelInfo(db.stats.pet?.xp || 0).lvl;
         const stage = lvl >= 20 ? 5 : lvl >= 15 ? 4 : lvl >= 10 ? 3 : lvl >= 5 ? 2 : 1;
-        const palette = [
-          ['#38BDF8', '#6366F1'],
-          ['#22D3EE', '#818CF8'],
-          ['#10B981', '#38BDF8'],
-          ['#F59E0B', '#F43F5E'],
-          ['#FACC15', '#38BDF8']
-        ][stage - 1];
-
-        const t = performance.now() * 0.002;
-        corePulse *= 0.92;
+        const palette = [['#38BDF8', '#6366F1'], ['#22D3EE', '#818CF8'], ['#10B981', '#38BDF8'], ['#F59E0B', '#F43F5E'], ['#FACC15', '#38BDF8']][stage - 1];
+        const t = performance.now() * 0.002; corePulse *= 0.92;
         const baseR = 26 + Math.sin(t * 2) * 2.5 + corePulse * 10;
-
         const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, 85 + corePulse * 15);
-        aura.addColorStop(0, palette[0] + '99');
-        aura.addColorStop(0.5, palette[1] + '33');
-        aura.addColorStop(1, 'transparent');
-        ctx.fillStyle = aura;
-        ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2); ctx.fill();
-
+        aura.addColorStop(0, palette[0] + '99'); aura.addColorStop(0.5, palette[1] + '33'); aura.addColorStop(1, 'transparent');
+        ctx.fillStyle = aura; ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2); ctx.fill();
         for (let r = 0; r < stage + 1; r++) {
-          ctx.save();
-          ctx.translate(cx, cy);
-          ctx.rotate(t * (r % 2 === 0 ? 0.5 : -0.4) + r * 0.7);
-          ctx.scale(1, 0.42 + (r * 0.1));
-          ctx.strokeStyle = r % 2 === 0 ? palette[0] + 'AA' : palette[1] + 'AA';
-          ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(0, 0, 44 + r * 11, 0, Math.PI * 2); ctx.stroke();
-          ctx.restore();
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * (r % 2 === 0 ? 0.5 : -0.4) + r * 0.7); ctx.scale(1, 0.42 + (r * 0.1));
+          ctx.strokeStyle = r % 2 === 0 ? palette[0] + 'AA' : palette[1] + 'AA'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, 44 + r * 11, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
         }
-
         coreParticles.slice(0, 12 + stage * 4).forEach(p => {
           p.angle += p.speed * (1 + corePulse * 3);
-          const x = cx + Math.cos(p.angle) * (p.radius + corePulse * 14);
-          const y = cy + Math.sin(p.angle) * (p.radius * 0.65 + corePulse * 10);
-          ctx.fillStyle = palette[0];
-          ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = palette[0]; ctx.beginPath(); ctx.arc(cx + Math.cos(p.angle) * (p.radius + corePulse * 14), cy + Math.sin(p.angle) * (p.radius * 0.65 + corePulse * 10), p.size, 0, Math.PI * 2); ctx.fill();
         });
-
         const coreGrad = ctx.createRadialGradient(cx - 6, cy - 6, 3, cx, cy, baseR);
-        coreGrad.addColorStop(0, '#FFFFFF');
-        coreGrad.addColorStop(0.45, palette[0]);
-        coreGrad.addColorStop(1, palette[1]);
-        ctx.fillStyle = coreGrad;
-        ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
-
-        ctx.fillStyle = '#060A17';
-        ctx.font = '900 13px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(`LV.${lvl}`, cx, cy);
+        coreGrad.addColorStop(0, '#FFFFFF'); coreGrad.addColorStop(0.45, palette[0]); coreGrad.addColorStop(1, palette[1]);
+        ctx.fillStyle = coreGrad; ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#060A17'; ctx.font = '900 13px Inter, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(`LV.${lvl}`, cx, cy);
       }
       requestAnimationFrame(drawEnergyCore);
     }
     requestAnimationFrame(drawEnergyCore);
 
-    // ==================== GEMINI AI ENGINE (STRICT TEXT MODEL DISCOVERY - FIXES 404 & 400 TTS) ====================
-    let cachedGeminiModel = null;
+    // ==================== BULLETPROOF GEMINI ENGINE (AUTO-LOOP + REAL ERROR REPORTING) ====================
     function getGeminiKey() { return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); }
     function updateGeminiKeyUI() {
-      const key = getGeminiKey();
+      const key = getGeminiKey(), savedEp = localStorage.getItem(GEMINI_WORKING_MODEL_STORAGE) || '';
       const b = document.getElementById('gemini-key-badge'), inp = document.getElementById('gemini-api-input');
       if (inp) inp.value = key;
       if (b) {
-        b.textContent = key ? '✅ مفعّل وجاهز' : 'غير مفعّل';
+        b.textContent = key ? (savedEp ? `✅ جاهز (${savedEp.split('/').pop()})` : '✅ محفوظ') : 'غير مفعّل';
         b.className = key ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400';
       }
     }
     function saveGeminiKey() {
       const val = document.getElementById('gemini-api-input').value.trim();
       localStorage.setItem(GEMINI_KEY_STORAGE, val);
-      cachedGeminiModel = null;
+      localStorage.removeItem(GEMINI_WORKING_MODEL_STORAGE);
       updateGeminiKeyUI(); playSuccessSfx();
-      showToast(val ? 'تم حفظ مفتاح Gemini AI بنجاح! ✨' : 'تم مسح المفتاح.');
+      showToast(val ? 'تم حفظ المفتاح! اضغط «فحص الاتصال» الآن.' : 'تم مسح المفتاح.');
+    }
+
+    async function tryEndpoint(endpoint, key, promptText) {
+      const url = `https://generativelanguage.googleapis.com/${endpoint}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (txt) return { ok: true, text: txt };
+      }
+      return { ok: false, status: res.status, message: data?.error?.message || `HTTP ${res.status}` };
     }
 
     async function callGeminiAI(promptText) {
       const key = getGeminiKey();
       if (!key) { showToast('أضف مفتاح Gemini API أولاً من أيقونة ⚙️.'); switchTab('backup'); return null; }
 
-      if (!cachedGeminiModel) {
-        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
-        if (!listRes.ok) throw new Error(`HTTP ${listRes.status} (فشل جلب قائمة النماذج)`);
-        const listData = await listRes.json();
-        const valid = (listData.models || []).filter(m =>
-          (m.supportedGenerationMethods || []).includes('generateContent') &&
-          m.name.includes('gemini') &&
-          !/(tts|image|audio|embedding|robotics|computer-use|vision|veo|imagen)/i.test(m.name)
-        );
-        const preferred =
-          valid.find(m => /models\/gemini-2\.5-flash$/i.test(m.name)) ||
-          valid.find(m => /models\/gemini-2\.0-flash$/i.test(m.name)) ||
-          valid.find(m => m.name.includes('flash') && !m.name.includes('lite')) ||
-          valid.find(m => m.name.includes('flash')) ||
-          valid[0];
-        if (!preferred) throw new Error('لا يوجد نموذج نصي متاح لهذا المفتاح');
-        cachedGeminiModel = preferred.name;
+      // 1. Try cached working endpoint first
+      const cached = localStorage.getItem(GEMINI_WORKING_MODEL_STORAGE);
+      if (cached) {
+        const res = await tryEndpoint(cached, key, promptText);
+        if (res.ok) return res.text;
+        localStorage.removeItem(GEMINI_WORKING_MODEL_STORAGE);
       }
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/${cachedGeminiModel}:generateContent?key=${encodeURIComponent(key)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-      });
-      if (!res.ok) {
-        const failedModel = cachedGeminiModel;
-        cachedGeminiModel = null;
-        throw new Error(`HTTP ${res.status} (${failedModel})`);
+      // 2. Build dynamic candidate list from Google's models API + known fallbacks
+      const candidates = [];
+      try {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        const listData = await listRes.json().catch(() => ({}));
+        if (listRes.ok && Array.isArray(listData.models)) {
+          const textModels = listData.models
+            .filter(m =>
+              (m.supportedGenerationMethods || []).includes('generateContent') &&
+              m.name.includes('gemini') &&
+              !/(tts|image|audio|embedding|robotics|computer-use|vision|veo|imagen|aqa)/i.test(m.name)
+            )
+            .map(m => m.name);
+          // Prefer flash models first
+          const sorted = [
+            ...textModels.filter(n => n.includes('flash') && !n.includes('exp')),
+            ...textModels.filter(n => !n.includes('flash') || n.includes('exp'))
+          ];
+          sorted.forEach(m => candidates.push(`v1beta/${m}`));
+        } else if (!listRes.ok && listData?.error?.message) {
+          throw new Error(`HTTP ${listRes.status}: ${listData.error.message}`);
+        }
+      } catch (e) {
+        if (e.message.startsWith('HTTP ')) throw e;
       }
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
+
+      // Static fallbacks on both v1 and v1beta
+      [
+        'v1beta/models/gemini-2.0-flash',
+        'v1beta/models/gemini-2.5-flash',
+        'v1/models/gemini-2.0-flash',
+        'v1/models/gemini-1.5-flash',
+        'v1beta/models/gemini-1.5-flash-latest'
+      ].forEach(ep => { if (!candidates.includes(ep)) candidates.push(ep); });
+
+      // 3. Loop through candidates until one actually works
+      let lastError = 'تعذر الاتصال بسيرفر جوجل';
+      for (const ep of candidates.slice(0, 8)) {
+        const res = await tryEndpoint(ep, key, promptText);
+        if (res.ok) {
+          localStorage.setItem(GEMINI_WORKING_MODEL_STORAGE, ep);
+          updateGeminiKeyUI();
+          return res.text;
+        }
+        lastError = `[${ep.split('/').pop()}] HTTP ${res.status}: ${res.message}`;
+        // If location is unsupported or key is invalid, stop immediately and tell the user clearly
+        if (/location is not supported|API key not valid|API_KEY_INVALID/i.test(res.message)) {
+          throw new Error(lastError);
+        }
+      }
+      throw new Error(lastError);
+    }
+
+    async function testGeminiConnection() {
+      const box = document.getElementById('gemini-diag-box'), btn = document.getElementById('btn-test-gemini');
+      const val = document.getElementById('gemini-api-input').value.trim();
+      if (val) { localStorage.setItem(GEMINI_KEY_STORAGE, val); localStorage.removeItem(GEMINI_WORKING_MODEL_STORAGE); }
+      box.classList.remove('hidden'); box.textContent = '⏳ جاري فحص المفتاح وتجربة النماذج المتاحة...'; btn.disabled = true;
+      try {
+        const reply = await callGeminiAI('أجب بكلمة واحدة فقط: جاهز');
+        const active = localStorage.getItem(GEMINI_WORKING_MODEL_STORAGE) || '';
+        box.textContent = `✅ نجح الاتصال بالكامل!\nالنموذج المثبّت: ${active}\nرد Gemini: ${reply}`;
+        playSuccessSfx();
+      } catch (e) {
+        box.textContent = `❌ سبب الرفض الحقيقي من جوجل:\n${e.message}\n\n💡 إذا ظهرت عبارة "location is not supported" فهذا يعني أن الـ VPN مطفأ أو على دولة غير مدعومة (غيّره إلى USA).`;
+        playErrorSfx();
+      } finally { btn.disabled = false; }
     }
 
     function openAiModal(title, content, actionHtml = '') {
@@ -1126,25 +949,18 @@
       if (!wordObj) return;
       openAiModal(`✨ شرح: ${wordObj.display_form}`, '⏳ جاري الاتصال بـ Gemini AI...');
       try {
-        const reply = await callGeminiAI(`اشرح هذه المفردة الألمانية لطالب B2/C1 بالعربية باختصار عملي:
-المفردة: ${wordObj.display_form} (${wordObj.type}) - المعنى: ${wordObj.translation_ar}
-أعطني: 1) متى تُستخدم والفرق عن أقرب مرادف. 2) مثالان قويان مع الترجمة. 3) حيلة سريعة لحفظها.`);
+        const reply = await callGeminiAI(`اشرح هذه المفردة الألمانية لطالب B2/C1 بالعربية باختصار عملي:\nالمفردة: ${wordObj.display_form} (${wordObj.type}) - المعنى: ${wordObj.translation_ar}\nأعطني: 1) متى تُستخدم والفرق عن أقرب مرادف. 2) مثالان قويان مع الترجمة. 3) حيلة سريعة لحفظها.`);
         if (reply) document.getElementById('ai-modal-body').textContent = reply;
-      } catch (e) { document.getElementById('ai-modal-body').textContent = `تعذر الاتصال (${e.message}). تأكد من المفتاح والـ VPN.`; }
+      } catch (e) { document.getElementById('ai-modal-body').textContent = `❌ ${e.message}`; }
     }
 
     async function wortfamilieAI(wordObj) {
       if (!wordObj) return;
       openAiModal(`🌳 عائلة الكلمة: ${wordObj.display_form}`, '⏳ جاري استخراج شجرة الكلمة...');
       try {
-        const reply = await callGeminiAI(`أعطني عائلة الكلمة (Wortfamilie) للمفردة الألمانية "${wordObj.display_form}" بشكل منظم ومختصر مع الترجمة العربية لكل عنصر:
-- الاسم (مع أداة التعريف)
-- الفعل
-- الصفة
-- أقوى مرادفين (Synonyme)
-- الضد (Antonym)`);
+        const reply = await callGeminiAI(`أعطني عائلة الكلمة (Wortfamilie) للمفردة الألمانية "${wordObj.display_form}" بشكل منظم ومختصر مع الترجمة العربية لكل عنصر:\n- الاسم (مع أداة التعريف)\n- الفعل\n- الصفة\n- أقوى مرادفين (Synonyme)\n- الضد (Antonym)`);
         if (reply) document.getElementById('ai-modal-body').textContent = reply;
-      } catch (e) { document.getElementById('ai-modal-body').textContent = `تعذر الاتصال (${e.message}).`; }
+      } catch (e) { document.getElementById('ai-modal-body').textContent = `❌ ${e.message}`; }
     }
 
     function explainCurrentCardAI() { if (currentCard) explainWordAI(currentCard); }
@@ -1152,7 +968,7 @@
     function explainWordById(id) { const v = db.vocab.find(x => x.id === id); if (v) explainWordAI(v); }
     function wortfamilieById(id) { const v = db.vocab.find(x => x.id === id); if (v) wortfamilieAI(v); }
 
-    // ==================== AI LAB (SENTENCE + GOETHE B2 + STORY) ====================
+    // ==================== AI LAB ====================
     let labSentenceTargets = [], labGoetheTargets = [], lastGeneratedStoryDe = '';
     const GOETHE_TOPICS = [
       'Homeoffice: Sollten Unternehmen ihren Mitarbeitern dauerhaft das Arbeiten von zu Hause erlauben?',
@@ -1166,9 +982,7 @@
       ['sentence', 'goethe', 'story'].forEach(t => {
         document.getElementById(`lab-panel-${t}`).classList.toggle('hidden', t !== tool);
         const btn = document.getElementById(`lab-tab-${t}`);
-        btn.className = t === tool
-          ? 'py-2 px-1 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200'
-          : 'py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400';
+        btn.className = t === tool ? 'py-2 px-1 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200' : 'py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400';
       });
       if (tool === 'sentence' && !labSentenceTargets.length) pickLabWords(3, 'sentence');
       if (tool === 'goethe' && !labGoetheTargets.length) pickGoetheTopic();
@@ -1187,10 +1001,7 @@
       }
     }
 
-    function pickGoetheTopic() {
-      document.getElementById('lab-goethe-topic').textContent = GOETHE_TOPICS[Math.floor(Math.random() * GOETHE_TOPICS.length)];
-      pickLabWords(4, 'goethe');
-    }
+    function pickGoetheTopic() { document.getElementById('lab-goethe-topic').textContent = GOETHE_TOPICS[Math.floor(Math.random() * GOETHE_TOPICS.length)]; pickLabWords(4, 'goethe'); }
 
     async function evaluateLabSentence() {
       const txt = document.getElementById('lab-sentence-input').value.trim();
@@ -1198,16 +1009,9 @@
       const box = document.getElementById('lab-sentence-result');
       box.classList.remove('hidden'); box.textContent = '⏳ Gemini يصحح جملتك...';
       try {
-        const words = labSentenceTargets.map(w => w.display_form).join(' | ');
-        const reply = await callGeminiAI(`صحح هذه الجملة الألمانية لطالب B2/C1 باللغة العربية باختصار واضح:
-الكلمات المطلوبة: ${words}
-كتابة الطالب: "${txt}"
-أعطني:
-1. التصحيح القواعدي الدقيق (إن وجدت أخطاء).
-2. صياغة ألمانية أصلية راقية (Native C1 Rewrite).
-3. سبب التعديل في سطرين.`);
+        const reply = await callGeminiAI(`صحح هذه الجملة الألمانية لطالب B2/C1 باللغة العربية باختصار واضح:\nالكلمات المطلوبة: ${labSentenceTargets.map(w => w.display_form).join(' | ')}\nكتابة الطالب: "${txt}"\nأعطني: 1. التصحيح القواعدي الدقيق. 2. صياغة ألمانية أصلية راقية (Native C1 Rewrite). 3. سبب التعديل في سطرين.`);
         if (reply) { box.textContent = reply; addXP(25); saveDB(true); }
-      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; }
+      } catch (e) { box.textContent = `❌ ${e.message}`; }
     }
 
     async function evaluateGoetheText() {
@@ -1216,18 +1020,9 @@
       const box = document.getElementById('lab-goethe-result');
       box.classList.remove('hidden'); box.textContent = '⏳ Gemini يقيّم نصك بمعايير معهد غوته...';
       try {
-        const topic = document.getElementById('lab-goethe-topic').textContent;
-        const words = labGoetheTargets.map(w => w.display_form).join(', ');
-        const reply = await callGeminiAI(`أنت مصحح رسمي لامتحان Goethe-Zertifikat B2 (Schreiben Teil 1).
-الموضوع: ${topic}
-الكلمات المطلوب توظيفها: ${words}
-نص الطالب: "${txt}"
-قيّم النص بالعربية وأعطني:
-1. الدرجة التقديرية من 100 وتقييم سريع لـ (المحتوى، الترابط، القواعد، المفردات).
-2. أهم الأخطاء القواعدية وتصحيحها.
-3. نسخة محسّنة (B2+/C1) لنفس أفكار الطالب.`);
+        const reply = await callGeminiAI(`أنت مصحح رسمي لامتحان Goethe-Zertifikat B2 (Schreiben Teil 1).\nالموضوع: ${document.getElementById('lab-goethe-topic').textContent}\nالكلمات المطلوب توظيفها: ${labGoetheTargets.map(w => w.display_form).join(', ')}\nنص الطالب: "${txt}"\nقيّم النص بالعربية وأعطني: 1. الدرجة التقديرية من 100 وتقييم (المحتوى، الترابط، القواعد، المفردات). 2. أهم الأخطاء وتصحيحها. 3. نسخة محسّنة (B2+/C1).`);
         if (reply) { box.textContent = reply; addXP(40); saveDB(true); }
-      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; }
+      } catch (e) { box.textContent = `❌ ${e.message}`; }
     }
 
     async function generateAiStory() {
@@ -1236,15 +1031,9 @@
       const wrap = document.getElementById('lab-story-wrap'), box = document.getElementById('lab-story-result');
       wrap.classList.remove('hidden'); box.textContent = '⏳ Gemini يؤلّف قصة من كلماتك...';
       try {
-        const words = pool.map(w => `${w.display_form} (${w.translation_ar})`).join('\n');
-        const reply = await callGeminiAI(`اكتب قصة قصيرة ومشوّقة باللغة الألمانية (مستوى B2، حوالي 120 كلمة) تدمج فيها جميع هذه الكلمات بشكل طبيعي وضع كل كلمة مستخدمة بين نجمتين **الكلمة**، ثم أضف تحتها الترجمة العربية الكاملة للقصة:
-${words}`);
-        if (reply) {
-          box.textContent = reply;
-          lastGeneratedStoryDe = reply.split('\n\n')[0].replace(/\*\*/g, '');
-          addXP(20); saveDB(true);
-        }
-      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; }
+        const reply = await callGeminiAI(`اكتب قصة قصيرة ومشوّقة باللغة الألمانية (مستوى B2، حوالي 120 كلمة) تدمج فيها جميع هذه الكلمات بشكل طبيعي وضع كل كلمة مستخدمة بين نجمتين **الكلمة**، ثم أضف تحتها الترجمة العربية الكاملة:\n${pool.map(w => `${w.display_form} (${w.translation_ar})`).join('\n')}`);
+        if (reply) { box.textContent = reply; lastGeneratedStoryDe = reply.split('\n\n')[0].replace(/\*\*/g, ''); addXP(20); saveDB(true); }
+      } catch (e) { box.textContent = `❌ ${e.message}`; }
     }
     function speakGeneratedStory() { if (lastGeneratedStoryDe) speakGerman(lastGeneratedStoryDe); }
 
@@ -1253,84 +1042,62 @@ ${words}`);
       const leeches = db.vocab.filter(v => (v.srs?.lapses || 0) >= 2).slice(0, 8).map(v => v.display_form);
       box.classList.remove('hidden'); box.textContent = '⏳ Gemini يحلل بياناتك...'; btn.disabled = true;
       try {
-        const reply = await callGeminiAI(`حلّل إحصائيات طالب ألمانية وأعطه خطة عملية قصيرة (5 نقاط) بالعربية:
-- إجمالي المفردات: ${db.vocab.length}
-- المتقنة: ${document.getElementById('ai-m-mastered').textContent}
-- قيد التعلم: ${document.getElementById('ai-m-learning').textContent}
-- أصعب الكلمات: ${leeches.join(', ') || 'لا يوجد بعد'}`);
+        const reply = await callGeminiAI(`حلّل إحصائيات طالب ألمانية وأعطه خطة عملية قصيرة (5 نقاط) بالعربية:\n- إجمالي المفردات: ${db.vocab.length}\n- المتقنة: ${document.getElementById('ai-m-mastered').textContent}\n- قيد التعلم: ${document.getElementById('ai-m-learning').textContent}\n- أصعب الكلمات: ${leeches.join(', ') || 'لا يوجد بعد'}`);
         if (reply) { box.textContent = reply; playSuccessSfx(); }
-      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; } finally { btn.disabled = false; }
+      } catch (e) { box.textContent = `❌ ${e.message}`; } finally { btn.disabled = false; }
     }
 
     // ==================== SHADOWING CLICKABLE DICTIONARY ====================
     async function lookupShadowWord(rawWord) {
-      const clean = rawWord.replace(/[.,!?;:"„“()«»]/g, '').trim();
-      if (!clean) return;
+      const clean = rawWord.replace(/[.,!?;:"„“()«»]/g, '').trim(); if (!clean) return;
       const existing = db.vocab.find(v => normalizeLemma(v.lemma) === normalizeLemma(clean) || v.display_form.toLowerCase().includes(clean.toLowerCase()));
-      if (existing) {
-        openAiModal(`📚 موجودة في بنكك: ${existing.display_form}`, `المعنى: ${existing.translation_ar}\nالنوع: ${existing.type} • المستوى: ${existing.level}`);
-        return;
-      }
+      if (existing) { openAiModal(`📚 موجودة في بنكك: ${existing.display_form}`, `المعنى: ${existing.translation_ar}\nالنوع: ${existing.type} • المستوى: ${existing.level}`); return; }
       openAiModal(`🔍 قاموس فوري: ${clean}`, '⏳ جاري التحليل بـ Gemini AI...');
       try {
-        const reply = await callGeminiAI(`حلّل الكلمة الألمانية "${clean}" في سطرين فقط بالعربية، ثم أعطني سطراً أخيراً بصيغة:
-ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كانت اسماً] | [المعنى العربي المختصر]`);
+        const reply = await callGeminiAI(`حلّل الكلمة الألمانية "${clean}" في سطرين فقط بالعربية، ثم أعطني سطراً أخيراً بصيغة:\nADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كانت اسماً] | [المعنى العربي المختصر]`);
         if (reply) {
           document.getElementById('ai-modal-body').textContent = reply;
           const m = reply.match(/ADD_FORM:\s*(.+?)\s*\|\s*(.+)/i);
-          const form = m ? m[1].trim() : clean;
-          const ar = m ? m[2].trim() : 'معنى من الشادونغ';
+          const form = m ? m[1].trim() : clean, ar = m ? m[2].trim() : 'معنى من الشادونغ';
           const act = document.getElementById('ai-modal-actions');
           act.innerHTML = `<button onclick="quickAddShadowWord('${escapeHtml(form).replace(/'/g, "\\'")}', '${escapeHtml(ar).replace(/'/g, "\\'")}')" class="px-4 py-2 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl">+ أضف لبنك المفردات</button>`;
           act.classList.remove('hidden');
         }
-      } catch (e) { document.getElementById('ai-modal-body').textContent = `تعذر التحليل (${e.message}).`; }
+      } catch (e) { document.getElementById('ai-modal-body').textContent = `❌ ${e.message}`; }
     }
 
     function quickAddShadowWord(displayForm, translationAr) {
       const lm = normalizeLemma(displayForm);
-      if (db.vocab.some(v => normalizeLemma(v.lemma) === lm)) { showToast('الكلمة موجودة بالفعل في بنكك.'); closeAiModal(); return; }
+      if (db.vocab.some(v => normalizeLemma(v.lemma) === lm)) { showToast('الكلمة موجودة بالفعل.'); closeAiModal(); return; }
       const nowIso = new Date().toISOString();
-      db.vocab.unshift({
-        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
-        lemma: lm, display_form: displayForm, type: /^(der|die|das)\s+/i.test(displayForm) ? 'Nomen' : 'Verb',
-        category: 'شادونغ', level: 'B2', frequency: 'high', translation_ar: translationAr,
-        examples: [], occurrences: 1, dateAdded: nowIso,
-        srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }
-      });
+      db.vocab.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), lemma: lm, display_form: displayForm, type: /^(der|die|das)\s+/i.test(displayForm) ? 'Nomen' : 'Verb', category: 'شادونغ', level: 'B2', frequency: 'high', translation_ar: translationAr, examples: [], occurrences: 1, dateAdded: nowIso, srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' } });
       saveDB(true); closeAiModal(); playSuccessSfx(); showToast(`تمت إضافة «${displayForm}» لبنكك! ✅`);
     }
 
-    // ==================== HANDS-FREE AUDIO MODE ====================
+    // ==================== HANDS-FREE & BLITZ ====================
     let hfActive = false, hfTimer = null, hfIdx = 0;
     function stopHandsFree() {
-      hfActive = false; clearTimeout(hfTimer);
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      const btn = document.getElementById('hf-toggle-btn');
-      if (btn) { btn.textContent = '▶️ تشغيل الوضع الصوتي'; btn.className = 'flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl'; }
+      hfActive = false; clearTimeout(hfTimer); if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('hf-toggle-btn'); if (btn) { btn.textContent = '▶️ تشغيل الوضع الصوتي'; btn.className = 'w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl'; }
       const st = document.getElementById('hf-status'); if (st) st.textContent = 'متوقف';
     }
     function toggleHandsFree() {
       if (hfActive) { stopHandsFree(); return; }
-      const cards = getMatchingReviewCards();
-      if (!cards.length) { showToast('لا توجد بطاقات. فعّل «تدريب حر» أولاً.'); return; }
+      const cards = getMatchingReviewCards(); if (!cards.length) { showToast('لا توجد بطاقات. فعّل «تدريب حر».'); return; }
       hfActive = true; hfIdx = 0;
-      const btn = document.getElementById('hf-toggle-btn');
-      btn.textContent = '⏹️ إيقاف الوضع الصوتي'; btn.className = 'flex-1 py-3 bg-rose-600 text-white font-black text-sm rounded-2xl';
+      const btn = document.getElementById('hf-toggle-btn'); btn.textContent = '⏹️ إيقاف الوضع الصوتي'; btn.className = 'w-full py-3 bg-rose-600 text-white font-black text-sm rounded-2xl';
       const step = () => {
         if (!hfActive) return;
         const c = cards[hfIdx % cards.length];
         document.getElementById('hf-status').textContent = `بطاقة ${(hfIdx % cards.length) + 1} / ${cards.length} • استمع وتذكّر...`;
         document.getElementById('hf-word').innerHTML = colorizeGermanWord(c.display_form);
-        document.getElementById('hf-meaning').textContent = '...';
-        document.getElementById('hf-example').textContent = '';
+        document.getElementById('hf-meaning').textContent = '...'; document.getElementById('hf-example').textContent = '';
         speakGerman(c.display_form);
         hfTimer = setTimeout(() => {
           if (!hfActive) return;
           document.getElementById('hf-status').textContent = 'الإجابة والمثال:';
           document.getElementById('hf-meaning').textContent = c.translation_ar;
-          const ex = c.examples?.[0]?.de || '';
-          document.getElementById('hf-example').textContent = ex;
+          const ex = c.examples?.[0]?.de || ''; document.getElementById('hf-example').textContent = ex;
           if (ex) speakGerman(ex);
           hfTimer = setTimeout(() => { hfIdx++; step(); }, ex ? 5000 : 3000);
         }, 4000);
@@ -1338,16 +1105,12 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       step();
     }
 
-    // ==================== 60-SEC BLITZ & BOSS BATTLE ====================
     let blitzActive = false, blitzInterval = null, blitzTime = 60, blitzScore = 0, blitzBossHp = 100, blitzMode = 'articles', blitzCurrentAns = '';
     function setReviewMode(mode) {
-      stopHandsFree(); stopBlitz();
-      if (sessionActive) endReviewSession();
+      stopHandsFree(); stopBlitz(); if (sessionActive) endReviewSession();
       ['anki', 'handsfree', 'blitz'].forEach(m => {
         const b = document.getElementById(`mode-btn-${m}`);
-        b.className = m === mode
-          ? 'py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition'
-          : 'py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition';
+        b.className = m === mode ? 'py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition' : 'py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition';
       });
       document.getElementById('review-setup').classList.toggle('hidden', mode !== 'anki');
       document.getElementById('handsfree-panel').classList.toggle('hidden', mode !== 'handsfree');
@@ -1355,46 +1118,33 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       document.getElementById('blitz-highscore').textContent = localStorage.getItem('de_vocab_blitz_hs') || '0';
       playWhoosh();
     }
-
     function startBlitz(mode) {
       blitzMode = mode;
       const nouns = db.vocab.filter(v => /^(der|die|das)\s+/i.test(v.display_form));
-      if (mode === 'articles' && nouns.length < 4) { showToast('تحتاج 4 أسماء بأدوات تعريف على الأقل.'); return; }
+      if (mode === 'articles' && nouns.length < 4) { showToast('تحتاج 4 أسماء بأدوات تعريف.'); return; }
       if (mode === 'meaning' && db.vocab.length < 4) { showToast('تحتاج 4 مفردات على الأقل.'); return; }
       blitzActive = true; blitzTime = 60; blitzScore = 0; blitzBossHp = 100;
-      document.getElementById('blitz-start-view').classList.add('hidden');
-      document.getElementById('blitz-hud').classList.remove('hidden');
-      document.getElementById('blitz-arena').classList.remove('hidden');
+      document.getElementById('blitz-start-view').classList.add('hidden'); document.getElementById('blitz-hud').classList.remove('hidden'); document.getElementById('blitz-arena').classList.remove('hidden');
       updateBlitzHud(); nextBlitzQuestion();
-      clearInterval(blitzInterval);
-      blitzInterval = setInterval(() => {
-        blitzTime--; updateBlitzHud();
-        if (blitzTime <= 0) finishBlitz(false);
-      }, 1000);
+      clearInterval(blitzInterval); blitzInterval = setInterval(() => { blitzTime--; updateBlitzHud(); if (blitzTime <= 0) finishBlitz(false); }, 1000);
     }
-
     function updateBlitzHud() {
-      document.getElementById('blitz-timer').textContent = blitzTime;
-      document.getElementById('blitz-score').textContent = blitzScore;
-      document.getElementById('blitz-boss-hp').textContent = `${Math.max(0, blitzBossHp)}%`;
-      document.getElementById('blitz-boss-bar').style.width = `${Math.max(0, blitzBossHp)}%`;
+      document.getElementById('blitz-timer').textContent = blitzTime; document.getElementById('blitz-score').textContent = blitzScore;
+      document.getElementById('blitz-boss-hp').textContent = `${Math.max(0, blitzBossHp)}%`; document.getElementById('blitz-boss-bar').style.width = `${Math.max(0, blitzBossHp)}%`;
     }
-
     function nextBlitzQuestion() {
       if (!blitzActive) return;
       const optBox = document.getElementById('blitz-options');
       if (blitzMode === 'articles') {
         const nouns = db.vocab.filter(v => /^(der|die|das)\s+/i.test(v.display_form));
-        const item = nouns[Math.floor(Math.random() * nouns.length)];
-        const m = item.display_form.match(/^(der|die|das)\s+([^,]+)/i);
+        const item = nouns[Math.floor(Math.random() * nouns.length)], m = item.display_form.match(/^(der|die|das)\s+([^,]+)/i);
         blitzCurrentAns = m[1].toLowerCase();
-        document.getElementById('blitz-q-type').textContent = `اختر أداة التعريف الصحيحة (${item.translation_ar})`;
+        document.getElementById('blitz-q-type').textContent = `اختر أداة التعريف (${item.translation_ar})`;
         document.getElementById('blitz-question').textContent = `___ ${m[2].trim()}`;
         optBox.className = 'grid grid-cols-3 gap-2';
         optBox.innerHTML = ['der', 'die', 'das'].map(a => `<button onclick="answerBlitz('${a}')" class="py-3.5 rounded-2xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-base font-black de-text text-white">${a}</button>`).join('');
       } else {
-        const pool = [...db.vocab].sort(() => Math.random() - 0.5).slice(0, 4);
-        const target = pool[0];
+        const pool = [...db.vocab].sort(() => Math.random() - 0.5).slice(0, 4), target = pool[0];
         blitzCurrentAns = target.translation_ar;
         document.getElementById('blitz-q-type').textContent = 'اختر المعنى الصحيح بسرعة:';
         document.getElementById('blitz-question').innerHTML = colorizeGermanWord(target.display_form);
@@ -1402,18 +1152,12 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         optBox.innerHTML = pool.sort(() => Math.random() - 0.5).map(p => `<button onclick="answerBlitz('${escapeHtml(p.translation_ar).replace(/'/g, "\\'")}')" class="py-3 px-2 rounded-2xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-sm font-bold text-white">${escapeHtml(p.translation_ar)}</button>`).join('');
       }
     }
-
     function answerBlitz(ans) {
       if (!blitzActive) return;
-      if (ans === blitzCurrentAns) {
-        blitzScore += 10; blitzBossHp -= 10; playSuccessSfx();
-        if (blitzBossHp <= 0) { finishBlitz(true); return; }
-      } else {
-        blitzBossHp = Math.min(100, blitzBossHp + 5); playErrorSfx();
-      }
+      if (ans === blitzCurrentAns) { blitzScore += 10; blitzBossHp -= 10; playSuccessSfx(); if (blitzBossHp <= 0) { finishBlitz(true); return; } }
+      else { blitzBossHp = Math.min(100, blitzBossHp + 5); playErrorSfx(); }
       updateBlitzHud(); nextBlitzQuestion();
     }
-
     function finishBlitz(won) {
       stopBlitz();
       const prevHs = Number(localStorage.getItem('de_vocab_blitz_hs') || 0);
@@ -1424,33 +1168,14 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       if (won) playLevelUpSfx();
       showToast(won ? `🏆 هزمت الزعيم! نتيجتك ${blitzScore} (+${xpGain} XP)` : `⏱ انتهى الوقت! نتيجتك ${blitzScore} (+${xpGain} XP)`);
     }
+    function stopBlitz() { blitzActive = false; clearInterval(blitzInterval); ['blitz-start-view', 'blitz-hud', 'blitz-arena'].forEach((id, i) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', i !== 0); }); }
 
-    function stopBlitz() {
-      blitzActive = false; clearInterval(blitzInterval);
-      const sv = document.getElementById('blitz-start-view'), hud = document.getElementById('blitz-hud'), ar = document.getElementById('blitz-arena');
-      if (sv) sv.classList.remove('hidden'); if (hud) hud.classList.add('hidden'); if (ar) ar.classList.add('hidden');
-    }
-
-    // ==================== EDIT CARD & NOTES ====================
-    function openEditModal(id) {
-      const v = db.vocab.find(x => x.id === id); if (!v) return;
-      document.getElementById('edit-word-id').value = v.id;
-      document.getElementById('edit-display').value = v.display_form || '';
-      document.getElementById('edit-ar').value = v.translation_ar || '';
-      document.getElementById('edit-note').value = v.note || '';
-      document.getElementById('edit-modal').classList.remove('hidden');
-    }
+    // ==================== EDIT MODAL ====================
+    function openEditModal(id) { const v = db.vocab.find(x => x.id === id); if (!v) return; document.getElementById('edit-word-id').value = v.id; document.getElementById('edit-display').value = v.display_form || ''; document.getElementById('edit-ar').value = v.translation_ar || ''; document.getElementById('edit-note').value = v.note || ''; document.getElementById('edit-modal').classList.remove('hidden'); }
     function closeEditModal() { document.getElementById('edit-modal').classList.add('hidden'); }
-    function saveWordEdit() {
-      const id = document.getElementById('edit-word-id').value;
-      const v = db.vocab.find(x => x.id === id); if (!v) return;
-      v.display_form = document.getElementById('edit-display').value.trim() || v.display_form;
-      v.translation_ar = document.getElementById('edit-ar').value.trim() || v.translation_ar;
-      v.note = document.getElementById('edit-note').value.trim();
-      closeEditModal(); saveDB(true); showToast('تم حفظ التعديلات! ✏️');
-    }
+    function saveWordEdit() { const v = db.vocab.find(x => x.id === document.getElementById('edit-word-id').value); if (!v) return; v.display_form = document.getElementById('edit-display').value.trim() || v.display_form; v.translation_ar = document.getElementById('edit-ar').value.trim() || v.translation_ar; v.note = document.getElementById('edit-note').value.trim(); closeEditModal(); saveDB(true); showToast('تم حفظ التعديلات! ✏️'); }
 
-    // ==================== CORE XP, LEVELS & ACHIEVEMENTS ====================
+    // ==================== CORE XP, LEVELS & ANALYTICS ====================
     const VOCAB_TYPES = [
       { key: 'all', label: 'الكل', badgeCls: 'bg-slate-800 text-slate-200 border border-slate-700' },
       { key: 'Nomen', label: 'أسماء', badgeCls: 'bg-sky-500/15 text-sky-300 border border-sky-500/30' },
@@ -1474,9 +1199,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       reviewStyle = style;
       ['self', 'mcq'].forEach(s => {
         const b = document.getElementById(`style-btn-${s}`);
-        b.className = s === style
-          ? 'py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition'
-          : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition';
+        b.className = s === style ? 'py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition' : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition';
       });
       playWhoosh();
     }
@@ -1486,13 +1209,12 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       while (rem >= lvl * 100) { rem -= lvl * 100; lvl++; }
       const nextXp = lvl * 100, pct = Math.min(100, Math.round((rem / nextXp) * 100));
       let stage = 'الطور 1 • تأسيس القاعدة', nextUnlock = 'الطور 2 عند Lv.5';
-      if (lvl >= 20) { stage = 'الطور 5 • إتقان أسطوري (Mastery)'; nextUnlock = 'وصلت للطور الأعلى!'; }
+      if (lvl >= 20) { stage = 'الطور 5 • إتقان أسطوري'; nextUnlock = 'وصلت للطور الأعلى!'; }
       else if (lvl >= 15) { stage = 'الطور 4 • طلاقة متقدمة (C1)'; nextUnlock = 'الطور 5 عند Lv.20'; }
       else if (lvl >= 10) { stage = 'الطور 3 • جاهزية غوته (B2)'; nextUnlock = 'الطور 4 عند Lv.15'; }
       else if (lvl >= 5) { stage = 'الطور 2 • تسارع المفردات'; nextUnlock = 'الطور 3 عند Lv.10'; }
       return { lvl, currentXp: rem, nextXp, pct, stage, nextUnlock };
     }
-
     function addXP(amount) {
       if (!db.stats.pet) db.stats.pet = { name: 'Core', xp: 0 };
       const before = getLevelInfo(db.stats.pet.xp).lvl;
@@ -1501,39 +1223,27 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       if (after > before) { playLevelUpSfx(); showToast(`🔥 LEVEL UP! وصلت إلى Lv.${after}!`); }
       pulseCore(); renderCoreUI();
     }
-
     function renderCoreUI() {
       const info = getLevelInfo(db.stats.pet?.xp || 0);
       document.getElementById('hdr-lvl').textContent = info.lvl;
       document.getElementById('core-stage-desc').textContent = `${info.stage} • ${db.stats.pet?.xp || 0} XP`;
-      document.getElementById('core-lvl').textContent = info.lvl;
-      document.getElementById('core-xp').textContent = info.currentXp;
-      document.getElementById('core-next-xp').textContent = info.nextXp;
-      document.getElementById('core-xp-bar').style.width = `${Math.max(5, info.pct)}%`;
+      document.getElementById('core-lvl').textContent = info.lvl; document.getElementById('core-xp').textContent = info.currentXp;
+      document.getElementById('core-next-xp').textContent = info.nextXp; document.getElementById('core-xp-bar').style.width = `${Math.max(5, info.pct)}%`;
       document.getElementById('core-next-unlock').textContent = info.nextUnlock;
     }
-
     function colorizeGermanWord(text) {
-      return escapeHtml(text || '')
-        .replace(/\b(der)\b/gi, '<span class="text-sky-400 font-black">$1</span>')
-        .replace(/\b(die)\b/gi, '<span class="text-rose-400 font-black">$1</span>')
-        .replace(/\b(das)\b/gi, '<span class="text-emerald-400 font-black">$1</span>');
+      return escapeHtml(text || '').replace(/\b(der)\b/gi, '<span class="text-sky-400 font-black">$1</span>').replace(/\b(die)\b/gi, '<span class="text-rose-400 font-black">$1</span>').replace(/\b(das)\b/gi, '<span class="text-emerald-400 font-black">$1</span>');
     }
 
     function renderSmartAnalytics() {
       const vocab = db.vocab || [], episodes = db.shadowing || [];
-      const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-      const weights = { A1: 1, A2: 1.5, B1: 2.5, B2: 4, C1: 6, C2: 8 };
+      const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'], weights = { A1: 1, A2: 1.5, B1: 2.5, B2: 4, C1: 6, C2: 8 };
       let masteredVocab = 0, learningVocab = 0, leeches = [], totalReps = 0, totalLapses = 0, weightedPoints = 0;
-
       const levelStats = {}; levels.forEach(l => levelStats[l] = { total: 0, active: 0 });
       const typeStats = {}; VOCAB_TYPES.filter(t => t.key !== 'all').forEach(t => typeStats[t.key] = { label: t.label, total: 0, active: 0 });
-
       vocab.forEach(v => {
-        const lvl = levels.includes(v.level) ? v.level : 'B1';
-        const srs = v.srs || { reps: 0, interval: 0, lapses: 0, ease: 2.5 };
-        const isMastered = srs.reps >= 2 && srs.interval >= 4;
-        const isLearning = !isMastered && srs.reps >= 1;
+        const lvl = levels.includes(v.level) ? v.level : 'B1', srs = v.srs || { reps: 0, interval: 0, lapses: 0, ease: 2.5 };
+        const isMastered = srs.reps >= 2 && srs.interval >= 4, isLearning = !isMastered && srs.reps >= 1;
         levelStats[lvl].total++;
         if (isMastered) { levelStats[lvl].active++; masteredVocab++; weightedPoints += weights[lvl]; }
         else if (isLearning) { levelStats[lvl].active++; learningVocab++; weightedPoints += weights[lvl] * 0.45; }
@@ -1541,10 +1251,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         totalReps += srs.reps || 0; totalLapses += srs.lapses || 0;
         if (typeStats[v.type]) { typeStats[v.type].total++; if (isMastered || isLearning) typeStats[v.type].active++; }
       });
-
-      let masteredShadow = 0;
-      episodes.forEach(ep => (ep.sentences || []).forEach(s => { if (s.mastered) { masteredShadow++; weightedPoints += 5; } }));
-
+      let masteredShadow = 0; episodes.forEach(ep => (ep.sentences || []).forEach(s => { if (s.mastered) { masteredShadow++; weightedPoints += 5; } }));
       const score = weightedPoints > 0 ? Math.min(100, Math.round((Math.log10(weightedPoints + 10) - 1) * 40)) : 0;
       let cefr = 'A1', summary = 'ابدأ بمراجعة الكلمات اليومية وسيرتفع مؤشر الطلاقة الفعلي فوراً.';
       if (score >= 88) { cefr = 'C2'; summary = 'إتقان كامل للمفردات والتراكيب المتقدمة!'; }
@@ -1553,189 +1260,80 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       else if (score >= 36) { cefr = 'B1'; summary = 'أساس قوي! واصل المراجعة واستخدم مختبر الإنتاج النشط.'; }
       else if (score >= 16) { cefr = 'A2'; summary = 'تقدم واضح وممتاز! كل جلسة تقرّبك من B1.'; }
 
-      document.getElementById('hdr-cefr-pill').textContent = cefr;
-      document.getElementById('ai-cefr-level').textContent = cefr;
-      document.getElementById('ai-fluency-score').textContent = `${score}%`;
-      document.getElementById('ai-fluency-bar').style.width = `${Math.max(4, score)}%`;
-      document.getElementById('ai-fluency-summary').textContent = summary;
-      document.getElementById('ai-m-mastered').textContent = masteredVocab;
-      document.getElementById('ai-m-learning').textContent = learningVocab;
-      document.getElementById('ai-m-leeches').textContent = leeches.length;
+      document.getElementById('hdr-cefr-pill').textContent = cefr; document.getElementById('ai-cefr-level').textContent = cefr;
+      document.getElementById('ai-fluency-score').textContent = `${score}%`; document.getElementById('ai-fluency-bar').style.width = `${Math.max(4, score)}%`;
+      document.getElementById('ai-fluency-summary').textContent = summary; document.getElementById('ai-m-mastered').textContent = masteredVocab;
+      document.getElementById('ai-m-learning').textContent = learningVocab; document.getElementById('ai-m-leeches').textContent = leeches.length;
       document.getElementById('ai-m-retention').textContent = (totalReps + totalLapses) > 0 ? `${Math.round((totalReps / (totalReps + totalLapses)) * 100)}%` : '—';
 
-      document.getElementById('ai-cefr-bars').innerHTML = levels.map(l => {
-        const s = levelStats[l], pct = s.total ? Math.round((s.active / s.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-bold de-text text-sky-300">${l}</span><span class="text-slate-400">${s.active}/${s.total} (${pct}%)</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width:${pct}%"></div></div></div>`;
-      }).join('');
-
-      document.getElementById('ai-type-bars').innerHTML = Object.entries(typeStats).map(([, s]) => {
-        const pct = s.total ? Math.round((s.active / s.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.active}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-emerald-500 to-sky-400" style="width:${pct}%"></div></div></div>`;
-      }).join('');
-
-      const streak = getActiveStreak();
+      document.getElementById('ai-cefr-bars').innerHTML = levels.map(l => { const s = levelStats[l], pct = s.total ? Math.round((s.active / s.total) * 100) : 0; return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-bold de-text text-sky-300">${l}</span><span class="text-slate-400">${s.active}/${s.total} (${pct}%)</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width:${pct}%"></div></div></div>`; }).join('');
+      document.getElementById('ai-type-bars').innerHTML = Object.entries(typeStats).map(([, s]) => { const pct = s.total ? Math.round((s.active / s.total) * 100) : 0; return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.active}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-emerald-500 to-sky-400" style="width:${pct}%"></div></div></div>`; }).join('');
       const achs = [
         { icon: '📚', title: 'جامع 500 مفردة', ok: vocab.length >= 500 },
-        { icon: '🔥', title: 'مواظبة 7 أيام', ok: streak >= 7 },
+        { icon: '🔥', title: 'مواظبة 7 أيام', ok: getActiveStreak() >= 7 },
         { icon: '🎯', title: 'إتقان 50 كلمة', ok: (masteredVocab + learningVocab) >= 50 },
         { icon: '🎧', title: 'إتقان 10 شادونغ', ok: masteredShadow >= 10 },
         { icon: '⚡', title: 'بطل السرعة (100+)', ok: Number(localStorage.getItem('de_vocab_blitz_hs') || 0) >= 100 },
         { icon: '🏆', title: 'المستوى 10+', ok: getLevelInfo(db.stats.pet?.xp || 0).lvl >= 10 }
       ];
-      document.getElementById('achievements-grid').innerHTML = achs.map(a => `
-        <div class="p-2.5 rounded-2xl border text-center ${a.ok ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-slate-900/70 border-slate-800 text-slate-500 opacity-60'}">
-          <div class="text-xl">${a.icon}</div>
-          <div class="text-xs font-bold mt-1">${a.title}</div>
-        </div>
-      `).join('');
+      document.getElementById('achievements-grid').innerHTML = achs.map(a => `<div class="p-2.5 rounded-2xl border text-center ${a.ok ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-slate-900/70 border-slate-800 text-slate-500 opacity-60'}"><div class="text-xl">${a.icon}</div><div class="text-xs font-bold mt-1">${a.title}</div></div>`).join('');
     }
 
-    // ==================== INDEXEDDB AUDIO ====================
-    function openAudioDB() {
-      return new Promise((res, rej) => {
-        const req = indexedDB.open('shadowing_audio_store_v1', 1);
-        req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains('audios')) e.target.result.createObjectStore('audios', { keyPath: 'id' }); };
-        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
-      });
-    }
+    // ==================== AUDIO DB & IMPORT ====================
+    function openAudioDB() { return new Promise((res, rej) => { const req = indexedDB.open('shadowing_audio_store_v1', 1); req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains('audios')) e.target.result.createObjectStore('audios', { keyPath: 'id' }); }; req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error); }); }
     async function saveAudioBlob(id, blob) { const idb = await openAudioDB(); return new Promise((res, rej) => { const tx = idb.transaction('audios', 'readwrite'); tx.objectStore('audios').put({ id, blob }); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
     async function getAudioBlob(id) { const idb = await openAudioDB(); return new Promise((res, rej) => { const req = idb.transaction('audios', 'readonly').objectStore('audios').get(id); req.onsuccess = () => res(req.result ? req.result.blob : null); req.onerror = () => rej(req.error); }); }
     async function deleteAudioBlob(id) { const idb = await openAudioDB(); return new Promise((res, rej) => { const tx = idb.transaction('audios', 'readwrite'); tx.objectStore('audios').delete(id); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
 
-    // ==================== SRT & UNIFIED IMPORT ====================
-    function parseTimeToSeconds(str) {
-      if (typeof str === 'number') return str;
-      const p = (str || '').toString().trim().replace(',', '.').split(':').map(Number);
-      return p.some(isNaN) ? 0 : p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0] || 0;
-    }
-    function formatSecDisplay(sec) {
-      const s = Math.max(0, Number(sec) || 0);
-      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`;
-    }
-    function parseSrtContent(t) {
-      const map = new Map();
-      t.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim().split(/\n\s*\n/).forEach(b => {
-        const l = b.trim().split('\n'); if (l.length < 2) return;
-        const id = parseInt(l[0].trim(), 10), tl = l.find(x => x.includes('-->'));
-        if (!tl || isNaN(id)) return;
-        const [a, c] = tl.split('-->').map(s => s.trim().split(' ')[0]);
-        const s1 = parseTimeToSeconds(a), s2 = parseTimeToSeconds(c);
-        if (s2 > s1) map.set(id, { startSec: s1, endSec: s2 });
-      });
-      return map;
-    }
-    function handleFileUpload(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => {
-        document.getElementById('json-paste-area').value = ev.target.result;
-        if (!document.getElementById('podcast-title').value) document.getElementById('podcast-title').value = f.name.replace(/\.(json|txt)$/i, '');
-      };
-      r.readAsText(f);
-    }
-    function handleUnifiedAudioSelect(e) {
-      const f = e.target.files[0]; if (!f) return; pendingAudioFile = f;
-      document.getElementById('uni-audio-status').textContent = `✅ ${f.name}`;
-      if (!document.getElementById('podcast-title').value.trim()) document.getElementById('podcast-title').value = f.name.replace(/\.[^.]+$/, '');
-    }
-    function handleUnifiedSrtSelect(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = (ev) => { pendingSrtMap = parseSrtContent(ev.target.result); document.getElementById('uni-srt-status').textContent = `✅ ${pendingSrtMap.size} بلوك`; };
-      r.readAsText(f);
-    }
-    function resetImportForm() {
-      pendingAudioFile = null; pendingSrtMap = null;
-      ['json-paste-area', 'podcast-title', 'json-file-input', 'uni-audio-file', 'uni-srt-file'].forEach(id => document.getElementById(id).value = '');
-      document.getElementById('uni-audio-status').textContent = 'اختياري للمفردات فقط';
-      document.getElementById('uni-srt-status').textContent = 'يطابق srt_ids بالمللي ثانية';
-    }
-    async function processUnifiedImport(silent = false) {
-      const raw = document.getElementById('json-paste-area').value;
-      const title = document.getElementById('podcast-title').value.trim() || `بودكاست #${db.podcasts.length + 1}`;
-      if (!raw.trim()) { showImportMessage('الصق أو ارفع ملف JSON أولاً.', 'error'); return; }
-      let parsed;
-      try { parsed = JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '')); }
-      catch (err) { showImportMessage(`خطأ JSON: ${err.message}`, 'error'); return; }
+    function parseTimeToSeconds(str) { if (typeof str === 'number') return str; const p = (str || '').toString().trim().replace(',', '.').split(':').map(Number); return p.some(isNaN) ? 0 : p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0] || 0; }
+    function formatSecDisplay(sec) { const s = Math.max(0, Number(sec) || 0); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`; }
+    function parseSrtContent(t) { const map = new Map(); t.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim().split(/\n\s*\n/).forEach(b => { const l = b.trim().split('\n'); if (l.length < 2) return; const id = parseInt(l[0].trim(), 10), tl = l.find(x => x.includes('-->')); if (!tl || isNaN(id)) return; const [a, c] = tl.split('-->').map(s => s.trim().split(' ')[0]), s1 = parseTimeToSeconds(a), s2 = parseTimeToSeconds(c); if (s2 > s1) map.set(id, { startSec: s1, endSec: s2 }); }); return map; }
+    function handleFileUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { document.getElementById('json-paste-area').value = ev.target.result; if (!document.getElementById('podcast-title').value) document.getElementById('podcast-title').value = f.name.replace(/\.(json|txt)$/i, ''); }; r.readAsText(f); }
+    function handleUnifiedAudioSelect(e) { const f = e.target.files[0]; if (!f) return; pendingAudioFile = f; document.getElementById('uni-audio-status').textContent = `✅ ${f.name}`; if (!document.getElementById('podcast-title').value.trim()) document.getElementById('podcast-title').value = f.name.replace(/\.[^.]+$/, ''); }
+    function handleUnifiedSrtSelect(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { pendingSrtMap = parseSrtContent(ev.target.result); document.getElementById('uni-srt-status').textContent = `✅ ${pendingSrtMap.size} بلوك`; }; r.readAsText(f); }
+    function resetImportForm() { pendingAudioFile = null; pendingSrtMap = null; ['json-paste-area', 'podcast-title', 'json-file-input', 'uni-audio-file', 'uni-srt-file'].forEach(id => document.getElementById(id).value = ''); document.getElementById('uni-audio-status').textContent = 'اختياري للمفردات فقط'; document.getElementById('uni-srt-status').textContent = 'يطابق srt_ids بالمللي ثانية'; }
 
+    async function processUnifiedImport(silent = false) {
+      const raw = document.getElementById('json-paste-area').value, title = document.getElementById('podcast-title').value.trim() || `بودكاست #${db.podcasts.length + 1}`;
+      if (!raw.trim()) { showImportMessage('الصق أو ارفع ملف JSON أولاً.', 'error'); return; }
+      let parsed; try { parsed = JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '')); } catch (err) { showImportMessage(`خطأ JSON: ${err.message}`, 'error'); return; }
       let vocabItems = [], shadowItems = [];
       if (Array.isArray(parsed)) { if (parsed[0]?.sentence_de && !parsed[0]?.display_form) shadowItems = parsed; else vocabItems = parsed; }
       else if (parsed && typeof parsed === 'object') { vocabItems = parsed.vocabulary || []; shadowItems = parsed.shadowing || []; }
-
       let newAdded = 0, mergedCount = 0;
       if (vocabItems.length) {
-        const map = new Map(); db.vocab.forEach(v => map.set(normalizeLemma(v.lemma), v));
-        const nowIso = new Date().toISOString();
+        const map = new Map(); db.vocab.forEach(v => map.set(normalizeLemma(v.lemma), v)); const nowIso = new Date().toISOString();
         vocabItems.forEach(item => {
-          const lm = normalizeLemma(item.lemma || item.display_form);
-          if (!lm || !item.display_form) return;
+          const lm = normalizeLemma(item.lemma || item.display_form); if (!lm || !item.display_form) return;
           const ex = (item.example_de || '').trim() ? { de: item.example_de.trim(), ar: (item.example_ar || '').trim(), podcast: title } : null;
-          if (map.has(lm)) {
-            const exi = map.get(lm); exi.occurrences = (exi.occurrences || 1) + 1;
-            if (ex && !exi.examples.some(x => x.de.toLowerCase() === ex.de.toLowerCase())) exi.examples.push(ex);
-            mergedCount++;
-          } else {
-            const entry = {
-              id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()),
-              lemma: lm, display_form: item.display_form.trim(), type: normalizeType(item.type, item.display_form),
-              category: (item.category || 'عام').trim(), level: (item.level || 'B1').toUpperCase().trim(),
-              frequency: (item.frequency || 'medium').toLowerCase().trim(), translation_ar: (item.translation_ar || '').trim(),
-              examples: ex ? [ex] : [], occurrences: 1, dateAdded: nowIso,
-              srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }
-            };
-            db.vocab.unshift(entry); map.set(lm, entry); newAdded++;
-          }
+          if (map.has(lm)) { const exi = map.get(lm); exi.occurrences = (exi.occurrences || 1) + 1; if (ex && !exi.examples.some(x => x.de.toLowerCase() === ex.de.toLowerCase())) exi.examples.push(ex); mergedCount++; }
+          else { const entry = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), lemma: lm, display_form: item.display_form.trim(), type: normalizeType(item.type, item.display_form), category: (item.category || 'عام').trim(), level: (item.level || 'B1').toUpperCase().trim(), frequency: (item.frequency || 'medium').toLowerCase().trim(), translation_ar: (item.translation_ar || '').trim(), examples: ex ? [ex] : [], occurrences: 1, dateAdded: nowIso, srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' } }; db.vocab.unshift(entry); map.set(lm, entry); newAdded++; }
         });
       }
-
       let shadowCount = 0;
       if (shadowItems.length) {
         const sentences = [];
         shadowItems.forEach((item, idx) => {
           if (!(item.sentence_de || '').trim()) return;
           let s1 = parseTimeToSeconds(item.start_time), s2 = parseTimeToSeconds(item.end_time);
-          if (pendingSrtMap && Array.isArray(item.srt_ids) && item.srt_ids.length) {
-            const valid = item.srt_ids.map(id => pendingSrtMap.get(Number(id))).filter(Boolean);
-            if (valid.length) { s1 = valid[0].startSec; s2 = valid[valid.length - 1].endSec; }
-          }
+          if (pendingSrtMap && Array.isArray(item.srt_ids) && item.srt_ids.length) { const valid = item.srt_ids.map(id => pendingSrtMap.get(Number(id))).filter(Boolean); if (valid.length) { s1 = valid[0].startSec; s2 = valid[valid.length - 1].endSec; } }
           if (s2 <= s1) s2 = s1 + 4;
-          sentences.push({
-            id: `s_${Date.now()}_${idx}`, startSec: Number(s1.toFixed(3)), endSec: Number(s2.toFixed(3)),
-            sentence_de: item.sentence_de.trim(), translation_ar: (item.translation_ar || '').trim(),
-            focus_phrase: (item.focus_phrase || '').trim(), usage_note: (item.usage_note || '').trim(),
-            level: (item.level || 'B2').toUpperCase().trim(), category: (item.category || 'عام').trim(), practiced: 0, mastered: false
-          });
+          sentences.push({ id: `s_${Date.now()}_${idx}`, startSec: Number(s1.toFixed(3)), endSec: Number(s2.toFixed(3)), sentence_de: item.sentence_de.trim(), translation_ar: (item.translation_ar || '').trim(), focus_phrase: (item.focus_phrase || '').trim(), usage_note: (item.usage_note || '').trim(), level: (item.level || 'B2').toUpperCase().trim(), category: (item.category || 'عام').trim(), practiced: 0, mastered: false });
         });
-        if (sentences.length) {
-          const epId = `ep_${Date.now()}`;
-          if (pendingAudioFile) try { await saveAudioBlob(epId, pendingAudioFile); } catch (e) {}
-          db.shadowing.unshift({ id: epId, title, date: new Date().toLocaleDateString('ar-EG'), sentences });
-          activeEpisodeId = epId; activeSentenceIdx = 0; shadowCount = sentences.length;
-        }
+        if (sentences.length) { const epId = `ep_${Date.now()}`; if (pendingAudioFile) try { await saveAudioBlob(epId, pendingAudioFile); } catch (e) {} db.shadowing.unshift({ id: epId, title, date: new Date().toLocaleDateString('ar-EG'), sentences }); activeEpisodeId = epId; activeSentenceIdx = 0; shadowCount = sentences.length; }
       }
-
       db.podcasts.unshift({ id: String(Date.now()), title, date: new Date().toLocaleDateString('ar-EG'), newAdded, merged: mergedCount, shadowCount });
-      if (!silent) addXP(30);
-      saveDB(true);
-      if (shadowCount) await loadEpisodeAudio(activeEpisodeId);
-      resetImportForm();
+      if (!silent) addXP(30); saveDB(true); if (shadowCount) await loadEpisodeAudio(activeEpisodeId); resetImportForm();
       const summary = `+${newAdded} مفردة • ${shadowCount} جملة شادونغ`;
-      if (!silent) showImportMessage(`✅ تمت إضافة «${escapeHtml(title)}»: <b>${summary}</b>`, 'success');
-      showToast(summary);
+      if (!silent) showImportMessage(`✅ تمت إضافة «${escapeHtml(title)}»: <b>${summary}</b>`, 'success'); showToast(summary);
     }
-    function showImportMessage(html, type) {
-      const b = document.getElementById('import-result');
-      b.className = `p-3.5 rounded-2xl text-xs border ${type === 'success' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border-rose-500/30'}`;
-      b.innerHTML = html; b.classList.remove('hidden');
-    }
+    function showImportMessage(html, type) { const b = document.getElementById('import-result'); b.className = `p-3.5 rounded-2xl text-xs border ${type === 'success' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border-rose-500/30'}`; b.innerHTML = html; b.classList.remove('hidden'); }
 
-    // ==================== SHADOWING STUDIO ====================
+    // ==================== SHADOWING ====================
     function getActiveEpisode() { return db.shadowing.find(e => e.id === activeEpisodeId) || db.shadowing[0] || null; }
     function getFilteredShadowSentences(ep) { const c = document.getElementById('sh-filter-cat').value; return ep ? ep.sentences.filter(s => c === 'all' || s.category === c) : []; }
-
     async function loadEpisodeAudio(epId) {
-      stopShadowPlayback();
-      const el = document.getElementById('shadow-audio-el');
+      stopShadowPlayback(); const el = document.getElementById('shadow-audio-el');
       if (currentAudioUrl) { URL.revokeObjectURL(currentAudioUrl); currentAudioUrl = null; }
       try {
         const blob = await getAudioBlob(epId);
@@ -1745,14 +1343,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
     }
     async function reattachEpisodeAudio(e) { const f = e.target.files[0], ep = getActiveEpisode(); if (!f || !ep) return; await saveAudioBlob(ep.id, f); await loadEpisodeAudio(ep.id); showToast('تم ربط الصوت! 🎧'); }
     async function selectShadowEpisode(id) { stopShadowPlayback(); activeEpisodeId = id; activeSentenceIdx = 0; renderShadowUI(); await loadEpisodeAudio(id); }
-    async function deleteShadowEpisode() {
-      const ep = getActiveEpisode(); if (!ep || !confirm(`حذف «${ep.title}»؟`)) return;
-      stopShadowPlayback(); await deleteAudioBlob(ep.id);
-      db.shadowing = db.shadowing.filter(e => e.id !== ep.id);
-      activeEpisodeId = db.shadowing[0]?.id || null; activeSentenceIdx = 0;
-      saveDB(true); if (activeEpisodeId) await loadEpisodeAudio(activeEpisodeId);
-    }
-
+    async function deleteShadowEpisode() { const ep = getActiveEpisode(); if (!ep || !confirm(`حذف «${ep.title}»؟`)) return; stopShadowPlayback(); await deleteAudioBlob(ep.id); db.shadowing = db.shadowing.filter(e => e.id !== ep.id); activeEpisodeId = db.shadowing[0]?.id || null; activeSentenceIdx = 0; saveDB(true); if (activeEpisodeId) await loadEpisodeAudio(activeEpisodeId); }
     function renderShadowUI() {
       const bar = document.getElementById('shadow-episodes-bar'), player = document.getElementById('sh-player-card'), empty = document.getElementById('sh-empty-state'), list = document.getElementById('sh-sentences-list');
       if (!db.shadowing.length) { bar.classList.add('hidden'); player.classList.add('hidden'); document.getElementById('sh-missing-audio-banner').classList.add('hidden'); list.innerHTML = ''; empty.classList.remove('hidden'); return; }
@@ -1761,144 +1352,58 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       document.getElementById('sh-episode-select').innerHTML = db.shadowing.map(e => `<option value="${e.id}" ${e.id === ep.id ? 'selected' : ''}>${escapeHtml(e.title)} (${e.sentences.length})</option>`).join('');
       const cs = document.getElementById('sh-filter-cat'), prev = cs.value, cats = [...new Set(ep.sentences.map(s => s.category).filter(Boolean))].sort();
       cs.innerHTML = '<option value="all">كل المجالات</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (cats.includes(prev)) cs.value = prev;
-      renderShadowSentences();
+      if (cats.includes(prev)) cs.value = prev; renderShadowSentences();
     }
-
     function renderShadowSentences() {
-      const ep = getActiveEpisode(), player = document.getElementById('sh-player-card'), list = document.getElementById('sh-sentences-list');
-      if (!ep) return;
-      const filtered = getFilteredShadowSentences(ep);
-      if (!filtered.length) { player.classList.add('hidden'); list.innerHTML = ''; return; }
+      const ep = getActiveEpisode(), player = document.getElementById('sh-player-card'), list = document.getElementById('sh-sentences-list'); if (!ep) return;
+      const filtered = getFilteredShadowSentences(ep); if (!filtered.length) { player.classList.add('hidden'); list.innerHTML = ''; return; }
       if (activeSentenceIdx >= filtered.length) activeSentenceIdx = 0;
-      const s = filtered[activeSentenceIdx];
-      player.classList.remove('hidden');
+      const s = filtered[activeSentenceIdx]; player.classList.remove('hidden');
       document.getElementById('sh-card-index').textContent = `${activeSentenceIdx + 1} / ${filtered.length}`;
       document.getElementById('sh-card-badges').innerHTML = `${levelBadge(s.level)} <span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded-md text-xs font-bold">${escapeHtml(s.category)}</span> <span class="px-2 py-0.5 bg-sky-500/15 text-sky-300 rounded-md text-xs font-bold">🔁 ×${s.practiced || 0}</span>`;
-      const mb = document.getElementById('sh-btn-mastered');
-      mb.textContent = s.mastered ? '✅ متقنة' : 'تمييز كمتقنة';
+      const mb = document.getElementById('sh-btn-mastered'); mb.textContent = s.mastered ? '✅ متقنة' : 'تمييز كمتقنة';
       mb.className = s.mastered ? 'px-2.5 py-1 rounded-full text-xs font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'px-2.5 py-1 rounded-full text-xs font-bold border bg-slate-800 text-slate-300 border-slate-700';
-
       const deEl = document.getElementById('sh-sentence-de'), arEl = document.getElementById('sh-sentence-ar');
       deEl.innerHTML = s.sentence_de.split(/\s+/).map(w => `<span onclick="lookupShadowWord('${escapeHtml(w).replace(/'/g, "\\'")}')" class="clickable-word">${escapeHtml(w)}</span>`).join(' ');
-      arEl.textContent = s.translation_ar;
-      deEl.classList.toggle('blur-md', shadowHideDe); arEl.classList.toggle('hidden', shadowHideAr);
-      document.getElementById('sh-btn-hide-de').textContent = shadowHideDe ? 'إظهار الألماني' : 'إخفاء الألماني';
-      document.getElementById('sh-btn-hide-ar').textContent = shadowHideAr ? 'إظهار الترجمة' : 'إخفاء الترجمة';
-
+      arEl.textContent = s.translation_ar; deEl.classList.toggle('blur-md', shadowHideDe); arEl.classList.toggle('hidden', shadowHideAr);
+      document.getElementById('sh-btn-hide-de').textContent = shadowHideDe ? 'إظهار الألماني' : 'إخفاء الألماني'; document.getElementById('sh-btn-hide-ar').textContent = shadowHideAr ? 'إظهار الترجمة' : 'إخفاء الترجمة';
       const fb = document.getElementById('sh-focus-box');
-      if (s.focus_phrase || s.usage_note) { fb.classList.remove('hidden'); document.getElementById('sh-focus-phrase').textContent = s.focus_phrase || '—'; document.getElementById('sh-usage-note').textContent = s.usage_note || ''; }
-      else fb.classList.add('hidden');
-
-      document.getElementById('sh-start-lbl').textContent = formatSecDisplay(s.startSec);
-      document.getElementById('sh-end-lbl').textContent = formatSecDisplay(s.endSec);
-
-      list.innerHTML = filtered.map((item, idx) => `
-        <button onclick="selectShadowSentence(${idx})" class="w-full text-right p-3 rounded-2xl border transition flex items-start justify-between gap-2 ${idx === activeSentenceIdx ? 'bg-sky-500/15 border-sky-400/50' : 'pro-card hover:border-slate-600'}">
-          <div class="min-w-0 flex-1 space-y-0.5">
-            <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
-              <span class="font-bold text-sky-400">#${idx + 1}</span>
-              <span class="de-text">${formatSecDisplay(item.startSec)}–${formatSecDisplay(item.endSec)}</span>
-              ${item.mastered ? '<span class="text-emerald-400 font-bold">✅</span>' : ''}
-            </div>
-            <p dir="ltr" class="text-left de-text text-sm font-bold text-white truncate">${escapeHtml(item.sentence_de)}</p>
-            <p class="text-xs text-slate-400 truncate">${escapeHtml(item.translation_ar)}</p>
-          </div>
-          <span class="shrink-0 text-sm mt-1">${idx === activeSentenceIdx ? '🎧' : '▶️'}</span>
-        </button>
-      `).join('');
+      if (s.focus_phrase || s.usage_note) { fb.classList.remove('hidden'); document.getElementById('sh-focus-phrase').textContent = s.focus_phrase || '—'; document.getElementById('sh-usage-note').textContent = s.usage_note || ''; } else fb.classList.add('hidden');
+      document.getElementById('sh-start-lbl').textContent = formatSecDisplay(s.startSec); document.getElementById('sh-end-lbl').textContent = formatSecDisplay(s.endSec);
+      list.innerHTML = filtered.map((item, idx) => `<button onclick="selectShadowSentence(${idx})" class="w-full text-right p-3 rounded-2xl border transition flex items-start justify-between gap-2 ${idx === activeSentenceIdx ? 'bg-sky-500/15 border-sky-400/50' : 'pro-card hover:border-slate-600'}"><div class="min-w-0 flex-1 space-y-0.5"><div class="flex items-center gap-1.5 text-[11px] text-slate-400"><span class="font-bold text-sky-400">#${idx + 1}</span><span class="de-text">${formatSecDisplay(item.startSec)}–${formatSecDisplay(item.endSec)}</span>${item.mastered ? '<span class="text-emerald-400 font-bold">✅</span>' : ''}</div><p dir="ltr" class="text-left de-text text-sm font-bold text-white truncate">${escapeHtml(item.sentence_de)}</p><p class="text-xs text-slate-400 truncate">${escapeHtml(item.translation_ar)}</p></div><span class="shrink-0 text-sm mt-1">${idx === activeSentenceIdx ? '🎧' : '▶️'}</span></button>`).join('');
     }
-
     function selectShadowSentence(idx) { stopShadowPlayback(); activeSentenceIdx = idx; renderShadowSentences(); if (hasActiveAudio) playShadowClip(); }
     function prevShadowSentence() { const f = getFilteredShadowSentences(getActiveEpisode()); if (!f.length) return; stopShadowPlayback(); activeSentenceIdx = (activeSentenceIdx - 1 + f.length) % f.length; renderShadowSentences(); }
     function nextShadowSentence() { const f = getFilteredShadowSentences(getActiveEpisode()); if (!f.length) return; stopShadowPlayback(); activeSentenceIdx = (activeSentenceIdx + 1) % f.length; renderShadowSentences(); }
-    function setShadowStatus(t, tone) {
-      const b = document.getElementById('sh-status-banner');
-      if (!t) { b.classList.add('hidden'); return; }
-      b.className = `p-3 rounded-2xl text-center text-sm font-bold border ${tone === 'listen' ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`;
-      b.textContent = t; b.classList.remove('hidden');
-    }
-    function stopShadowPlayback() {
-      shadowLoopActive = false; clearInterval(shadowPlayWatcher); clearTimeout(shadowPauseTimer); clearInterval(shadowCountdownInterval);
-      const el = document.getElementById('shadow-audio-el'); if (el) el.pause();
-      const lb = document.getElementById('sh-btn-loop');
-      if (lb) { lb.textContent = '🔁 شادونغ ذكي'; lb.className = 'py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl'; }
-      setShadowStatus(null);
-    }
+    function setShadowStatus(t, tone) { const b = document.getElementById('sh-status-banner'); if (!t) { b.classList.add('hidden'); return; } b.className = `p-3 rounded-2xl text-center text-sm font-bold border ${tone === 'listen' ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`; b.textContent = t; b.classList.remove('hidden'); }
+    function stopShadowPlayback() { shadowLoopActive = false; clearInterval(shadowPlayWatcher); clearTimeout(shadowPauseTimer); clearInterval(shadowCountdownInterval); const el = document.getElementById('shadow-audio-el'); if (el) el.pause(); const lb = document.getElementById('sh-btn-loop'); if (lb) { lb.textContent = '🔁 شادونغ ذكي'; lb.className = 'py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl'; } setShadowStatus(null); }
     function playCurrentSnippet(onDone) {
       if (!hasActiveAudio) { showToast('اربط ملف الصوت أولاً.'); stopShadowPlayback(); return; }
       const s = getFilteredShadowSentences(getActiveEpisode())[activeSentenceIdx]; if (!s) return;
-      const el = document.getElementById('shadow-audio-el');
-      clearInterval(shadowPlayWatcher); el.pause(); el.currentTime = s.startSec; el.playbackRate = shadowSpeed;
-      setShadowStatus('🎧 استمع جيداً للإيقاع...', 'listen');
-      el.play().catch(() => { showToast('اضغط مرة أخرى للسماح بالصوت.'); stopShadowPlayback(); });
-      shadowPlayWatcher = setInterval(() => {
-        if (el.currentTime >= s.endSec || el.ended) {
-          clearInterval(shadowPlayWatcher); el.pause();
-          s.practiced = (s.practiced || 0) + 1; recordDailyStudy(); addXP(8); saveDB(true);
-          if (onDone) onDone(s); else setShadowStatus(null);
-        }
-      }, 30);
+      const el = document.getElementById('shadow-audio-el'); clearInterval(shadowPlayWatcher); el.pause(); el.currentTime = s.startSec; el.playbackRate = shadowSpeed;
+      setShadowStatus('🎧 استمع جيداً للإيقاع...', 'listen'); el.play().catch(() => { showToast('اضغط مرة أخرى للسماح بالصوت.'); stopShadowPlayback(); });
+      shadowPlayWatcher = setInterval(() => { if (el.currentTime >= s.endSec || el.ended) { clearInterval(shadowPlayWatcher); el.pause(); s.practiced = (s.practiced || 0) + 1; recordDailyStudy(); addXP(8); saveDB(true); if (onDone) onDone(s); else setShadowStatus(null); } }, 30);
     }
     function playShadowClip() { stopShadowPlayback(); playCurrentSnippet(); }
     function toggleShadowLoop() {
-      if (shadowLoopActive) { stopShadowPlayback(); return; }
-      if (!hasActiveAudio) { showToast('اربط ملف الصوت أولاً.'); return; }
-      shadowLoopActive = true;
-      const lb = document.getElementById('sh-btn-loop');
-      lb.textContent = '⏹️ إيقاف الشادونغ'; lb.className = 'py-3 bg-rose-600 text-white font-extrabold text-sm rounded-2xl';
-      const run = () => {
-        if (!shadowLoopActive) return;
-        playCurrentSnippet((s) => {
-          if (!shadowLoopActive) return;
-          const dur = Math.max(1.5, (s.endSec - s.startSec) / shadowSpeed) + 0.8; let rem = dur;
-          setShadowStatus(`🗣️ دورك الآن! كرّر الجملة (${rem.toFixed(1)} ث)`, 'speak');
-          clearInterval(shadowCountdownInterval);
-          shadowCountdownInterval = setInterval(() => { rem = Math.max(0, rem - 0.1); if (shadowLoopActive) setShadowStatus(`🗣️ دورك الآن! كرّر الجملة (${rem.toFixed(1)} ث)`, 'speak'); }, 100);
-          shadowPauseTimer = setTimeout(() => { clearInterval(shadowCountdownInterval); if (shadowLoopActive) run(); }, dur * 1000);
-        });
-      };
+      if (shadowLoopActive) { stopShadowPlayback(); return; } if (!hasActiveAudio) { showToast('اربط ملف الصوت أولاً.'); return; }
+      shadowLoopActive = true; const lb = document.getElementById('sh-btn-loop'); lb.textContent = '⏹️ إيقاف الشادونغ'; lb.className = 'py-3 bg-rose-600 text-white font-extrabold text-sm rounded-2xl';
+      const run = () => { if (!shadowLoopActive) return; playCurrentSnippet((s) => { if (!shadowLoopActive) return; const dur = Math.max(1.5, (s.endSec - s.startSec) / shadowSpeed) + 0.8; let rem = dur; setShadowStatus(`🗣️ دورك الآن! كرّر الجملة (${rem.toFixed(1)} ث)`, 'speak'); clearInterval(shadowCountdownInterval); shadowCountdownInterval = setInterval(() => { rem = Math.max(0, rem - 0.1); if (shadowLoopActive) setShadowStatus(`🗣️ دورك الآن! كرّر الجملة (${rem.toFixed(1)} ث)`, 'speak'); }, 100); shadowPauseTimer = setTimeout(() => { clearInterval(shadowCountdownInterval); if (shadowLoopActive) run(); }, dur * 1000); }); };
       run();
     }
-    function setShadowSpeed(r) {
-      shadowSpeed = r; const el = document.getElementById('shadow-audio-el'); if (el) el.playbackRate = r;
-      document.querySelectorAll('.sh-speed-btn').forEach(b => {
-        const a = Number(b.dataset.speed) === r;
-        b.className = `sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold de-text ${a ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`;
-      });
-    }
-    function adjustShadowTime(w, d) {
-      const s = getFilteredShadowSentences(getActiveEpisode())[activeSentenceIdx]; if (!s) return;
-      if (w === 'start') s.startSec = Number(Math.max(0, Math.min(s.endSec - 0.4, s.startSec + d)).toFixed(2));
-      else s.endSec = Number(Math.max(s.startSec + 0.4, s.endSec + d).toFixed(2));
-      saveDB(true); if (hasActiveAudio) playShadowClip();
-    }
+    function setShadowSpeed(r) { shadowSpeed = r; const el = document.getElementById('shadow-audio-el'); if (el) el.playbackRate = r; document.querySelectorAll('.sh-speed-btn').forEach(b => { const a = Number(b.dataset.speed) === r; b.className = `sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold de-text ${a ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`; }); }
+    function adjustShadowTime(w, d) { const s = getFilteredShadowSentences(getActiveEpisode())[activeSentenceIdx]; if (!s) return; if (w === 'start') s.startSec = Number(Math.max(0, Math.min(s.endSec - 0.4, s.startSec + d)).toFixed(2)); else s.endSec = Number(Math.max(s.startSec + 0.4, s.endSec + d).toFixed(2)); saveDB(true); if (hasActiveAudio) playShadowClip(); }
     function toggleShadowHideDe() { shadowHideDe = !shadowHideDe; renderShadowSentences(); }
     function toggleShadowHideAr() { shadowHideAr = !shadowHideAr; renderShadowSentences(); }
     function toggleShadowMastered() { const s = getFilteredShadowSentences(getActiveEpisode())[activeSentenceIdx]; if (!s) return; s.mastered = !s.mastered; if (s.mastered) addXP(20); saveDB(true); }
 
-    // ==================== CLOUD AUTH & SYNC ====================
-    function setCloudStatus(text, tone = 'neutral') {
-      const b = document.getElementById('cloud-status-badge'), p = document.getElementById('cloud-card-pill');
-      b.textContent = text;
-      b.className = tone === 'ok' ? 'text-emerald-400 font-bold' : tone === 'warn' ? 'text-amber-400 font-bold' : tone === 'err' ? 'text-rose-400 font-bold' : 'text-slate-400';
-      if (p) { p.textContent = text; p.className = 'px-2.5 py-1 rounded-full text-xs font-bold ' + (tone === 'ok' ? 'bg-emerald-500/20 text-emerald-300' : tone === 'warn' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'); }
-    }
-    function updateAuthUI(user) {
-      const li = Boolean(user);
-      document.getElementById('btn-google-login').classList.toggle('hidden', li);
-      document.getElementById('btn-google-logout').classList.toggle('hidden', !li);
-      document.getElementById('card-btn-login').classList.toggle('hidden', li);
-      document.getElementById('card-btn-sync').classList.toggle('hidden', !li);
-      document.getElementById('card-btn-logout').classList.toggle('hidden', !li);
-      document.getElementById('cloud-user-info').innerHTML = li ? `متصل بحسابك: <b class="de-text text-sky-300">${escapeHtml(user.email || user.displayName)}</b>` : 'سجّل الدخول بحساب Google لمزامنة بياناتك أونلاين.';
-      if (!li) setCloudStatus('محلي', 'neutral');
-    }
+    // ==================== CLOUD SYNC ====================
+    function setCloudStatus(text, tone = 'neutral') { const b = document.getElementById('cloud-status-badge'), p = document.getElementById('cloud-card-pill'); b.textContent = text; b.className = tone === 'ok' ? 'text-emerald-400 font-bold' : tone === 'warn' ? 'text-amber-400 font-bold' : tone === 'err' ? 'text-rose-400 font-bold' : 'text-slate-400'; if (p) { p.textContent = text; p.className = 'px-2.5 py-1 rounded-full text-xs font-bold ' + (tone === 'ok' ? 'bg-emerald-500/20 text-emerald-300' : tone === 'warn' ? 'bg-amber-500/20 text-amber-300' : 'bg-slate-800 text-slate-400'); } }
+    function updateAuthUI(user) { const li = Boolean(user); document.getElementById('btn-google-login').classList.toggle('hidden', li); document.getElementById('btn-google-logout').classList.toggle('hidden', !li); document.getElementById('card-btn-login').classList.toggle('hidden', li); document.getElementById('card-btn-sync').classList.toggle('hidden', !li); document.getElementById('card-btn-logout').classList.toggle('hidden', !li); document.getElementById('cloud-user-info').innerHTML = li ? `متصل بحسابك: <b class="de-text text-sky-300">${escapeHtml(user.email || user.displayName)}</b>` : 'سجّل الدخول بحساب Google لمزامنة بياناتك أونلاين.'; if (!li) setCloudStatus('محلي', 'neutral'); }
     async function loginWithGoogle() { try { setCloudStatus('⏳ دخول...', 'warn'); await signInWithPopup(auth, googleProvider); } catch (e) { setCloudStatus('فشل', 'err'); showToast('تعذر الدخول.'); } }
     async function logoutFromGoogle() { if (!confirm('تسجيل الخروج؟')) return; await signOut(auth); showToast('تم تسجيل الخروج.'); }
     function sanitizeForFirestore(o) { return JSON.parse(JSON.stringify(o)); }
     function scheduleCloudSync(ms = 1200) { if (!currentUser) return; setCloudStatus('⏳ حفظ...', 'warn'); clearTimeout(syncTimer); syncTimer = setTimeout(() => syncToCloud(false), ms); }
-
     async function syncToCloud(toast = false) {
       if (!currentUser || isSyncing) return; isSyncing = true; setCloudStatus('⏳ مزامنة...', 'warn');
       try {
@@ -1906,154 +1411,69 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         batch.set(doc(firestore, 'users', uid, 'app', 'meta'), sanitizeForFirestore({ podcasts: db.podcasts, stats: db.stats, chunkCount: totalChunks, vocabCount: db.vocab.length, updatedAt: new Date().toISOString() }));
         for (let i = 0; i < totalChunks; i++) batch.set(doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${i}`), sanitizeForFirestore({ index: i, items: db.vocab.slice(i * CHUNK_SIZE, (i + 1) * CHUNK_SIZE) }));
         for (let j = totalChunks; j < lastCloudChunkCount; j++) batch.delete(doc(firestore, 'users', uid, 'vocab_chunks', `chunk_${j}`));
-        const epIds = new Set();
-        (db.shadowing || []).forEach(ep => { epIds.add(ep.id); batch.set(doc(firestore, 'users', uid, 'shadowing_episodes', ep.id), sanitizeForFirestore(ep)); });
+        const epIds = new Set(); (db.shadowing || []).forEach(ep => { epIds.add(ep.id); batch.set(doc(firestore, 'users', uid, 'shadowing_episodes', ep.id), sanitizeForFirestore(ep)); });
         lastCloudEpisodeIds.forEach(old => { if (!epIds.has(old)) batch.delete(doc(firestore, 'users', uid, 'shadowing_episodes', old)); });
-        await batch.commit(); lastCloudChunkCount = totalChunks; lastCloudEpisodeIds = epIds;
-        setCloudStatus('☁️ محفوظ', 'ok'); if (toast) showToast('تمت المزامنة السحابية! ☁️');
+        await batch.commit(); lastCloudChunkCount = totalChunks; lastCloudEpisodeIds = epIds; setCloudStatus('☁️ محفوظ', 'ok'); if (toast) showToast('تمت المزامنة السحابية! ☁️');
       } catch (e) { setCloudStatus('⚠️ خطأ', 'err'); } finally { isSyncing = false; }
     }
-
     async function loadFromCloudAndMerge(user) {
       setCloudStatus('⏳ جلب...', 'warn');
       try {
         const uid = user.uid;
-        const [metaSnap, chunksSnap, epSnap, legacySnap] = await Promise.all([
-          getDoc(doc(firestore, 'users', uid, 'app', 'meta')),
-          getDocs(collection(firestore, 'users', uid, 'vocab_chunks')),
-          getDocs(collection(firestore, 'users', uid, 'shadowing_episodes')),
-          getDoc(doc(firestore, 'users', uid, 'app', 'shadowing'))
-        ]);
+        const [metaSnap, chunksSnap, epSnap, legacySnap] = await Promise.all([getDoc(doc(firestore, 'users', uid, 'app', 'meta')), getDocs(collection(firestore, 'users', uid, 'vocab_chunks')), getDocs(collection(firestore, 'users', uid, 'shadowing_episodes')), getDoc(doc(firestore, 'users', uid, 'app', 'shadowing'))]);
         lastCloudChunkCount = chunksSnap.size;
-        const cList = []; chunksSnap.forEach(d => { const data = d.data(); if (Array.isArray(data.items)) cList.push({ index: data.index || 0, items: data.items }); });
-        cList.sort((a, b) => a.index - b.index);
-        const cloudVocab = cList.flatMap(c => c.items);
-
-        const sMap = new Map(); lastCloudEpisodeIds = new Set();
+        const cList = []; chunksSnap.forEach(d => { const data = d.data(); if (Array.isArray(data.items)) cList.push({ index: data.index || 0, items: data.items }); }); cList.sort((a, b) => a.index - b.index);
+        const cloudVocab = cList.flatMap(c => c.items), sMap = new Map(); lastCloudEpisodeIds = new Set();
         epSnap.forEach(d => { const ep = d.data(); if (ep?.id) { sMap.set(ep.id, ep); lastCloudEpisodeIds.add(ep.id); } });
         if (legacySnap.exists() && Array.isArray(legacySnap.data().episodes)) legacySnap.data().episodes.forEach(ep => { if (ep?.id && !sMap.has(ep.id)) sMap.set(ep.id, ep); });
-
         if (!metaSnap.exists() && !cloudVocab.length && !sMap.size) { if (db.vocab.length || db.shadowing.length) await syncToCloud(false); else setCloudStatus('☁️ متصل', 'ok'); return; }
         const cm = metaSnap.exists() ? metaSnap.data() : {}, cs = cm.stats || { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'Core', xp: 0 } };
         const mMap = new Map(); let dirty = false;
         cloudVocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; mMap.set(normalizeLemma(v.lemma), v); });
-        db.vocab.forEach(lv => {
-          const k = normalizeLemma(lv.lemma);
-          if (!mMap.has(k)) { mMap.set(k, lv); dirty = true; }
-          else { const cv = mMap.get(k); if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) { cv.srs = lv.srs; dirty = true; } }
-        });
+        db.vocab.forEach(lv => { const k = normalizeLemma(lv.lemma); if (!mMap.has(k)) { mMap.set(k, lv); dirty = true; } else { const cv = mMap.get(k); if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) { cv.srs = lv.srs; dirty = true; } } });
         (db.shadowing || []).forEach(ep => { if (!sMap.has(ep.id)) { sMap.set(ep.id, ep); dirty = true; } });
         const podMap = new Map(); [...(cm.podcasts || []), ...db.podcasts].forEach(p => podMap.set(`${p.title}__${p.date}`, p));
-        const logs = { ...(cs.dailyLogs || {}) };
-        Object.entries(db.stats.dailyLogs || {}).forEach(([d, l]) => { logs[d] = { reviewed: Math.max(logs[d]?.reviewed || 0, l.reviewed || 0), seconds: Math.max(logs[d]?.seconds || 0, l.seconds || 0) }; });
-
-        db = {
-          vocab: Array.from(mMap.values()), podcasts: Array.from(podMap.values()), shadowing: Array.from(sMap.values()),
-          stats: {
-            streak: Math.max(cs.streak || 0, db.stats.streak || 0),
-            lastStudyDate: [cs.lastStudyDate, db.stats.lastStudyDate].filter(Boolean).sort().pop() || null,
-            totalSeconds: Math.max(cs.totalSeconds || 0, db.stats.totalSeconds || 0),
-            dailyLogs: logs,
-            pet: { name: 'Core', xp: Math.max(cs.pet?.xp || 0, db.stats.pet?.xp || 0) }
-          }
-        };
-        saveLocalOnly(); renderAllUI();
-        if (dirty) await syncToCloud(false); else setCloudStatus('☁️ محفوظ', 'ok');
+        const logs = { ...(cs.dailyLogs || {}) }; Object.entries(db.stats.dailyLogs || {}).forEach(([d, l]) => { logs[d] = { reviewed: Math.max(logs[d]?.reviewed || 0, l.reviewed || 0), seconds: Math.max(logs[d]?.seconds || 0, l.seconds || 0) }; });
+        db = { vocab: Array.from(mMap.values()), podcasts: Array.from(podMap.values()), shadowing: Array.from(sMap.values()), stats: { streak: Math.max(cs.streak || 0, db.stats.streak || 0), lastStudyDate: [cs.lastStudyDate, db.stats.lastStudyDate].filter(Boolean).sort().pop() || null, totalSeconds: Math.max(cs.totalSeconds || 0, db.stats.totalSeconds || 0), dailyLogs: logs, pet: { name: 'Core', xp: Math.max(cs.pet?.xp || 0, db.stats.pet?.xp || 0) } } };
+        saveLocalOnly(); renderAllUI(); if (dirty) await syncToCloud(false); else setCloudStatus('☁️ محفوظ', 'ok');
       } catch (e) { setCloudStatus('⚠️ خطأ', 'err'); }
     }
-
     onAuthStateChanged(auth, async (u) => { currentUser = u; updateAuthUI(u); if (u) await loadFromCloudAndMerge(u); });
     function forceCloudSync() { if (!currentUser) loginWithGoogle(); else syncToCloud(true); }
 
     // ==================== CORE HELPERS, SMART SORTING & REVIEW ====================
-    const LEVEL_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
-    const FREQ_RANK = { high: 1, medium: 2, low: 3 };
-
-    function normalizeType(r, d = '') {
-      const t = (r || '').toLowerCase();
-      if (t.includes('trennbar')) return 'Trennbares Verb';
-      if (t.includes('zusammengesetzt') || t.includes('präposition')) return 'Zusammengesetztes Verb';
-      if (t.includes('redewendung') || t.includes('idiom')) return 'Redewendung';
-      if (t.includes('verbindung') || t.includes('konnektor')) return 'Verbindung';
-      if (t.includes('adverb')) return 'Adverb'; if (t.includes('adjektiv')) return 'Adjektiv';
-      if (t.includes('nomen')) return 'Nomen';
-      if (t.includes('verb')) return d.includes('|') ? 'Trennbares Verb' : d.includes('+') ? 'Zusammengesetztes Verb' : 'Verb';
-      return 'Nomen';
-    }
+    const LEVEL_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 }, FREQ_RANK = { high: 1, medium: 2, low: 3 };
+    function normalizeType(r, d = '') { const t = (r || '').toLowerCase(); if (t.includes('trennbar')) return 'Trennbares Verb'; if (t.includes('zusammengesetzt') || t.includes('präposition')) return 'Zusammengesetztes Verb'; if (t.includes('redewendung') || t.includes('idiom')) return 'Redewendung'; if (t.includes('verbindung') || t.includes('konnektor')) return 'Verbindung'; if (t.includes('adverb')) return 'Adverb'; if (t.includes('adjektiv')) return 'Adjektiv'; if (t.includes('nomen')) return 'Nomen'; if (t.includes('verb')) return d.includes('|') ? 'Trennbares Verb' : d.includes('+') ? 'Zusammengesetztes Verb' : 'Verb'; return 'Nomen'; }
     function normalizeLemma(s) { return (s || '').trim().toLowerCase().replace(/^(der|die|das|ein|eine|sich)\s+/i, '').replace(/\|/g, '').replace(/\s+/g, ' '); }
     function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
     function getYesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-
     function loadLocalDB() {
       const fb = { vocab: [], podcasts: [], shadowing: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'Core', xp: 0 } } };
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          p.vocab = p.vocab || []; p.podcasts = p.podcasts || []; p.shadowing = p.shadowing || [];
-          p.stats = p.stats || fb.stats; p.stats.dailyLogs = p.stats.dailyLogs || {}; p.stats.pet = p.stats.pet || { name: 'Core', xp: 0 };
-          p.vocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; });
-          return p;
-        }
-      } catch (e) {}
+      try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); p.vocab = p.vocab || []; p.podcasts = p.podcasts || []; p.shadowing = p.shadowing || []; p.stats = p.stats || fb.stats; p.stats.dailyLogs = p.stats.dailyLogs || {}; p.stats.pet = p.stats.pet || { name: 'Core', xp: 0 }; p.vocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; }); return p; } } catch (e) {}
       return fb;
     }
     function saveLocalOnly() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-    function renderAllUI() {
-      updateStats(); populateCategories(); renderTypePills(); renderPodcastHistory(); updateReviewPreview(); renderActivityStrip(); renderCoreUI(); updateGeminiKeyUI();
-      if (currentTab === 'bank') renderBank();
-      if (currentTab === 'shadow') renderShadowUI();
-      if (currentTab === 'coach') renderSmartAnalytics();
-    }
+    function renderAllUI() { updateStats(); populateCategories(); renderTypePills(); renderPodcastHistory(); updateReviewPreview(); renderActivityStrip(); renderCoreUI(); updateGeminiKeyUI(); if (currentTab === 'bank') renderBank(); if (currentTab === 'shadow') renderShadowUI(); if (currentTab === 'coach') renderSmartAnalytics(); }
     function saveDB(cloud = true) { saveLocalOnly(); renderAllUI(); if (cloud) scheduleCloudSync(); }
     function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.add('hidden'), 3000); }
-
-    function speakGerman(t) {
-      if (!('speechSynthesis' in window)) return;
-      const c = (t || '').replace(/\|/g, '').replace(/\+\s*(Akk|Dat|Gen)/gi, '').replace(/\(.*?\)/g, '').trim();
-      if (!c) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(c); u.lang = 'de-DE'; u.rate = 0.92; window.speechSynthesis.speak(u);
-    }
+    function speakGerman(t) { if (!('speechSynthesis' in window)) return; const c = (t || '').replace(/\|/g, '').replace(/\+\s*(Akk|Dat|Gen)/gi, '').replace(/\(.*?\)/g, '').trim(); if (!c) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(c); u.lang = 'de-DE'; u.rate = 0.92; window.speechSynthesis.speak(u); }
     function speakCurrentWord() { if (currentCard) speakGerman(currentCard.display_form); }
     function speakCurrentExample(i) { if (currentCard?.examples?.[i]) speakGerman(currentCard.examples[i].de); }
     function speakWordById(id) { const v = db.vocab.find(x => x.id === id); if (v) speakGerman(v.display_form); }
     function speakExampleById(id, i) { const v = db.vocab.find(x => x.id === id); if (v?.examples?.[i]) speakGerman(v.examples[i].de); }
 
     async function switchTab(tab) {
-      if (currentTab !== tab) playWhoosh();
-      currentTab = tab;
+      if (currentTab !== tab) playWhoosh(); currentTab = tab;
       if (tab !== 'review') { stopHandsFree(); stopBlitz(); if (sessionActive) stopTimer(); } else if (sessionActive) startTimer();
-      if (tab !== 'shadow') stopShadowPlayback();
-      else { renderShadowUI(); if (db.shadowing.length && !currentAudioUrl) { const ep = getActiveEpisode(); if (ep) await loadEpisodeAudio(ep.id); } }
+      if (tab !== 'shadow') stopShadowPlayback(); else { renderShadowUI(); if (db.shadowing.length && !currentAudioUrl) { const ep = getActiveEpisode(); if (ep) await loadEpisodeAudio(ep.id); } }
       if (tab === 'bank') renderBank();
       if (tab === 'coach') { renderCoreUI(); renderSmartAnalytics(); if (!labSentenceTargets.length && db.vocab.length) pickLabWords(3, 'sentence'); }
-
-      ['review', 'shadow', 'bank', 'coach', 'import', 'backup'].forEach(t => {
-        const v = document.getElementById(`view-${t}`); if (v) v.classList.toggle('hidden', t !== tab);
-        const b = document.getElementById(`tab-${t}`);
-        if (b) b.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-sky-400 scale-105 transition' : 'flex flex-col items-center py-1 rounded-xl text-slate-500 transition';
-      });
+      ['review', 'shadow', 'bank', 'coach', 'import', 'backup'].forEach(t => { const v = document.getElementById(`view-${t}`); if (v) v.classList.toggle('hidden', t !== tab); const b = document.getElementById(`tab-${t}`); if (b) b.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-sky-400 scale-105 transition' : 'flex flex-col items-center py-1 rounded-xl text-slate-500 transition'; });
     }
 
-    function startTimer() {
-      if (timerInterval) return;
-      timerInterval = setInterval(() => {
-        if (document.hidden || currentTab !== 'review' || !sessionActive) return;
-        sessionSeconds++; db.stats.totalSeconds = (db.stats.totalSeconds || 0) + 1;
-        const td = getTodayKey(); if (!db.stats.dailyLogs[td]) db.stats.dailyLogs[td] = { reviewed: 0, seconds: 0 };
-        db.stats.dailyLogs[td].seconds++;
-        document.getElementById('rev-session-timer').textContent = `${String(Math.floor(sessionSeconds / 60)).padStart(2, '0')}:${String(sessionSeconds % 60).padStart(2, '0')}`;
-        if (sessionSeconds % 10 === 0) saveLocalOnly();
-      }, 1000);
-    }
+    function startTimer() { if (timerInterval) return; timerInterval = setInterval(() => { if (document.hidden || currentTab !== 'review' || !sessionActive) return; sessionSeconds++; db.stats.totalSeconds = (db.stats.totalSeconds || 0) + 1; const td = getTodayKey(); if (!db.stats.dailyLogs[td]) db.stats.dailyLogs[td] = { reviewed: 0, seconds: 0 }; db.stats.dailyLogs[td].seconds++; document.getElementById('rev-session-timer').textContent = `${String(Math.floor(sessionSeconds / 60)).padStart(2, '0')}:${String(sessionSeconds % 60).padStart(2, '0')}`; if (sessionSeconds % 10 === 0) saveLocalOnly(); }, 1000); }
     function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; saveLocalOnly(); } }
-    function recordDailyStudy() {
-      const td = getTodayKey(), yd = getYesterdayKey();
-      if (!db.stats.dailyLogs[td]) db.stats.dailyLogs[td] = { reviewed: 0, seconds: 0 };
-      db.stats.dailyLogs[td].reviewed++;
-      if (db.stats.lastStudyDate !== td) { db.stats.streak = db.stats.lastStudyDate === yd ? (db.stats.streak || 0) + 1 : 1; db.stats.lastStudyDate = td; }
-    }
+    function recordDailyStudy() { const td = getTodayKey(), yd = getYesterdayKey(); if (!db.stats.dailyLogs[td]) db.stats.dailyLogs[td] = { reviewed: 0, seconds: 0 }; db.stats.dailyLogs[td].reviewed++; if (db.stats.lastStudyDate !== td) { db.stats.streak = db.stats.lastStudyDate === yd ? (db.stats.streak || 0) + 1 : 1; db.stats.lastStudyDate = td; } }
     function getActiveStreak() { const td = getTodayKey(), yd = getYesterdayKey(); return (db.stats.lastStudyDate === td || db.stats.lastStudyDate === yd) ? (db.stats.streak || 0) : 0; }
     function isCardDue(v) { return !v.srs?.due || new Date(v.srs.due).getTime() <= Date.now(); }
 
@@ -2061,22 +1481,10 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       const typ = document.getElementById('rev-type').value, lvl = document.getElementById('rev-level').value, freq = document.getElementById('rev-freq').value, cat = document.getElementById('rev-category').value, cram = document.getElementById('rev-cram-mode').checked;
       const sortMode = document.getElementById('rev-sort')?.value || 'easy_first';
       const list = db.vocab.filter(v => (typ === 'all' || v.type === typ) && (lvl === 'all' || v.level === lvl) && (freq === 'all' || v.frequency === freq) && (cat === 'all' || v.category === cat) && (cram || isCardDue(v)));
-
-      if (sortMode === 'easy_first') {
-        return list.sort((a, b) => {
-          const la = LEVEL_RANK[a.level] || 3, lb = LEVEL_RANK[b.level] || 3;
-          if (la !== lb) return la - lb;
-          const fa = FREQ_RANK[a.frequency] || 2, fb = FREQ_RANK[b.frequency] || 2;
-          if (fa !== fb) return fa - fb;
-          return (b.srs?.ease || 2.5) - (a.srs?.ease || 2.5);
-        });
-      }
-      if (sortMode === 'hard_first') {
-        return list.sort((a, b) => (a.srs?.ease || 2.5) - (b.srs?.ease || 2.5) || (b.srs?.lapses || 0) - (a.srs?.lapses || 0));
-      }
+      if (sortMode === 'easy_first') return list.sort((a, b) => (LEVEL_RANK[a.level] || 3) - (LEVEL_RANK[b.level] || 3) || (FREQ_RANK[a.frequency] || 2) - (FREQ_RANK[b.frequency] || 2) || (b.srs?.ease || 2.5) - (a.srs?.ease || 2.5));
+      if (sortMode === 'hard_first') return list.sort((a, b) => (a.srs?.ease || 2.5) - (b.srs?.ease || 2.5) || (b.srs?.lapses || 0) - (a.srs?.lapses || 0));
       return list.sort(() => Math.random() - 0.5);
     }
-
     function updateReviewPreview() { document.getElementById('review-matching-count').textContent = `${getMatchingReviewCards().length} بطاقة جاهزة`; }
     function computeNextSrs(srs, r) {
       let { interval = 0, ease = 2.5, reps = 0, lapses = 0 } = srs || {}; let ms = 0, label = '';
@@ -2086,243 +1494,99 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       else { interval = reps === 0 ? 4 : Math.round(interval * ease * 1.3); reps++; ease = Math.min(3.2, ease + 0.15); ms = interval * 86400000; label = `${interval} ي`; }
       return { nextSrs: { interval, ease: Number(ease.toFixed(2)), reps, lapses, state: r === 1 ? 'learning' : 'review', due: new Date(Date.now() + ms).toISOString() }, label };
     }
-
     function startReviewSession() {
       const c = getMatchingReviewCards(); if (!c.length) { showToast('لا توجد بطاقات! فعّل «تدريب حر».'); return; }
-      if (reviewStyle === 'mcq' && db.vocab.length < 4) { showToast('وضع الاختيار من متعدد يحتاج 4 مفردات في البنك على الأقل.'); return; }
+      if (reviewStyle === 'mcq' && db.vocab.length < 4) { showToast('وضع الاختيار من متعدد يحتاج 4 مفردات.'); return; }
       playWhoosh(); reviewQueue = [...c]; sessionActive = true; sessionSeconds = 0; comboCount = 0;
-      document.getElementById('review-setup').classList.add('hidden');
-      document.getElementById('review-done').classList.add('hidden');
-      document.getElementById('review-arena').classList.remove('hidden');
+      document.getElementById('review-setup').classList.add('hidden'); document.getElementById('review-done').classList.add('hidden'); document.getElementById('review-arena').classList.remove('hidden');
       startTimer(); showNextCard();
     }
     function endReviewSession() { sessionActive = false; stopTimer(); reviewQueue = []; currentCard = null; document.getElementById('review-arena').classList.add('hidden'); document.getElementById('review-done').classList.add('hidden'); document.getElementById('review-setup').classList.remove('hidden'); saveDB(true); }
-
     function buildMcqOptions(card) {
       const correct = card.translation_ar;
-      const sameType = db.vocab.filter(v => v.id !== card.id && v.translation_ar && v.translation_ar !== correct && v.type === card.type);
-      const others = db.vocab.filter(v => v.id !== card.id && v.translation_ar && v.translation_ar !== correct && v.type !== card.type);
-      const pool = [...sameType.sort(() => Math.random() - 0.5), ...others.sort(() => Math.random() - 0.5)];
-      const distractors = [];
-      for (const item of pool) {
-        if (!distractors.includes(item.translation_ar)) distractors.push(item.translation_ar);
-        if (distractors.length === 3) break;
-      }
+      const pool = [...db.vocab.filter(v => v.id !== card.id && v.translation_ar && v.translation_ar !== correct && v.type === card.type).sort(() => Math.random() - 0.5), ...db.vocab.filter(v => v.id !== card.id && v.translation_ar && v.translation_ar !== correct && v.type !== card.type).sort(() => Math.random() - 0.5)];
+      const distractors = []; for (const item of pool) { if (!distractors.includes(item.translation_ar)) distractors.push(item.translation_ar); if (distractors.length === 3) break; }
       return [correct, ...distractors].sort(() => Math.random() - 0.5);
     }
-
     function showNextCard() {
       if (!reviewQueue.length) { sessionActive = false; stopTimer(); document.getElementById('review-arena').classList.add('hidden'); document.getElementById('review-done').classList.remove('hidden'); playLevelUpSfx(); saveDB(true); return; }
-      currentCard = reviewQueue.shift();
-      mcqAnswered = false;
-      const shell = document.getElementById('flashcard-shell');
-      shell.classList.remove('flip-pulse'); void shell.offsetWidth; shell.classList.add('flip-pulse');
-
+      currentCard = reviewQueue.shift(); mcqAnswered = false;
+      const shell = document.getElementById('flashcard-shell'); shell.classList.remove('flip-pulse'); void shell.offsetWidth; shell.classList.add('flip-pulse');
       document.getElementById('arena-remaining').textContent = reviewQueue.length + 1;
-      const cb = document.getElementById('combo-badge');
-      if (comboCount >= 3) { cb.textContent = `Combo x${Math.min(3, Math.floor(comboCount / 3) + 1)} 🔥`; cb.classList.remove('hidden'); }
-      else cb.classList.add('hidden');
-
+      const cb = document.getElementById('combo-badge'); if (comboCount >= 3) { cb.textContent = `Combo x${Math.min(3, Math.floor(comboCount / 3) + 1)} 🔥`; cb.classList.remove('hidden'); } else cb.classList.add('hidden');
       document.getElementById('card-badges').innerHTML = `${levelBadge(currentCard.level)} ${freqBadge(currentCard.frequency)} ${typeBadge(currentCard.type)}`;
       document.getElementById('card-category').textContent = currentCard.category || '';
       document.getElementById('card-front-word').innerHTML = colorizeGermanWord(currentCard.display_form);
-
       const hw = document.getElementById('card-hint-wrapper');
-      if (currentCard.examples?.length) { hw.classList.remove('hidden'); document.getElementById('card-hint-btn').classList.remove('hidden'); document.getElementById('card-hint-box').classList.add('hidden'); document.getElementById('card-hint-text').textContent = `“${currentCard.examples[0].de}”`; }
-      else hw.classList.add('hidden');
-
-      document.getElementById('card-back').classList.add('hidden');
-      document.getElementById('card-mcq-feedback').classList.add('hidden');
-
+      if (currentCard.examples?.length) { hw.classList.remove('hidden'); document.getElementById('card-hint-btn').classList.remove('hidden'); document.getElementById('card-hint-box').classList.add('hidden'); document.getElementById('card-hint-text').textContent = `“${currentCard.examples[0].de}”`; } else hw.classList.add('hidden');
+      document.getElementById('card-back').classList.add('hidden'); document.getElementById('card-mcq-feedback').classList.add('hidden');
       if (reviewStyle === 'mcq') {
-        document.getElementById('card-reveal-wrap').classList.add('hidden');
-        document.getElementById('card-mcq-wrap').classList.remove('hidden');
-        const opts = buildMcqOptions(currentCard);
-        document.getElementById('card-mcq-options').innerHTML = opts.map((opt, idx) => `
-          <button id="mcq-opt-${idx}" onclick="answerMcqCard(${idx}, '${escapeHtml(opt).replace(/'/g, "\\'")}')" class="py-3 px-3 rounded-2xl bg-slate-900/90 hover:bg-sky-500/20 border border-slate-700 text-sm font-bold text-white text-center transition">
-            ${escapeHtml(opt)}
-          </button>
-        `).join('');
+        document.getElementById('card-reveal-wrap').classList.add('hidden'); document.getElementById('card-mcq-wrap').classList.remove('hidden');
+        document.getElementById('card-mcq-options').innerHTML = buildMcqOptions(currentCard).map((opt, idx) => `<button id="mcq-opt-${idx}" onclick="answerMcqCard(${idx}, '${escapeHtml(opt).replace(/'/g, "\\'")}')" class="py-3 px-3 rounded-2xl bg-slate-900/90 hover:bg-sky-500/20 border border-slate-700 text-sm font-bold text-white text-center transition">${escapeHtml(opt)}</button>`).join('');
       } else {
-        document.getElementById('card-mcq-wrap').classList.add('hidden');
-        document.getElementById('card-reveal-wrap').classList.remove('hidden');
+        document.getElementById('card-mcq-wrap').classList.add('hidden'); document.getElementById('card-reveal-wrap').classList.remove('hidden');
         [1, 2, 3, 4].forEach(r => document.getElementById(`lbl-rate-${r}`).textContent = computeNextSrs(currentCard.srs, r).label);
       }
     }
-
     function showCardHint() { document.getElementById('card-hint-btn').classList.add('hidden'); document.getElementById('card-hint-box').classList.remove('hidden'); }
-
     function populateCardBack() {
-      document.getElementById('card-back').classList.remove('hidden');
-      document.getElementById('card-translation').textContent = currentCard.translation_ar;
-      const nb = document.getElementById('card-note-box');
-      if (currentCard.note) { nb.textContent = `💡 ملاحظتك: ${currentCard.note}`; nb.classList.remove('hidden'); }
-      else nb.classList.add('hidden');
-
-      document.getElementById('card-examples').innerHTML = (currentCard.examples || []).map((ex, i) => `
-        <div class="bg-slate-900/90 p-3 rounded-xl text-sm space-y-1 border border-slate-800">
-          <div class="flex items-start justify-between gap-2">
-            <p dir="ltr" class="text-left de-text text-slate-200 leading-relaxed flex-1">“${escapeHtml(ex.de)}”</p>
-            <button onclick="speakCurrentExample(${i})" class="shrink-0 text-sky-400 px-1">🔊</button>
-          </div>
-          <p class="text-slate-400 text-xs">${escapeHtml(ex.ar)}</p>
-        </div>`).join('');
+      document.getElementById('card-back').classList.remove('hidden'); document.getElementById('card-translation').textContent = currentCard.translation_ar;
+      const nb = document.getElementById('card-note-box'); if (currentCard.note) { nb.textContent = `💡 ملاحظتك: ${currentCard.note}`; nb.classList.remove('hidden'); } else nb.classList.add('hidden');
+      document.getElementById('card-examples').innerHTML = (currentCard.examples || []).map((ex, i) => `<div class="bg-slate-900/90 p-3 rounded-xl text-sm space-y-1 border border-slate-800"><div class="flex items-start justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 leading-relaxed flex-1">“${escapeHtml(ex.de)}”</p><button onclick="speakCurrentExample(${i})" class="shrink-0 text-sky-400 px-1">🔊</button></div><p class="text-slate-400 text-xs">${escapeHtml(ex.ar)}</p></div>`).join('');
     }
-
-    function revealAnswer() {
-      playWhoosh();
-      document.getElementById('card-reveal-wrap').classList.add('hidden');
-      document.getElementById('card-self-ratings').classList.remove('hidden');
-      document.getElementById('card-mcq-next-wrap').classList.add('hidden');
-      populateCardBack();
-    }
-
+    function revealAnswer() { playWhoosh(); document.getElementById('card-reveal-wrap').classList.add('hidden'); document.getElementById('card-self-ratings').classList.remove('hidden'); document.getElementById('card-mcq-next-wrap').classList.add('hidden'); populateCardBack(); }
     function answerMcqCard(idx, chosen) {
-      if (mcqAnswered || !currentCard) return;
-      mcqAnswered = true;
+      if (mcqAnswered || !currentCard) return; mcqAnswered = true;
       const isCorrect = chosen === currentCard.translation_ar;
-      const btns = document.querySelectorAll('#card-mcq-options button');
-      btns.forEach(b => {
-        b.disabled = true;
-        if (b.textContent.trim() === currentCard.translation_ar.trim()) {
-          b.className = 'py-3 px-3 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-sm font-black text-emerald-200 text-center';
-        }
-      });
-      const clickedBtn = document.getElementById(`mcq-opt-${idx}`);
-      if (!isCorrect && clickedBtn) {
-        clickedBtn.className = 'py-3 px-3 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-sm font-black text-rose-200 text-center';
-      }
-
-      const fb = document.getElementById('card-mcq-feedback');
-      fb.classList.remove('hidden');
-      if (isCorrect) {
-        fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        fb.textContent = '✅ إجابة صحيحة! تم تحديث جدول المراجعة كـ «جيد»';
-        applyCardRating(3);
-      } else {
-        fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30';
-        fb.textContent = '❌ إجابة خاطئة — ستُعاد لك هذه البطاقة بعد قليل لتثبيتها';
-        applyCardRating(1);
-      }
-
-      document.getElementById('card-self-ratings').classList.add('hidden');
-      document.getElementById('card-mcq-next-wrap').classList.remove('hidden');
-      populateCardBack();
+      document.querySelectorAll('#card-mcq-options button').forEach(b => { b.disabled = true; if (b.textContent.trim() === currentCard.translation_ar.trim()) b.className = 'py-3 px-3 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-sm font-black text-emerald-200 text-center'; });
+      const clickedBtn = document.getElementById(`mcq-opt-${idx}`); if (!isCorrect && clickedBtn) clickedBtn.className = 'py-3 px-3 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-sm font-black text-rose-200 text-center';
+      const fb = document.getElementById('card-mcq-feedback'); fb.classList.remove('hidden');
+      if (isCorrect) { fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'; fb.textContent = '✅ إجابة صحيحة! تم تحديث جدول المراجعة كـ «جيد»'; applyCardRating(3); }
+      else { fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30'; fb.textContent = '❌ إجابة خاطئة — ستُعاد لك هذه البطاقة بعد قليل لتثبيتها'; applyCardRating(1); }
+      document.getElementById('card-self-ratings').classList.add('hidden'); document.getElementById('card-mcq-next-wrap').classList.remove('hidden'); populateCardBack();
     }
-
     function applyCardRating(r) {
-      if (!currentCard) return;
-      currentCard.srs = computeNextSrs(currentCard.srs, r).nextSrs;
-      if (r === 1) { reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard); comboCount = 0; playErrorSfx(); }
-      else if (r >= 3) { comboCount++; playSuccessSfx(); }
-      const mult = comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1;
-      addXP(({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5) * mult);
-      recordDailyStudy(); saveDB(true);
+      if (!currentCard) return; currentCard.srs = computeNextSrs(currentCard.srs, r).nextSrs;
+      if (r === 1) { reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard); comboCount = 0; playErrorSfx(); } else if (r >= 3) { comboCount++; playSuccessSfx(); }
+      addXP(({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5) * (comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1)); recordDailyStudy(); saveDB(true);
     }
+    function rateCard(r) { applyCardRating(r); showNextCard(); }
 
-    function rateCard(r) {
-      applyCardRating(r);
-      showNextCard();
-    }
-
-    // ==================== BANK (PAGINATED FOR BLAZING SPEED) ====================
+    // ==================== BANK ====================
     function resetBankPagination() { bankLimit = 40; }
     function loadMoreBankItems() { bankLimit += 40; renderBank(); }
     function selectBankType(k) { activeBankType = k; resetBankPagination(); renderTypePills(); renderBank(); }
-    function renderTypePills() {
-      document.getElementById('type-pills').innerHTML = VOCAB_TYPES.map(t => {
-        const c = t.key === 'all' ? db.vocab.length : db.vocab.filter(v => v.type === t.key).length;
-        return `<button onclick="selectBankType('${t.key}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${activeBankType === t.key ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-900/90 text-slate-300 border-slate-800'}">${escapeHtml(t.label)} (${c})</button>`;
-      }).join('');
-    }
+    function renderTypePills() { document.getElementById('type-pills').innerHTML = VOCAB_TYPES.map(t => `<button onclick="selectBankType('${t.key}')" class="shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition ${activeBankType === t.key ? 'bg-sky-500 text-slate-950 border-sky-400' : 'bg-slate-900/90 text-slate-300 border-slate-800'}">${escapeHtml(t.label)} (${t.key === 'all' ? db.vocab.length : db.vocab.filter(v => v.type === t.key).length})</button>`).join(''); }
     function updateStats() {
-      const total = db.vocab.length, due = db.vocab.filter(v => isCardDue(v)).length;
-      const td = db.stats.dailyLogs[getTodayKey()] || { reviewed: 0 };
-      document.getElementById('nav-count').textContent = total;
-      document.getElementById('nav-due').textContent = due;
-      document.getElementById('hdr-streak').textContent = getActiveStreak();
-      document.getElementById('rev-stat-due').textContent = due;
-      document.getElementById('rev-stat-today').textContent = td.reviewed;
-      document.getElementById('stat-total').textContent = total;
-      document.getElementById('stat-high').textContent = db.vocab.filter(v => v.frequency === 'high').length;
-      document.getElementById('stat-podcasts').textContent = db.podcasts.length;
-      document.getElementById('stat-examples').textContent = db.vocab.reduce((a, v) => a + Math.max(0, (v.examples?.length || 1) - 1), 0);
+      const total = db.vocab.length, due = db.vocab.filter(v => isCardDue(v)).length, td = db.stats.dailyLogs[getTodayKey()] || { reviewed: 0 };
+      document.getElementById('nav-count').textContent = total; document.getElementById('nav-due').textContent = due; document.getElementById('hdr-streak').textContent = getActiveStreak();
+      document.getElementById('rev-stat-due').textContent = due; document.getElementById('rev-stat-today').textContent = td.reviewed;
+      document.getElementById('stat-total').textContent = total; document.getElementById('stat-high').textContent = db.vocab.filter(v => v.frequency === 'high').length;
+      document.getElementById('stat-podcasts').textContent = db.podcasts.length; document.getElementById('stat-examples').textContent = db.vocab.reduce((a, v) => a + Math.max(0, (v.examples?.length || 1) - 1), 0);
     }
-    function populateCategories() {
-      const cats = [...new Set(db.vocab.map(v => v.category).filter(Boolean))].sort();
-      ['filter-category', 'rev-category'].forEach(id => {
-        const s = document.getElementById(id), cur = s.value;
-        s.innerHTML = '<option value="all">كل المجالات</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-        if (cats.includes(cur)) s.value = cur;
-      });
-    }
+    function populateCategories() { const cats = [...new Set(db.vocab.map(v => v.category).filter(Boolean))].sort(); ['filter-category', 'rev-category'].forEach(id => { const s = document.getElementById(id), cur = s.value; s.innerHTML = '<option value="all">كل المجالات</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); if (cats.includes(cur)) s.value = cur; }); }
     function typeBadge(k) { const m = VOCAB_TYPES.find(t => t.key === k) || { label: k, badgeCls: 'bg-slate-800 text-slate-300' }; return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${m.badgeCls}">${escapeHtml(m.label)}</span>`; }
     function freqBadge(f) { return f === 'high' ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300">شائع</span>' : f === 'medium' ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300">متوسط</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">نادر</span>'; }
     function levelBadge(l) { return `<span class="px-2 py-0.5 rounded-full text-[11px] font-black de-text bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">${escapeHtml(l)}</span>`; }
     function escapeHtml(s) { return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-
     function renderActivityStrip() {
       const daysAr = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'], html = [];
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(); d.setDate(d.getDate() - i);
-        const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        const rev = db.stats.dailyLogs[k]?.reviewed || 0;
-        html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-emerald-500/15 border-emerald-500/30' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[11px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-emerald-400' : 'text-slate-600'}">${rev}</div></div>`);
-      }
-      document.getElementById('activity-strip').innerHTML = html.join('');
-      document.getElementById('total-time-detail').textContent = `الإجمالي: ${Math.floor((db.stats.totalSeconds || 0) / 60)} دقيقة`;
+      for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, rev = db.stats.dailyLogs[k]?.reviewed || 0; html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-emerald-500/15 border-emerald-500/30' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[11px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-emerald-400' : 'text-slate-600'}">${rev}</div></div>`); }
+      document.getElementById('activity-strip').innerHTML = html.join(''); document.getElementById('total-time-detail').textContent = `الإجمالي: ${Math.floor((db.stats.totalSeconds || 0) / 60)} دقيقة`;
     }
-
     function renderBank() {
       const q = document.getElementById('search-input').value.trim().toLowerCase(), lvl = document.getElementById('filter-level').value, freq = document.getElementById('filter-freq').value, cat = document.getElementById('filter-category').value;
       const filtered = db.vocab.filter(v => (activeBankType === 'all' || v.type === activeBankType) && (lvl === 'all' || v.level === lvl) && (freq === 'all' || v.frequency === freq) && (cat === 'all' || v.category === cat) && (!q || `${v.lemma} ${v.display_form} ${v.translation_ar}`.toLowerCase().includes(q)));
       document.getElementById('filtered-count').textContent = filtered.length;
       const list = document.getElementById('vocab-list'), empty = document.getElementById('empty-state'), more = document.getElementById('bank-load-more-wrap');
       if (!filtered.length) { list.innerHTML = ''; empty.classList.remove('hidden'); more.classList.add('hidden'); return; }
-      empty.classList.add('hidden');
-      const slice = filtered.slice(0, bankLimit);
-      more.classList.toggle('hidden', filtered.length <= bankLimit);
-
-      list.innerHTML = slice.map(v => {
+      empty.classList.add('hidden'); more.classList.toggle('hidden', filtered.length <= bankLimit);
+      list.innerHTML = filtered.slice(0, bankLimit).map(v => {
         const memPct = Math.min(100, (v.srs?.reps || 0) * 25);
-        return `
-        <article class="pro-card p-4 rounded-3xl flex flex-col justify-between gap-2.5">
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-              <div class="flex flex-wrap items-center gap-1">${levelBadge(v.level)} ${freqBadge(v.frequency)} ${typeBadge(v.type)}</div>
-              <span class="text-[11px] text-slate-400">${escapeHtml(v.category)}</span>
-            </div>
-            <div class="flex items-start justify-between gap-2">
-              <h3 dir="ltr" class="text-left text-lg font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3>
-              <div class="flex gap-1 shrink-0">
-                <button onclick="explainWordById('${v.id}')" class="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs" title="شرح">✨</button>
-                <button onclick="wortfamilieById('${v.id}')" class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs" title="عائلة الكلمة">🌳</button>
-                <button onclick="speakWordById('${v.id}')" class="w-8 h-8 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-xs">🔊</button>
-              </div>
-            </div>
-            <div class="text-amber-300 font-bold text-base">${escapeHtml(v.translation_ar)}</div>
-            ${v.note ? `<div class="text-xs text-amber-200/90 bg-amber-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}
-            ${v.examples?.length ? `<div class="bg-slate-900/80 p-2.5 rounded-xl text-xs space-y-1 border border-slate-800/80"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-sky-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p></div>` : ''}
-          </div>
-          <div class="space-y-1.5 pt-1">
-            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-400" style="width:${memPct}%"></div></div>
-            <div class="flex items-center justify-between text-xs text-slate-400">
-              <span>قوة الذاكرة: ${memPct}%</span>
-              <div class="flex gap-3">
-                <button onclick="openEditModal('${v.id}')" class="text-sky-400 font-bold">✏️ تعديل</button>
-                <button onclick="deleteWord('${v.id}')" class="text-rose-400 font-bold">حذف</button>
-              </div>
-            </div>
-          </div>
-        </article>`;
+        return `<article class="pro-card p-4 rounded-3xl flex flex-col justify-between gap-2.5"><div class="space-y-2"><div class="flex flex-wrap items-center justify-between gap-1.5"><div class="flex flex-wrap items-center gap-1">${levelBadge(v.level)} ${freqBadge(v.frequency)} ${typeBadge(v.type)}</div><span class="text-[11px] text-slate-400">${escapeHtml(v.category)}</span></div><div class="flex items-start justify-between gap-2"><h3 dir="ltr" class="text-left text-lg font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3><div class="flex gap-1 shrink-0"><button onclick="explainWordById('${v.id}')" class="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs">✨</button><button onclick="wortfamilieById('${v.id}')" class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs">🌳</button><button onclick="speakWordById('${v.id}')" class="w-8 h-8 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-xs">🔊</button></div></div><div class="text-amber-300 font-bold text-base">${escapeHtml(v.translation_ar)}</div>${v.note ? `<div class="text-xs text-amber-200/90 bg-amber-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}${v.examples?.length ? `<div class="bg-slate-900/80 p-2.5 rounded-xl text-xs space-y-1 border border-slate-800/80"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-sky-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p></div>` : ''}</div><div class="space-y-1.5 pt-1"><div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-400" style="width:${memPct}%"></div></div><div class="flex items-center justify-between text-xs text-slate-400"><span>قوة الذاكرة: ${memPct}%</span><div class="flex gap-3"><button onclick="openEditModal('${v.id}')" class="text-sky-400 font-bold">✏️ تعديل</button><button onclick="deleteWord('${v.id}')" class="text-rose-400 font-bold">حذف</button></div></div></div></article>`;
       }).join('');
     }
-
-    function renderPodcastHistory() {
-      const c = document.getElementById('podcast-history');
-      if (!db.podcasts.length) { c.innerHTML = '<p class="text-slate-500">لم يتم استيراد أي بودكاست بعد.</p>'; return; }
-      c.innerHTML = db.podcasts.map(p => `<div class="flex justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800"><span class="font-bold text-white">${escapeHtml(p.title)}</span><span class="text-sky-400 font-bold">+${p.newAdded || 0} مفردة • 🎧 ${p.shadowCount || 0}</span></div>`).join('');
-    }
+    function renderPodcastHistory() { const c = document.getElementById('podcast-history'); if (!db.podcasts.length) { c.innerHTML = '<p class="text-slate-500">لم يتم استيراد أي بودكاست بعد.</p>'; return; } c.innerHTML = db.podcasts.map(p => `<div class="flex justify-between p-2.5 rounded-xl bg-slate-900/80 border border-slate-800"><span class="font-bold text-white">${escapeHtml(p.title)}</span><span class="text-sky-400 font-bold">+${p.newAdded || 0} مفردة • 🎧 ${p.shadowCount || 0}</span></div>`).join(''); }
     function deleteWord(id) { if (!confirm('حذف المفردة؟')) return; db.vocab = db.vocab.filter(v => v.id !== id); saveDB(true); }
     function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = `german-vocab-${getTodayKey()}.json`; a.click(); }
     function restoreBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { try { const p = JSON.parse(ev.target.result); if (!Array.isArray(p.vocab)) throw 0; db = p; saveDB(true); showToast('تمت الاستعادة! ✅'); } catch (err) { alert('ملف غير صالح'); } }; r.readAsText(f); }
@@ -2334,14 +1598,12 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         { lemma: "ergebnis", display_form: "das Ergebnis, die Ergebnisse", type: "Nomen", category: "التعليم والعلم", level: "B1", frequency: "high", translation_ar: "نتيجة", example_de: "Das Ergebnis der Prüfung war hervorragend.", example_ar: "كانت نتيجة الامتحان رائعة." },
         { lemma: "anfangen", display_form: "an|fangen mit + Dat", type: "Trennbares Verb", category: "الوقت والحركة", level: "A2", frequency: "high", translation_ar: "يبدأ بـ", example_de: "Wir fangen sofort mit dem Training an.", example_ar: "سنبدأ بالتدريب فوراً." }
       ], shadowing: [] };
-      document.getElementById('podcast-title').value = 'عينة ألمانية B2';
-      document.getElementById('json-paste-area').value = JSON.stringify(s, null, 2);
-      processUnifiedImport(true);
+      document.getElementById('podcast-title').value = 'عينة ألمانية B2'; document.getElementById('json-paste-area').value = JSON.stringify(s, null, 2); processUnifiedImport(true);
     }
 
     Object.assign(window, {
       loginWithGoogle, logoutFromGoogle, forceCloudSync, switchTab, toggleSfx, setAppTheme, pulseCore,
-      saveGeminiKey, explainCurrentCardAI, wortfamilieCurrentCardAI, explainWordById, wortfamilieById, runGeminiFluencyReport, closeAiModal,
+      saveGeminiKey, testGeminiConnection, explainCurrentCardAI, wortfamilieCurrentCardAI, explainWordById, wortfamilieById, runGeminiFluencyReport, closeAiModal,
       openAiLabTool, pickLabWords, pickGoetheTopic, evaluateLabSentence, evaluateGoetheText, generateAiStory, speakGeneratedStory,
       lookupShadowWord, quickAddShadowWord, setReviewMode, setReviewStyle, toggleHandsFree, startBlitz, answerBlitz, stopBlitz,
       openEditModal, closeEditModal, saveWordEdit, resetBankPagination, loadMoreBankItems,
@@ -2357,14 +1619,11 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
     });
 
     document.getElementById('btn-sfx-toggle').textContent = sfxEnabled ? '🔊' : '🔇';
-    renderAllUI();
-    switchTab('review');
+    renderAllUI(); switchTab('review');
   </script>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
-    }
+    if ('serviceWorker' in navigator) { window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); }); }
   </script>
 </body>
 </html>
