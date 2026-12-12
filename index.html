@@ -349,7 +349,6 @@
             </div>
           </div>
 
-          <!-- Boss HP & Timer -->
           <div id="blitz-hud" class="hidden space-y-2">
             <div class="flex items-center justify-between text-xs font-bold">
               <span class="text-rose-400">طاقة الزعيم (Boss HP): <b id="blitz-boss-hp" class="de-text">100%</b></span>
@@ -578,7 +577,7 @@
         </div>
       </div>
 
-      <!-- AI ACTIVE LAB (Sentence Factory + Goethe B2 Schreiben + Story Mode) -->
+      <!-- AI ACTIVE LAB -->
       <div class="pro-card p-4 sm:p-5 rounded-3xl space-y-4">
         <div>
           <h3 class="text-sm sm:text-base font-black text-white">🧪 مختبر الإنتاج النشط (Gemini AI)</h3>
@@ -658,7 +657,6 @@
           </div>
         </div>
 
-        <!-- FIXED LTR PROGRESS BAR -->
         <div class="space-y-1.5" dir="ltr">
           <div class="flex justify-between text-[11px] font-bold text-slate-400 de-text">
             <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
@@ -765,7 +763,7 @@
             <h2 class="text-base font-black text-white">✨ مفتاح Gemini AI API</h2>
             <span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير مفعّل</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">يُحفظ المفتاح على جهازك فقط. يجرّب التطبيق تلقائياً عدة نماذج (2.0 Flash / 2.5 Flash / 1.5 Flash) لتجنب خطأ 404.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">يُحفظ المفتاح على جهازك فقط. يكتشف التطبيق تلقائياً أفضل نموذج Gemini متاح لمفتاحك دون خطأ 404.</p>
           <div class="flex gap-2">
             <input id="gemini-api-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-mono" />
             <button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">حفظ</button>
@@ -969,7 +967,6 @@
         corePulse *= 0.92;
         const baseR = 26 + Math.sin(t * 2) * 2.5 + corePulse * 10;
 
-        // Outer Aura Glow
         const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, 85 + corePulse * 15);
         aura.addColorStop(0, palette[0] + '99');
         aura.addColorStop(0.5, palette[1] + '33');
@@ -977,7 +974,6 @@
         ctx.fillStyle = aura;
         ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2); ctx.fill();
 
-        // Orbital Rings (More rings as stage evolves)
         for (let r = 0; r < stage + 1; r++) {
           ctx.save();
           ctx.translate(cx, cy);
@@ -989,7 +985,6 @@
           ctx.restore();
         }
 
-        // Orbiting Energy Particles
         coreParticles.slice(0, 12 + stage * 4).forEach(p => {
           p.angle += p.speed * (1 + corePulse * 3);
           const x = cx + Math.cos(p.angle) * (p.radius + corePulse * 14);
@@ -998,7 +993,6 @@
           ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
         });
 
-        // Core Sphere
         const coreGrad = ctx.createRadialGradient(cx - 6, cy - 6, 3, cx, cy, baseR);
         coreGrad.addColorStop(0, '#FFFFFF');
         coreGrad.addColorStop(0.45, palette[0]);
@@ -1006,7 +1000,6 @@
         ctx.fillStyle = coreGrad;
         ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
 
-        // Level Text in Core
         ctx.fillStyle = '#060A17';
         ctx.font = '900 13px Inter, sans-serif';
         ctx.textAlign = 'center';
@@ -1017,7 +1010,8 @@
     }
     requestAnimationFrame(drawEnergyCore);
 
-    // ==================== GEMINI AI ENGINE (MULTI-MODEL FALLBACK - FIXES 404) ====================
+    // ==================== GEMINI AI ENGINE (AUTO MODEL DISCOVERY - FIXES 404) ====================
+    let cachedGeminiModel = null;
     function getGeminiKey() { return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); }
     function updateGeminiKeyUI() {
       const key = getGeminiKey();
@@ -1031,6 +1025,7 @@
     function saveGeminiKey() {
       const val = document.getElementById('gemini-api-input').value.trim();
       localStorage.setItem(GEMINI_KEY_STORAGE, val);
+      cachedGeminiModel = null;
       updateGeminiKeyUI(); playSuccessSfx();
       showToast(val ? 'تم حفظ مفتاح Gemini AI بنجاح! ✨' : 'تم مسح المفتاح.');
     }
@@ -1038,25 +1033,33 @@
     async function callGeminiAI(promptText) {
       const key = getGeminiKey();
       if (!key) { showToast('أضف مفتاح Gemini API أولاً من أيقونة ⚙️.'); switchTab('backup'); return null; }
-      const models = ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash'];
-      let lastErr = '';
-      for (const m of models) {
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`;
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-          });
-          if (res.ok) {
-            const data = await res.json();
-            return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
-          }
-          lastErr = `HTTP ${res.status} (${m})`;
-          if (res.status !== 404) break; // Only fallback on 404
-        } catch (e) { lastErr = e.message; break; }
+
+      if (!cachedGeminiModel) {
+        const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+        if (!listRes.ok) throw new Error(`HTTP ${listRes.status} (فشل جلب قائمة النماذج)`);
+        const listData = await listRes.json();
+        const valid = (listData.models || []).filter(m =>
+          (m.supportedGenerationMethods || []).includes('generateContent') &&
+          m.name.includes('gemini')
+        );
+        const preferred = valid.find(m => m.name.includes('flash')) || valid[0];
+        if (!preferred) throw new Error('لا يوجد نموذج متاح لهذا المفتاح');
+        cachedGeminiModel = preferred.name;
       }
-      throw new Error(lastErr);
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/${cachedGeminiModel}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+      });
+      if (!res.ok) {
+        const failedModel = cachedGeminiModel;
+        cachedGeminiModel = null;
+        throw new Error(`HTTP ${res.status} (${failedModel})`);
+      }
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
     }
 
     function openAiModal(title, content, actionHtml = '') {
@@ -1510,7 +1513,6 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.active}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-emerald-500 to-sky-400" style="width:${pct}%"></div></div></div>`;
       }).join('');
 
-      // Achievements
       const streak = getActiveStreak();
       const achs = [
         { icon: '📚', title: 'جامع 500 مفردة', ok: vocab.length >= 500 },
@@ -1717,7 +1719,6 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       mb.textContent = s.mastered ? '✅ متقنة' : 'تمييز كمتقنة';
       mb.className = s.mastered ? 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700';
 
-      // Render Clickable Words!
       const deEl = document.getElementById('sh-sentence-de'), arEl = document.getElementById('sh-sentence-ar');
       deEl.innerHTML = s.sentence_de.split(/\s+/).map(w => `<span onclick="lookupShadowWord('${escapeHtml(w).replace(/'/g, "\\'")}')" class="clickable-word">${escapeHtml(w)}</span>`).join(' ');
       arEl.textContent = s.translation_ar;
