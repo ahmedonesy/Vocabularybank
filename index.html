@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>بنك المفردات الألماني الذكي | Naruto AI</title>
+  <title>مفرداتي DE | Pro AI Engine</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./icon.png" />
-  <meta name="theme-color" content="#070B19" />
+  <meta name="theme-color" content="#060A17" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,20 +14,31 @@
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap');
 
     :root {
-      --bg-deep: #070B19;
-      --bg-card: rgba(15, 23, 42, 0.78);
-      --chakra: #38BDF8;
-      --naruto: #F97316;
-      --gold: #FACC15;
+      --bg-deep: #060A17;
+      --bg-card: rgba(15, 23, 42, 0.84);
+      --accent-1: #38BDF8;
+      --accent-2: #6366F1;
+      --accent-3: #F59E0B;
+    }
+
+    body[data-theme="emerald"] {
+      --accent-1: #10B981;
+      --accent-2: #06B6D4;
+      --accent-3: #FACC15;
+    }
+
+    body[data-theme="crimson"] {
+      --accent-1: #F43F5E;
+      --accent-2: #A855F7;
+      --accent-3: #FB923C;
     }
 
     html, body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 35%),
-        radial-gradient(circle at 85% 20%, rgba(249, 115, 22, 0.12), transparent 35%),
-        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.12), transparent 40%);
+        radial-gradient(circle at 15% 8%, color-mix(in srgb, var(--accent-1) 14%, transparent), transparent 36%),
+        radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 38%);
       background-attachment: fixed;
       color: #F1F5F9;
       overflow-x: hidden;
@@ -39,25 +50,22 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Glass & Animated Neon Borders */
-    .anime-card {
+    .pro-card {
       background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(148, 163, 184, 0.16);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
     }
 
     .glow-border {
       position: relative;
       border-radius: 1.5rem;
       padding: 1.5px;
-      background: linear-gradient(120deg, #38BDF8, #6366F1, #F97316, #38BDF8);
+      background: linear-gradient(125deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-1));
       background-size: 260% 260%;
-      animation: borderFlow 5s ease infinite;
+      animation: borderFlow 6s ease infinite;
     }
     .glow-border-inner {
-      background: #0B1121;
+      background: #0A1020;
       border-radius: calc(1.5rem - 1.5px);
       width: 100%;
       height: 100%;
@@ -68,88 +76,52 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Screen Transition */
     @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .view-enter { animation: fadeSlideUp 0.25s ease-out; }
+    .view-enter { animation: fadeSlideUp 0.22s ease-out; }
 
-    /* 3D Card Flip */
-    .flip-scene { perspective: 1200px; }
-    .flip-card {
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-      transform-style: preserve-3d;
-    }
-    .flip-pulse { animation: cardPop 0.35s ease-out; }
     @keyframes cardPop {
-      0% { transform: scale(0.96) rotateY(-8deg); opacity: 0.7; }
-      100% { transform: scale(1) rotateY(0deg); opacity: 1; }
+      0% { transform: scale(0.97); opacity: 0.7; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .flip-pulse { animation: cardPop 0.25s ease-out; }
+
+    .clickable-word {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 1px 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .clickable-word:hover, .clickable-word:active {
+      background: rgba(56, 189, 248, 0.22);
+      color: #7DD3FC;
     }
 
-    /* Naruto Animations */
-    @keyframes narutoBreathe {
-      0%, 100% { transform: translateY(0px) scaleY(1); }
-      50% { transform: translateY(-3px) scaleY(1.015); }
-    }
-    @keyframes narutoBlink {
-      0%, 91%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.08); }
-    }
-    @keyframes rasenganSpin {
-      0% { transform: rotate(0deg) scale(0.92); filter: drop-shadow(0 0 8px #38BDF8); }
-      50% { transform: rotate(180deg) scale(1.12); filter: drop-shadow(0 0 22px #7DD3FC); }
-      100% { transform: rotate(360deg) scale(0.92); filter: drop-shadow(0 0 8px #38BDF8); }
-    }
-    @keyframes rasenganStrike {
-      0% { transform: translate(0, 0) scale(1); }
-      35% { transform: translate(-10px, -8px) scale(1.06); }
-      65% { transform: translate(6px, -4px) scale(1.03); }
-      100% { transform: translate(0, 0) scale(1); }
-    }
-    @keyframes orbOrbit {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    @keyframes walkBob {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-    @keyframes sparkFloat {
-      0% { opacity: 1; transform: translate(0, 0) scale(0.7); }
-      100% { opacity: 0; transform: translate(var(--tx), -48px) scale(1.3); }
-    }
-
-    .naruto-breathe { animation: narutoBreathe 3s ease-in-out infinite; transform-origin: center bottom; }
-    .naruto-eye { animation: narutoBlink 4.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
-    .rasengan-spin { animation: rasenganSpin 0.7s linear infinite; transform-origin: center; transform-box: fill-box; }
-    .naruto-strike { animation: rasenganStrike 0.6s ease-out !important; }
-    .orbs-orbit { animation: orbOrbit 10s linear infinite; transform-origin: 100px 95px; }
-    .chibi-bob { animation: walkBob 0.45s ease-in-out infinite; }
-    .spark-p { animation: sparkFloat 0.9s ease-out forwards; pointer-events: none; }
-
-    /* Dark Form Controls */
     select, input[type="text"], input[type="password"], textarea {
-      background-color: rgba(15, 23, 42, 0.9) !important;
+      background-color: rgba(15, 23, 42, 0.92) !important;
       color: #F8FAFC !important;
       border-color: rgba(148, 163, 184, 0.25) !important;
     }
     select:focus, input:focus, textarea:focus {
       outline: none;
-      border-color: #38BDF8 !important;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+      border-color: var(--accent-1) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-1) 25%, transparent);
     }
   </style>
 </head>
-<body class="min-h-screen pb-32 select-none">
+<body class="min-h-screen pb-24 select-none" data-theme="cyber">
 
-  <!-- ==================== TOP NATIVE APP BAR ==================== -->
-  <header class="sticky top-0 z-30 w-full bg-[#070B19]/85 backdrop-blur-xl border-b border-slate-800/80">
+  <!-- ==================== TOP APP BAR ==================== -->
+  <header class="sticky top-0 z-30 w-full bg-[#060A17]/90 backdrop-blur-xl border-b border-slate-800/80">
     <div class="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
       <button onclick="switchTab('coach')" class="flex items-center gap-2.5 min-w-0 text-right group">
-        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-orange-500 to-amber-500 p-[1.5px] shadow-lg shadow-orange-500/20 group-hover:scale-105 transition">
-          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-xl">
-            <span id="hdr-naruto-icon">🍥</span>
+        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-600 p-[1.5px] shadow-lg shadow-sky-500/20">
+          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center text-sm font-black text-sky-300 de-text">
+            DE
           </div>
         </div>
         <div class="min-w-0">
@@ -167,70 +139,53 @@
 
       <div class="flex items-center gap-1.5 shrink-0">
         <div class="flex items-center gap-1 bg-slate-900/90 border border-slate-700/70 px-2 py-1 rounded-full text-xs font-extrabold" title="أيام المواظبة">
-          <span>🔥</span><span id="hdr-streak" class="text-orange-400">0</span>
+          <span>🔥</span><span id="hdr-streak" class="text-amber-400">0</span>
         </div>
-        <button id="btn-sfx-toggle" onclick="toggleSfx()" class="w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700/70 hover:border-sky-400/60 flex items-center justify-center text-xs transition" title="المؤثرات الصوتية">
-          🔊
-        </button>
-        <button onclick="switchTab('backup')" class="w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700/70 hover:border-sky-400/60 flex items-center justify-center text-xs transition" title="السحابة ومفتاح الذكاء الاصطناعي">
-          ⚙️
-        </button>
-        <button id="btn-google-login" onclick="loginWithGoogle()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-[11px] font-extrabold shadow-md shadow-sky-500/20">
-          دخول
-        </button>
-        <button id="btn-google-logout" onclick="logoutFromGoogle()" class="hidden px-2.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold">
-          خروج
-        </button>
+        <button id="btn-sfx-toggle" onclick="toggleSfx()" class="w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700/70 flex items-center justify-center text-xs" title="المؤثرات الصوتية">🔊</button>
+        <button onclick="switchTab('backup')" class="w-8 h-8 rounded-full bg-slate-900/90 border border-slate-700/70 flex items-center justify-center text-xs" title="الإعدادات ومفتاح Gemini">⚙️</button>
+        <button id="btn-google-login" onclick="loginWithGoogle()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-[11px] font-extrabold">دخول</button>
+        <button id="btn-google-logout" onclick="logoutFromGoogle()" class="hidden px-2.5 py-1.5 rounded-full bg-slate-800 border border-slate-700 text-slate-300 text-[11px] font-bold">خروج</button>
       </div>
     </div>
   </header>
 
   <main class="max-w-3xl mx-auto px-3 pt-3.5 space-y-4">
 
-    <!-- ==================== TAB 1: ANKI REVIEW ==================== -->
+    <!-- ==================== TAB 1: REVIEW + HANDS-FREE + BLITZ BOSS ==================== -->
     <section id="view-review" class="space-y-4 view-enter">
-      <!-- Quick Naruto Status Strip -->
-      <div onclick="triggerQuickRasengan()" class="glow-border cursor-pointer active:scale-[0.99] transition">
-        <div class="glow-border-inner p-3.5 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div id="mini-naruto-badge" class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-orange-500/20 to-sky-500/20 border border-orange-400/40 flex items-center justify-center text-2xl transition">🍥</div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-extrabold text-orange-400">ناروتو</span>
-                <span id="mini-naruto-stage" class="text-[10px] bg-sky-500/15 border border-sky-400/30 text-sky-300 px-2 py-0.5 rounded-full font-bold">نينجا مبتدئ</span>
-              </div>
-              <p id="mini-naruto-speech" class="text-[11px] text-slate-300 truncate mt-0.5">Dattebayo! جاهز نكسر حاجز الألمانية اليوم؟ ⚡</p>
-            </div>
-          </div>
-          <div class="shrink-0 text-left">
-            <div class="text-[10px] text-amber-300 font-black de-text">Lv.<span id="mini-lvl">1</span></div>
-            <div class="w-16 h-1.5 bg-slate-800 rounded-full overflow-hidden mt-1">
-              <div id="mini-xp-bar" class="h-full bg-gradient-to-r from-orange-500 to-sky-400 rounded-full transition-all duration-500" style="width: 10%"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- Live Stats -->
       <div class="grid grid-cols-3 gap-2">
-        <div class="anime-card p-3 rounded-2xl text-center">
+        <div class="pro-card p-3 rounded-2xl text-center">
           <div class="text-[11px] text-slate-400 font-semibold">مستحق اليوم</div>
           <div id="rev-stat-due" class="text-xl font-black text-sky-400 mt-0.5">0</div>
         </div>
-        <div class="anime-card p-3 rounded-2xl text-center">
+        <div class="pro-card p-3 rounded-2xl text-center">
           <div class="text-[11px] text-slate-400 font-semibold">راجعت اليوم</div>
           <div id="rev-stat-today" class="text-xl font-black text-emerald-400 mt-0.5">0</div>
         </div>
-        <div class="anime-card p-3 rounded-2xl text-center">
+        <div class="pro-card p-3 rounded-2xl text-center">
           <div class="text-[11px] text-slate-400 font-semibold">وقت الجلسة</div>
-          <div id="rev-session-timer" class="text-xl font-black text-orange-400 mt-0.5 de-text">00:00</div>
+          <div id="rev-session-timer" class="text-xl font-black text-amber-400 mt-0.5 de-text">00:00</div>
         </div>
       </div>
 
-      <!-- Review Setup -->
-      <div id="review-setup" class="anime-card p-4 rounded-3xl space-y-3">
+      <!-- Mode Switcher (Anki / Hands-Free / Blitz Boss) -->
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="setReviewMode('anki')" id="mode-btn-anki" class="py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">
+          🧠 مراجعة Anki
+        </button>
+        <button onclick="setReviewMode('handsfree')" id="mode-btn-handsfree" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
+          🚶 صوتي بدون لمس
+        </button>
+        <button onclick="setReviewMode('blitz')" id="mode-btn-blitz" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
+          ⚔️ تحدي السرعة
+        </button>
+      </div>
+
+      <!-- MODE A: ANKI SETUP -->
+      <div id="review-setup" class="pro-card p-4 rounded-3xl space-y-3">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-white">⚔️ ساحة المراجعة (Anki)</h2>
+          <h2 class="text-sm font-extrabold text-white">إعدادات جلسة المراجعة</h2>
           <span id="review-matching-count" class="text-xs font-bold text-sky-400">0 بطاقة جاهزة</span>
         </div>
 
@@ -266,51 +221,52 @@
           </select>
         </div>
 
-        <label class="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer pt-0.5">
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-300 cursor-pointer">
           <input type="checkbox" id="rev-cram-mode" onchange="updateReviewPreview()" class="w-4 h-4 rounded accent-sky-500" />
           تدريب حر (مراجعة كل البطاقات المطابقة حتى غير المستحقة اليوم)
         </label>
 
-        <button onclick="startReviewSession()" class="w-full py-3.5 bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 hover:brightness-110 text-slate-950 font-black text-sm rounded-2xl shadow-lg shadow-orange-500/25 active:scale-[0.98] transition">
+        <button onclick="startReviewSession()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white font-black text-sm rounded-2xl shadow-lg shadow-sky-500/20 active:scale-[0.98] transition">
           ⚡ ابدأ جلسة المراجعة الآن
         </button>
       </div>
 
-      <!-- Active Flashcard Arena -->
-      <div id="review-arena" class="hidden space-y-3 flip-scene">
+      <!-- ANKI ACTIVE ARENA -->
+      <div id="review-arena" class="hidden space-y-3">
         <div class="flex items-center justify-between text-xs text-slate-400 px-1">
-          <span>المتبقي: <b id="arena-remaining" class="text-white">0</b></span>
+          <div class="flex items-center gap-2">
+            <span>المتبقي: <b id="arena-remaining" class="text-white">0</b></span>
+            <span id="combo-badge" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 font-black de-text">Combo x2 🔥</span>
+          </div>
           <button onclick="endReviewSession()" class="text-rose-400 font-bold hover:underline">إنهاء الجلسة</button>
         </div>
 
-        <div id="flashcard-shell" class="glow-border flip-card">
+        <div id="flashcard-shell" class="glow-border">
           <div class="glow-border-inner p-5 sm:p-7 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div id="card-badges" class="flex flex-wrap items-center gap-1.5"></div>
               <span id="card-category" class="text-[11px] text-slate-400 font-semibold"></span>
             </div>
 
-            <div class="py-5 text-center space-y-3">
+            <div class="py-4 text-center space-y-3">
               <div class="flex items-center justify-center gap-2.5">
                 <h3 id="card-front-word" dir="ltr" class="text-2xl sm:text-3xl font-black text-white de-text break-words leading-snug"></h3>
-                <button onclick="speakCurrentWord()" class="w-10 h-10 shrink-0 rounded-full bg-sky-500/15 border border-sky-400/30 hover:bg-sky-500/25 text-sky-300 flex items-center justify-center text-base transition" title="نطق ألماني">
-                  🔊
-                </button>
+                <button onclick="speakCurrentWord()" class="w-10 h-10 shrink-0 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-base">🔊</button>
               </div>
 
               <div id="card-hint-wrapper" class="hidden">
-                <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-sky-300 font-bold bg-sky-500/10 border border-sky-400/20 px-3.5 py-1.5 rounded-full hover:bg-sky-500/20 transition">
+                <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-sky-300 font-bold bg-sky-500/10 border border-sky-400/20 px-3.5 py-1.5 rounded-full">
                   إظهار جملة البودكاست كتلميح
                 </button>
                 <div id="card-hint-box" class="hidden bg-slate-900/90 p-3 rounded-xl border border-slate-700/70 mt-2 flex items-center justify-between gap-2">
                   <p id="card-hint-text" dir="ltr" class="text-left text-xs sm:text-sm text-slate-300 de-text leading-relaxed flex-1"></p>
-                  <button onclick="speakCurrentExample(0)" class="shrink-0 text-sky-400 text-sm px-2 py-1 rounded-lg hover:bg-sky-500/10">🔊</button>
+                  <button onclick="speakCurrentExample(0)" class="shrink-0 text-sky-400 text-sm px-2 py-1">🔊</button>
                 </div>
               </div>
             </div>
 
             <div id="card-reveal-wrap">
-              <button onclick="revealAnswer()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 hover:brightness-110 text-white font-black text-sm rounded-2xl shadow-lg shadow-sky-500/20 transition">
+              <button onclick="revealAnswer()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">
                 إظهار الإجابة والترجمة
               </button>
             </div>
@@ -319,9 +275,15 @@
               <div class="text-center space-y-2">
                 <div class="text-[11px] text-slate-400 font-semibold">المعنى بالعربية</div>
                 <div id="card-translation" class="text-xl font-black text-amber-300"></div>
-                <button onclick="explainCurrentCardAI()" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-[11px] font-bold hover:bg-violet-500/25 transition">
-                  ✨ اشرحلي بالذكاء الاصطناعي (Gemini)
-                </button>
+                <div id="card-note-box" class="hidden text-xs bg-amber-500/10 border border-amber-400/30 text-amber-200 px-3 py-2 rounded-xl"></div>
+                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button onclick="explainCurrentCardAI()" class="px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-[11px] font-bold">
+                    ✨ اشرحلي بالذكاء
+                  </button>
+                  <button onclick="wortfamilieCurrentCardAI()" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
+                    🌳 عائلة الكلمة
+                  </button>
+                </div>
               </div>
 
               <div id="card-examples" class="space-y-2"></div>
@@ -329,21 +291,21 @@
               <div class="pt-1">
                 <div class="text-[11px] text-center text-slate-400 font-semibold mb-2">كيف كان تذكّرك للمفردة؟</div>
                 <div class="grid grid-cols-4 gap-1.5">
-                  <button onclick="rateCard(1)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-300 transition">
+                  <button onclick="rateCard(1)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300">
                     <span class="text-xs font-extrabold">مرة أخرى</span>
                     <span id="lbl-rate-1" class="text-[10px] opacity-80 mt-0.5">10 د</span>
                   </button>
-                  <button onclick="rateCard(2)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 transition">
+                  <button onclick="rateCard(2)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300">
                     <span class="text-xs font-extrabold">صعب</span>
-                    <span id="lbl-rate-2" class="text-[10px] opacity-80 mt-0.5">1 يوم</span>
+                    <span id="lbl-rate-2" class="text-[10px] opacity-80 mt-0.5">1 ي</span>
                   </button>
-                  <button onclick="rateCard(3)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 transition">
+                  <button onclick="rateCard(3)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
                     <span class="text-xs font-extrabold">جيد</span>
-                    <span id="lbl-rate-3" class="text-[10px] opacity-80 mt-0.5">3 أيام</span>
+                    <span id="lbl-rate-3" class="text-[10px] opacity-80 mt-0.5">4 ي</span>
                   </button>
-                  <button onclick="rateCard(4)" class="flex flex-col items-center justify-center py-2.5 px-1 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-300 transition">
+                  <button onclick="rateCard(4)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300">
                     <span class="text-xs font-extrabold">سهل</span>
-                    <span id="lbl-rate-4" class="text-[10px] opacity-80 mt-0.5">5 أيام</span>
+                    <span id="lbl-rate-4" class="text-[10px] opacity-80 mt-0.5">6 ي</span>
                   </button>
                 </div>
               </div>
@@ -352,18 +314,82 @@
         </div>
       </div>
 
+      <!-- MODE B: HANDS-FREE AUDIO WALK MODE -->
+      <div id="handsfree-panel" class="hidden glow-border">
+        <div class="glow-border-inner p-5 space-y-4 text-center">
+          <div class="space-y-1">
+            <h2 class="text-base font-black text-white">🚶 وضع المشي بدون لمس (Hands-Free)</h2>
+            <p class="text-xs text-slate-400">ينطق الكلمة الألمانية ← يمنحك 4 ثوانٍ للتذكر ← يعرض المعنى وينطق المثال تلقائياً.</p>
+          </div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 min-h-[140px] flex flex-col items-center justify-center gap-2">
+            <div id="hf-status" class="text-[11px] font-bold text-sky-400">جاهز للبدء</div>
+            <div id="hf-word" dir="ltr" class="text-2xl font-black text-white de-text">—</div>
+            <div id="hf-meaning" class="text-base font-bold text-amber-300"></div>
+            <div id="hf-example" dir="ltr" class="text-xs text-slate-400 de-text"></div>
+          </div>
+          <div class="flex gap-2 justify-center">
+            <button id="hf-toggle-btn" onclick="toggleHandsFree()" class="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">
+              ▶️ تشغيل الوضع الصوتي
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODE C: 60-SEC BLITZ & BOSS BATTLE -->
+      <div id="blitz-panel" class="hidden glow-border">
+        <div class="glow-border-inner p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-black text-white">⚔️ تحدي السرعة والقواعد (60 ثانية)</h2>
+              <p class="text-[11px] text-slate-400">اهزم الزعيم عبر أدوات التعريف (der/die/das) ومعاني كلماتك!</p>
+            </div>
+            <div class="text-left">
+              <div class="text-[10px] text-slate-400">أعلى رقم</div>
+              <div id="blitz-highscore" class="text-sm font-black text-amber-400 de-text">0</div>
+            </div>
+          </div>
+
+          <!-- Boss HP & Timer -->
+          <div id="blitz-hud" class="hidden space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-rose-400">طاقة الزعيم (Boss HP): <b id="blitz-boss-hp" class="de-text">100%</b></span>
+              <span class="text-sky-300 de-text">⏱ <b id="blitz-timer">60</b>s • 🏆 <b id="blitz-score">0</b></span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden" dir="ltr">
+              <div id="blitz-boss-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-500 transition-all duration-300" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <div id="blitz-start-view" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="startBlitz('articles')" class="py-3.5 bg-sky-500/20 border border-sky-400/40 text-sky-200 font-extrabold text-xs rounded-2xl">
+                🎯 تحدي der / die / das
+              </button>
+              <button onclick="startBlitz('meaning')" class="py-3.5 bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 font-extrabold text-xs rounded-2xl">
+                ⚡ تحدي المعاني السريع
+              </button>
+            </div>
+          </div>
+
+          <div id="blitz-arena" class="hidden space-y-3 text-center">
+            <div id="blitz-q-type" class="text-[11px] font-bold text-slate-400"></div>
+            <div id="blitz-question" dir="ltr" class="text-2xl font-black text-white de-text py-3"></div>
+            <div id="blitz-options" class="grid grid-cols-2 gap-2"></div>
+            <button onclick="stopBlitz()" class="text-xs text-rose-400 font-bold pt-2">إيقاف التحدي</button>
+          </div>
+        </div>
+      </div>
+
       <!-- Session Complete -->
-      <div id="review-done" class="hidden anime-card rounded-3xl border-emerald-500/40 p-8 text-center space-y-3">
-        <div class="text-5xl">🍥⚡</div>
-        <h3 class="text-lg font-black text-white">Dattebayo! أنهيت جلسة المراجعة!</h3>
-        <p class="text-xs text-slate-300">ناروتو شحن تشاكرا جديدة وارتفع رصيدك وتمت المزامنة السحابية.</p>
-        <button onclick="endReviewSession()" class="px-6 py-2.5 bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-sm font-bold rounded-xl">
-          العودة للساحة
-        </button>
+      <div id="review-done" class="hidden pro-card rounded-3xl border-emerald-500/40 p-8 text-center space-y-3">
+        <div class="text-4xl">🏆⚡</div>
+        <h3 class="text-lg font-black text-white">أحسنت! أنهيت جلسة المراجعة!</h3>
+        <p class="text-xs text-slate-300">ارتفع مستواك وتطورت نواة الطاقة وتمت المزامنة السحابية.</p>
+        <button onclick="endReviewSession()" class="px-6 py-2.5 bg-sky-500 text-slate-950 text-sm font-black rounded-xl">العودة</button>
       </div>
 
       <!-- 7-Day Activity Strip -->
-      <div class="anime-card p-4 rounded-3xl">
+      <div class="pro-card p-4 rounded-3xl">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-bold text-slate-300">نشاط آخر 7 أيام</h3>
           <span id="total-time-detail" class="text-[11px] text-slate-400 font-semibold"></span>
@@ -372,36 +398,28 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: SHADOWING STUDIO ==================== -->
+    <!-- ==================== TAB 2: SHADOWING STUDIO + CLICKABLE DICTIONARY ==================== -->
     <section id="view-shadow" class="hidden space-y-4 view-enter">
       <audio id="shadow-audio-el" preload="auto" class="hidden"></audio>
 
-      <div class="anime-card p-4 rounded-3xl space-y-3">
+      <div class="pro-card p-4 rounded-3xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-extrabold text-white">🎧 استوديو الشادونغ (صوت البودكاست)</h2>
-            <p class="text-[11px] text-slate-400">قصّ بدقة الـ SRT وتكرار ذكي (+8 XP وتشاكرا لكل جملة)</p>
+            <h2 class="text-sm font-extrabold text-white">🎧 استوديو الشادونغ الذكي</h2>
+            <p class="text-[11px] text-slate-400">اضغط على أي كلمة ألمانية داخل الجملة لشرحها وإضافتها لبنكك فوراً</p>
           </div>
-          <button onclick="switchTab('import')" class="px-3.5 py-2 bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xs font-bold rounded-xl">
-            + إضافة حلقة
-          </button>
+          <button onclick="switchTab('import')" class="px-3.5 py-2 bg-sky-500 text-slate-950 text-xs font-black rounded-xl">+ حلقة</button>
         </div>
 
         <div id="shadow-episodes-bar" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
           <select id="sh-episode-select" onchange="selectShadowEpisode(this.value)" class="flex-1 min-w-[160px] px-3 py-2 rounded-xl border text-xs font-bold"></select>
-          <select id="sh-filter-cat" onchange="renderShadowSentences()" class="px-2.5 py-2 rounded-xl border text-xs">
-            <option value="all">كل المجالات</option>
-          </select>
-          <button onclick="deleteShadowEpisode()" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold border border-rose-500/30">
-            حذف
-          </button>
+          <select id="sh-filter-cat" onchange="renderShadowSentences()" class="px-2.5 py-2 rounded-xl border text-xs"><option value="all">كل المجالات</option></select>
+          <button onclick="deleteShadowEpisode()" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-bold border border-rose-500/30">حذف</button>
         </div>
       </div>
 
       <div id="sh-missing-audio-banner" class="hidden bg-amber-500/15 border border-amber-400/30 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3">
-        <div class="text-xs text-amber-200">
-          <b>ملف الصوت غير مربوط على هذا الجهاز:</b> اختر ملف MP3/M4A للحلقة لربطه فوراً.
-        </div>
+        <div class="text-xs text-amber-200"><b>ملف الصوت غير مربوط على هذا الجهاز:</b> اختر ملف MP3/M4A للحلقة.</div>
         <label class="px-3.5 py-2 bg-amber-500 text-slate-950 text-xs font-extrabold rounded-xl cursor-pointer shrink-0">
           ربط الصوت الآن
           <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="reattachEpisodeAudio(event)" class="hidden" />
@@ -414,9 +432,7 @@
             <div id="sh-card-badges" class="flex flex-wrap items-center gap-1.5"></div>
             <div class="flex items-center gap-2 text-xs">
               <span id="sh-card-index" class="font-bold text-slate-400">1 / 1</span>
-              <button id="sh-btn-mastered" onclick="toggleShadowMastered()" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition">
-                تمييز كمتقنة
-              </button>
+              <button id="sh-btn-mastered" onclick="toggleShadowMastered()" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition">تمييز كمتقنة</button>
             </div>
           </div>
 
@@ -424,11 +440,12 @@
 
           <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 space-y-3">
             <div class="flex items-center justify-between gap-2 text-[11px]">
-              <button onclick="toggleShadowHideDe()" id="sh-btn-hide-de" class="text-sky-400 font-bold hover:underline">إخفاء الألماني</button>
-              <button onclick="toggleShadowHideAr()" id="sh-btn-hide-ar" class="text-slate-400 font-bold hover:underline">إخفاء الترجمة</button>
+              <button onclick="toggleShadowHideDe()" id="sh-btn-hide-de" class="text-sky-400 font-bold">إخفاء الألماني</button>
+              <span class="text-[10px] text-slate-500">اضغط أي كلمة للقاموس الفوري</span>
+              <button onclick="toggleShadowHideAr()" id="sh-btn-hide-ar" class="text-slate-400 font-bold">إخفاء الترجمة</button>
             </div>
 
-            <p id="sh-sentence-de" dir="ltr" class="text-left text-lg sm:text-xl font-extrabold text-white de-text leading-relaxed break-words"></p>
+            <div id="sh-sentence-de" dir="ltr" class="text-left text-lg sm:text-xl font-extrabold text-white de-text leading-relaxed break-words"></div>
             <p id="sh-sentence-ar" class="text-sm font-bold text-amber-300 leading-relaxed"></p>
 
             <div id="sh-focus-box" class="hidden pt-2 border-t border-slate-800 space-y-1 text-xs">
@@ -438,25 +455,19 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button id="sh-btn-play" onclick="playShadowClip()" class="py-3 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm rounded-2xl border border-slate-700 transition">
-              ▶️ استماع للمقطع
-            </button>
-            <button id="sh-btn-loop" onclick="toggleShadowLoop()" class="py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl transition shadow-md shadow-sky-500/20">
-              🔁 شادونغ ذكي
-            </button>
+            <button onclick="playShadowClip()" class="py-3 bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-2xl border border-slate-700">▶️ استماع</button>
+            <button id="sh-btn-loop" onclick="toggleShadowLoop()" class="py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl">🔁 شادونغ ذكي</button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div class="flex items-center gap-1">
-              <span class="text-[11px] text-slate-400 font-bold ml-1">السرعة:</span>
               <button onclick="setShadowSpeed(0.75)" data-speed="0.75" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 de-text">0.75x</button>
               <button onclick="setShadowSpeed(0.85)" data-speed="0.85" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 de-text">0.85x</button>
               <button onclick="setShadowSpeed(1)" data-speed="1" class="sh-speed-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 de-text">1.0x</button>
             </div>
-
             <div class="flex items-center gap-1.5">
-              <button onclick="prevShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">السابقة</button>
-              <button onclick="nextShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">التالية</button>
+              <button onclick="prevShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">السابقة</button>
+              <button onclick="nextShadowSentence()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 text-slate-200 text-xs font-bold">التالية</button>
             </div>
           </div>
 
@@ -480,227 +491,159 @@
       </div>
 
       <div id="sh-sentences-list" class="space-y-2"></div>
-
-      <div id="sh-empty-state" class="anime-card rounded-3xl border-dashed p-10 text-center space-y-2">
+      <div id="sh-empty-state" class="pro-card rounded-3xl border-dashed p-10 text-center space-y-2">
         <div class="text-3xl">🎧</div>
         <p class="text-slate-200 font-bold text-sm">لا توجد حلقات شادونغ بعد</p>
-        <p class="text-slate-400 text-xs">اضغط «+ استيراد» وارفع الصوت + الـ SRT + ملف Gemini الموحّد.</p>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: VOCABULARY BANK ==================== -->
+    <!-- ==================== TAB 3: VOCABULARY BANK (PAGINATED + EDITABLE) ==================== -->
     <section id="view-bank" class="hidden space-y-3 view-enter">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <div class="anime-card p-3 rounded-2xl">
-          <div class="text-[11px] text-slate-400 font-semibold">إجمالي المفردات</div>
-          <div id="stat-total" class="text-xl font-black text-white mt-0.5">0</div>
-        </div>
-        <div class="anime-card p-3 rounded-2xl">
-          <div class="text-[11px] text-slate-400 font-semibold">شائعة ومهمة</div>
-          <div id="stat-high" class="text-xl font-black text-emerald-400 mt-0.5">0</div>
-        </div>
-        <div class="anime-card p-3 rounded-2xl">
-          <div class="text-[11px] text-slate-400 font-semibold">البودكاستات</div>
-          <div id="stat-podcasts" class="text-xl font-black text-sky-400 mt-0.5">0</div>
-        </div>
-        <div class="anime-card p-3 rounded-2xl">
-          <div class="text-[11px] text-slate-400 font-semibold">أمثلة مدمجة</div>
-          <div id="stat-examples" class="text-xl font-black text-amber-400 mt-0.5">0</div>
-        </div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">إجمالي المفردات</div><div id="stat-total" class="text-xl font-black text-white mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">شائعة ومهمة</div><div id="stat-high" class="text-xl font-black text-emerald-400 mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">البودكاستات</div><div id="stat-podcasts" class="text-xl font-black text-sky-400 mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">أمثلة مدمجة</div><div id="stat-examples" class="text-xl font-black text-amber-400 mt-0.5">0</div></div>
       </div>
 
       <div id="type-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
 
-      <div class="anime-card p-3.5 rounded-3xl space-y-2.5">
-        <input id="search-input" type="text" oninput="renderBank()" placeholder="ابحث بالألمانية أو العربية..."
-          class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
-
+      <div class="pro-card p-3.5 rounded-3xl space-y-2.5">
+        <input id="search-input" type="text" oninput="resetBankPagination(); renderBank();" placeholder="ابحث بالألمانية أو العربية..." class="w-full px-3.5 py-2.5 rounded-xl border text-sm" />
         <div class="grid grid-cols-3 gap-2">
-          <select id="filter-level" onchange="renderBank()" class="px-2 py-2 rounded-xl border text-xs w-full">
+          <select id="filter-level" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full">
             <option value="all">كل المستويات</option>
-            <option value="A1">A1</option><option value="A2">A2</option>
-            <option value="B1">B1</option><option value="B2">B2</option>
-            <option value="C1">C1</option><option value="C2">C2</option>
+            <option value="A1">A1</option><option value="A2">A2</option><option value="B1">B1</option>
+            <option value="B2">B2</option><option value="C1">C1</option><option value="C2">C2</option>
           </select>
-
-          <select id="filter-freq" onchange="renderBank()" class="px-2 py-2 rounded-xl border text-xs w-full">
+          <select id="filter-freq" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full">
             <option value="all">كل الشيوع</option>
-            <option value="high">مهم وشائع</option>
-            <option value="medium">متوسط</option>
-            <option value="low">نادر</option>
+            <option value="high">شائع</option><option value="medium">متوسط</option><option value="low">نادر</option>
           </select>
-
-          <select id="filter-category" onchange="renderBank()" class="px-2 py-2 rounded-xl border text-xs w-full">
+          <select id="filter-category" onchange="resetBankPagination(); renderBank();" class="px-2 py-2 rounded-xl border text-xs w-full">
             <option value="all">كل المجالات</option>
           </select>
         </div>
-
         <div class="flex items-center justify-between pt-1 text-xs text-slate-400">
           <div>النتائج: <span id="filtered-count" class="font-bold text-white">0</span></div>
-          <button onclick="loadSampleData()" class="text-sky-400 hover:underline font-bold">+ بيانات تجريبية</button>
+          <button onclick="loadSampleData()" class="text-sky-400 font-bold">+ بيانات تجريبية</button>
         </div>
       </div>
 
       <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-
-      <div id="empty-state" class="hidden anime-card rounded-3xl border-dashed p-10 text-center">
+      <div id="bank-load-more-wrap" class="hidden text-center pt-2">
+        <button onclick="loadMoreBankItems()" class="px-6 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-sky-300 text-xs font-extrabold">
+          عرض المزيد من المفردات ↓
+        </button>
+      </div>
+      <div id="empty-state" class="hidden pro-card rounded-3xl border-dashed p-10 text-center">
         <p class="text-slate-300 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: NARUTO EVOLUTION & REAL AI COACH ==================== -->
+    <!-- ==================== TAB 4: AI LAB + DYNAMIC ENERGY CORE + ANALYTICS ==================== -->
     <section id="view-coach" class="hidden space-y-4 view-enter">
-      <!-- Naruto Evolution Dojo -->
+      <!-- Dynamic Interactive HTML5 Canvas Core -->
       <div class="glow-border">
-        <div class="glow-border-inner p-5 sm:p-6 relative overflow-hidden bg-gradient-to-b from-[#0C142B] via-[#090E1E] to-[#070B19]">
+        <div class="glow-border-inner p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-[#0A1228] to-[#060A17]">
           <div class="flex items-center justify-between gap-2 relative z-10">
             <div>
-              <h2 class="text-base sm:text-lg font-black text-white flex items-center gap-1.5">
-                <span>🍥 ناروتو أوزوماكي</span>
-              </h2>
-              <p id="naruto-stage-desc" class="text-xs text-orange-300 font-bold mt-0.5">الطور 1 • نينجا مبتدئ (Genin)</p>
+              <h2 class="text-sm sm:text-base font-black text-white">⚡ نواة الطلاقة المتطورة</h2>
+              <p id="core-stage-desc" class="text-xs text-sky-300 font-bold mt-0.5">الطور 1 • تأسيس القاعدة</p>
             </div>
             <div class="text-left bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-2xl">
-              <div class="text-xs font-black text-amber-400 de-text">Lv.<span id="naruto-room-lvl">1</span></div>
-              <div class="text-[10px] text-sky-300 de-text"><span id="naruto-room-xp">0</span> / <span id="naruto-room-next-xp">100</span> XP</div>
+              <div class="text-xs font-black text-amber-400 de-text">Lv.<span id="core-lvl">1</span></div>
+              <div class="text-[10px] text-sky-300 de-text"><span id="core-xp">0</span> / <span id="core-next-xp">100</span> XP</div>
             </div>
           </div>
 
-          <!-- Speech Bubble -->
-          <div class="mt-3 flex justify-center relative z-10">
-            <div id="naruto-speech-bubble" class="bg-slate-900/95 border border-sky-400/40 text-sky-100 px-4 py-2 rounded-2xl text-xs font-bold shadow-lg text-center max-w-md">
-              Dattebayo! المسني أو تدرّب لأضرب الراسنغان وأتطور لآخر نسخة! ⚡
-            </div>
+          <div class="flex justify-center my-1 relative z-10">
+            <canvas id="energy-core-canvas" width="260" height="190" onclick="pulseCore()" class="cursor-pointer max-w-full"></canvas>
           </div>
 
-          <!-- Detailed Animated Naruto SVG -->
-          <div class="relative flex flex-col items-center justify-center my-2 z-10">
-            <div id="naruto-sparks-layer" class="absolute inset-0 pointer-events-none"></div>
-            <div id="naruto-svg-wrap" onclick="triggerMainRasengan()" class="cursor-pointer transition-transform duration-500" title="اضغط لضربة الراسنغان">
-              <svg width="220" height="215" viewBox="0 0 220 215" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <radialGradient id="chakraAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 115) rotate(90) scale(86)">
-                    <stop stop-color="#38BDF8" stop-opacity="0.55"/>
-                    <stop offset="1" stop-color="#38BDF8" stop-opacity="0"/>
-                  </radialGradient>
-                  <radialGradient id="kuramaAura" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 115) rotate(90) scale(92)">
-                    <stop stop-color="#FACC15" stop-opacity="0.7"/>
-                    <stop offset="0.6" stop-color="#F97316" stop-opacity="0.35"/>
-                    <stop offset="1" stop-color="#F97316" stop-opacity="0"/>
-                  </radialGradient>
-                  <radialGradient id="rasenganGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(46 135) rotate(90) scale(24)">
-                    <stop stop-color="#FFFFFF"/>
-                    <stop offset="0.45" stop-color="#7DD3FC"/>
-                    <stop offset="1" stop-color="#0284C7" stop-opacity="0"/>
-                  </radialGradient>
-                </defs>
-
-                <!-- Ground Shadow -->
-                <ellipse cx="110" cy="200" rx="52" ry="9" fill="#000" fill-opacity="0.45"/>
-
-                <!-- Stage Auras -->
-                <circle id="n-aura-blue" cx="110" cy="115" r="84" fill="url(#chakraAura)" class="hidden"/>
-                <circle id="n-aura-kurama" cx="110" cy="115" r="90" fill="url(#kuramaAura)" class="hidden"/>
-
-                <!-- Six Paths Truth-Seeking Orbs (Lv 20+) -->
-                <g id="n-sixpaths-orbs" class="hidden orbs-orbit">
-                  <circle cx="110" cy="18" r="7" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>
-                  <circle cx="172" cy="48" r="7" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>
-                  <circle cx="188" cy="115" r="7" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>
-                  <circle cx="48" cy="48" r="7" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>
-                  <circle cx="32" cy="115" r="7" fill="#0F172A" stroke="#FACC15" stroke-width="1.5"/>
-                </g>
-
-                <g id="naruto-anim-group" class="naruto-breathe">
-                  <!-- Sage Mode Red Cloak (Lv 10+) -->
-                  <path id="n-sage-cloak" d="M64 128 L46 192 L174 192 L156 128 Z" fill="#B91C1C" stroke="#7F1D1D" stroke-width="2" class="hidden"/>
-
-                  <!-- Body (Orange Jacket) -->
-                  <path d="M74 128 C74 120, 146 120, 146 128 L152 186 C152 192, 68 192, 68 186 Z" fill="#F97316"/>
-                  <!-- Black Shoulder Stripes (Shippuden) -->
-                  <path d="M74 128 L96 124 L96 150 L72 150 Z" fill="#1E293B"/>
-                  <path d="M146 128 L124 124 L124 150 L148 150 Z" fill="#1E293B"/>
-                  <!-- Center Zipper -->
-                  <line x1="110" y1="124" x2="110" y2="188" stroke="#E2E8F0" stroke-width="2.5"/>
-                  <!-- Collar -->
-                  <path d="M88 122 L110 134 L132 122 L126 114 L94 114 Z" fill="#F8FAFC"/>
-
-                  <!-- Left Arm extending for Rasengan -->
-                  <path d="M76 138 L48 144" stroke="#F97316" stroke-width="14" stroke-linecap="round"/>
-                  <circle cx="46" cy="144" r="8" fill="#FDBA74"/>
-
-                  <!-- Right Arm -->
-                  <path d="M144 138 L164 162" stroke="#F97316" stroke-width="14" stroke-linecap="round"/>
-                  <circle cx="166" cy="164" r="8" fill="#FDBA74"/>
-
-                  <!-- Spiky Blonde Hair -->
-                  <path d="M62 84 L50 56 L74 64 L78 36 L98 54 L110 26 L122 54 L142 36 L146 64 L170 56 L158 84 Z" fill="#FACC15" stroke="#EAB308" stroke-width="2" stroke-linejoin="round"/>
-
-                  <!-- Head / Face -->
-                  <ellipse cx="110" cy="88" rx="40" ry="37" fill="#FED7AA"/>
-
-                  <!-- Konoha Headband -->
-                  <path d="M69 72 Q110 62 151 72 L150 84 Q110 75 70 84 Z" fill="#1E3A8A"/>
-                  <rect x="91" y="67" width="38" height="14" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="1.5"/>
-                  <!-- Konoha Leaf Swirl -->
-                  <path d="M105 74 C105 70, 114 70, 114 74 C114 77, 108 78, 108 75 C108 73, 111 73, 111 74 L116 74" stroke="#334155" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-
-                  <!-- Sage Mode Orange Eye Markings (Lv 10+) -->
-                  <g id="n-sage-mark" class="hidden">
-                    <ellipse cx="93" cy="92" rx="11" ry="7" fill="#EA580C" opacity="0.65"/>
-                    <ellipse cx="127" cy="92" rx="11" ry="7" fill="#EA580C" opacity="0.65"/>
-                  </g>
-
-                  <!-- Eyes -->
-                  <g class="naruto-eye">
-                    <ellipse cx="93" cy="92" rx="7.5" ry="6.5" fill="#FFFFFF"/>
-                    <ellipse cx="127" cy="92" rx="7.5" ry="6.5" fill="#FFFFFF"/>
-                    <circle id="n-iris-l" cx="93" cy="92" r="4.5" fill="#0284C7"/>
-                    <circle id="n-iris-r" cx="127" cy="92" r="4.5" fill="#0284C7"/>
-                    <circle cx="94.5" cy="90.5" r="1.6" fill="#FFFFFF"/>
-                    <circle cx="128.5" cy="90.5" r="1.6" fill="#FFFFFF"/>
-                  </g>
-
-                  <!-- Whiskers -->
-                  <path d="M74 98 L86 99 M73 103 L86 103 M75 108 L86 107" stroke="#9A3412" stroke-width="1.7" stroke-linecap="round" opacity="0.75"/>
-                  <path d="M146 98 L134 99 M147 103 L134 103 M145 108 L134 107" stroke="#9A3412" stroke-width="1.7" stroke-linecap="round" opacity="0.75"/>
-
-                  <!-- Confident Smile -->
-                  <path d="M99 110 Q110 118 121 110" stroke="#7C2D12" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-
-                  <!-- Spinning Rasengan Sphere -->
-                  <g id="n-rasengan" class="hidden rasengan-spin">
-                    <circle cx="46" cy="135" r="24" fill="url(#rasenganGlow)"/>
-                    <circle cx="46" cy="135" r="14" fill="#E0F2FE" fill-opacity="0.85" stroke="#38BDF8" stroke-width="2"/>
-                    <path d="M36 135 A10 10 0 0 1 56 135" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M46 125 A10 10 0 0 1 46 145" stroke="#38BDF8" stroke-width="2" stroke-linecap="round"/>
-                  </g>
-                </g>
-              </svg>
+          <div class="space-y-2 relative z-10">
+            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden" dir="ltr">
+              <div id="core-xp-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-400 to-amber-400 rounded-full transition-all duration-500" style="width: 5%"></div>
             </div>
-          </div>
-
-          <!-- XP Bar & Rasengan Trigger -->
-          <div class="space-y-2.5 relative z-10">
-            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
-              <div id="naruto-xp-bar" class="h-full bg-gradient-to-r from-orange-500 via-amber-400 to-sky-400 rounded-full transition-all duration-500" style="width: 5%"></div>
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
-              <span id="naruto-next-unlock">التطور القادم: طور شيبودن عند Lv.5 ⚡</span>
-              <button onclick="triggerMainRasengan()" class="px-4 py-1.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white rounded-full font-extrabold shadow-md shadow-sky-500/30 active:scale-95 transition">
-                🌀 اضرب راسنغان!
-              </button>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+              <span id="core-next-unlock">الطور القادم عند Lv.5</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px]">الثيم:</span>
+                <button onclick="setAppTheme('cyber')" class="w-5 h-5 rounded-full bg-sky-500 border-2 border-white/50" title="أزرق نينون"></button>
+                <button onclick="setAppTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-500 border-2 border-white/50" title="زمردي"></button>
+                <button onclick="setAppTheme('crimson')" class="w-5 h-5 rounded-full bg-rose-500 border-2 border-white/50" title="أحمر قرمزي"></button>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Real Gemini AI Coach Report -->
-      <div class="anime-card p-5 rounded-3xl space-y-4">
+      <!-- AI ACTIVE LAB (Sentence Factory + Goethe B2 Schreiben + Story Mode) -->
+      <div class="pro-card p-4 sm:p-5 rounded-3xl space-y-4">
+        <div>
+          <h3 class="text-sm sm:text-base font-black text-white">🧪 مختبر الإنتاج النشط (Gemini AI)</h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">حوّل مفرداتك من حفظ سلبي إلى كتابة وتعبير حقيقي بمستوى B2/C1</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button onclick="openAiLabTool('sentence')" id="lab-tab-sentence" class="py-2 px-1 rounded-xl text-[11px] font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200">✍️ مصنع الجمل</button>
+          <button onclick="openAiLabTool('goethe')" id="lab-tab-goethe" class="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-400">📝 محاكي غوته</button>
+          <button onclick="openAiLabTool('story')" id="lab-tab-story" class="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-400">📖 مولّد القصص</button>
+        </div>
+
+        <!-- Tool 1: Sentence Factory -->
+        <div id="lab-panel-sentence" class="space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-300">استخدم هذه الكلمات في جملة أو فقرة:</span>
+            <button onclick="pickLabWords(3, 'sentence')" class="text-xs text-sky-400 font-bold">🔄 كلمات أخرى</button>
+          </div>
+          <div id="lab-sentence-words" class="flex flex-wrap gap-1.5"></div>
+          <textarea id="lab-sentence-input" rows="3" dir="ltr" placeholder="Schreib hier deinen Satz oder kurzen Absatz auf Deutsch..." class="w-full p-3 rounded-2xl border text-xs sm:text-sm de-text"></textarea>
+          <button onclick="evaluateLabSentence()" class="w-full py-2.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs rounded-2xl">
+            ✨ صحّح جملتي وأعطني صياغة C1 (+25 XP)
+          </button>
+          <div id="lab-sentence-result" class="hidden bg-slate-900/90 border border-sky-500/30 p-3.5 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+
+        <!-- Tool 2: Goethe B2 Schreiben Trainer -->
+        <div id="lab-panel-goethe" class="hidden space-y-3">
+          <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-amber-400">موضوع Goethe B2 Schreiben Teil 1:</span>
+              <button onclick="pickGoetheTopic()" class="text-xs text-sky-400 font-bold">🔄 موضوع جديد</button>
+            </div>
+            <p id="lab-goethe-topic" class="text-xs font-bold text-white leading-relaxed"></p>
+            <div class="text-[10px] text-slate-400 pt-1">وظّف هذه الكلمات من بنكك:</div>
+            <div id="lab-goethe-words" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <textarea id="lab-goethe-input" rows="5" dir="ltr" placeholder="Schreib deinen Forumsbeitrag (ca. 80-150 Wörter)..." class="w-full p-3 rounded-2xl border text-xs sm:text-sm de-text"></textarea>
+          <button onclick="evaluateGoetheText()" class="w-full py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-extrabold text-xs rounded-2xl">
+            📝 قيّم نصي بمعايير Goethe B2 الرسمية (+40 XP)
+          </button>
+          <div id="lab-goethe-result" class="hidden bg-slate-900/90 border border-violet-500/30 p-3.5 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        </div>
+
+        <!-- Tool 3: AI Story Mode -->
+        <div id="lab-panel-story" class="hidden space-y-3">
+          <p class="text-xs text-slate-300">يسحب التطبيق 7 كلمات جديدة أو صعبة من بنكك ويكتب بها قصة ألمانية قصيرة بمستوى B2/C1 مع نطق صوتي.</p>
+          <button onclick="generateAiStory()" class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-xs rounded-2xl">
+            📖 ولّد قصة جديدة من كلماتي (+20 XP)
+          </button>
+          <div id="lab-story-wrap" class="hidden space-y-2">
+            <div class="flex justify-end">
+              <button onclick="speakGeneratedStory()" class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">🔊 استمع للقصة بالألمانية</button>
+            </div>
+            <div id="lab-story-result" class="bg-slate-900/90 border border-emerald-500/30 p-4 rounded-2xl text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CEFR Fluency & Fixed LTR Progress Bar -->
+      <div class="pro-card p-5 rounded-3xl space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-base font-black text-white">🧠 مدرب الطلاقة الذكي (CEFR + Gemini)</h3>
-            <p class="text-xs text-slate-400 mt-0.5">يحسب مستواك الفعلي من المفردات المتقنة وتدريبات الشادونغ</p>
+            <h3 class="text-base font-black text-white">📊 تحليل الطلاقة (CEFR)</h3>
+            <p class="text-xs text-slate-400 mt-0.5">يُحسب من المفردات المتقنة وقيد التعلم وتدريبات الشادونغ</p>
           </div>
           <div class="flex items-center gap-2.5 bg-slate-900/90 border border-sky-500/30 px-4 py-2 rounded-2xl">
             <div class="text-center">
@@ -709,58 +652,61 @@
             </div>
             <div class="h-8 w-px bg-slate-700"></div>
             <div class="text-center">
-              <div class="text-[10px] text-orange-400 font-bold">الطلاقة</div>
+              <div class="text-[10px] text-amber-400 font-bold">التقدم</div>
               <div id="ai-fluency-score" class="text-2xl font-black text-amber-300 de-text">0%</div>
             </div>
           </div>
         </div>
 
-        <div class="space-y-1">
+        <!-- FIXED LTR PROGRESS BAR -->
+        <div class="space-y-1.5" dir="ltr">
           <div class="flex justify-between text-[11px] font-bold text-slate-400 de-text">
             <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
           </div>
           <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
-            <div id="ai-fluency-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-orange-500 rounded-full transition-all duration-700" style="width: 3%"></div>
+            <div id="ai-fluency-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-700" style="width: 4%"></div>
           </div>
-          <p id="ai-fluency-summary" class="text-xs text-slate-300 pt-1 leading-relaxed"></p>
         </div>
-
-        <button onclick="runGeminiFluencyReport()" id="btn-gemini-report" class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 hover:brightness-110 text-white font-extrabold text-xs sm:text-sm rounded-2xl shadow-lg shadow-violet-600/20 transition">
-          ✨ اطلب تقييم وخطة ذكية من Gemini AI
-        </button>
-        <div id="gemini-report-box" class="hidden bg-slate-900/90 border border-violet-500/40 p-4 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        <p id="ai-fluency-summary" class="text-xs text-slate-300 leading-relaxed"></p>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">مفردات متقنة</div>
+            <div class="text-[11px] text-slate-400">متقنة تماماً</div>
             <div id="ai-m-mastered" class="text-lg font-black text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
+            <div class="text-[11px] text-slate-400">قيد التعلم</div>
+            <div id="ai-m-learning" class="text-lg font-black text-sky-400 mt-0.5">0</div>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
             <div class="text-[11px] text-slate-400">كلمات صعبة</div>
             <div id="ai-m-leeches" class="text-lg font-black text-rose-400 mt-0.5">0</div>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">شادونغ متقنة</div>
-            <div id="ai-m-shadow" class="text-lg font-black text-sky-400 mt-0.5">0</div>
-          </div>
-          <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
             <div class="text-[11px] text-slate-400">قوة الذاكرة</div>
             <div id="ai-m-retention" class="text-lg font-black text-amber-400 mt-0.5 de-text">—</div>
           </div>
         </div>
+
+        <button onclick="runGeminiFluencyReport()" id="btn-gemini-report" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-xs rounded-2xl">
+          ✨ اطلب خطة تشخيصية ذكية من Gemini
+        </button>
+        <div id="gemini-report-box" class="hidden bg-slate-900/90 border border-sky-500/30 p-4 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
       </div>
 
-      <div class="anime-card p-4 rounded-3xl space-y-3">
-        <h3 class="text-sm font-extrabold text-white">💡 توصيات اليوم</h3>
-        <div id="ai-recommendations" class="space-y-2.5"></div>
+      <!-- Achievements -->
+      <div class="pro-card p-4 rounded-3xl space-y-3">
+        <h3 class="text-sm font-extrabold text-white">🏆 الأوسمة والإنجازات</h3>
+        <div id="achievements-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
       </div>
 
+      <!-- CEFR & Type Bars -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-        <div class="anime-card p-4 rounded-3xl space-y-3">
+        <div class="pro-card p-4 rounded-3xl space-y-3">
           <h3 class="text-xs font-extrabold text-slate-300">تقدم مستويات غوته (A1–C2)</h3>
           <div id="ai-cefr-bars" class="space-y-2.5"></div>
         </div>
-        <div class="anime-card p-4 rounded-3xl space-y-3">
+        <div class="pro-card p-4 rounded-3xl space-y-3">
           <h3 class="text-xs font-extrabold text-slate-300">توازن الأنواع القواعدية</h3>
           <div id="ai-type-bars" class="space-y-2"></div>
         </div>
@@ -769,58 +715,43 @@
 
     <!-- ==================== TAB 5: UNIFIED IMPORT ==================== -->
     <section id="view-import" class="hidden space-y-4 view-enter">
-      <div class="anime-card p-4 sm:p-6 rounded-3xl space-y-4">
+      <div class="pro-card p-4 sm:p-6 rounded-3xl space-y-4">
         <div>
           <h2 class="text-base font-extrabold text-white">⚡ الاستيراد الذكي الموحّد (حلقة كاملة)</h2>
           <p class="text-xs text-slate-400 mt-1">ارفع ملف JSON من البرومبت الموحّد مع الصوت والـ SRT لتوزيع المفردات وقص الشادونغ تلقائياً.</p>
         </div>
-
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-1">اسم البودكاست / الحلقة</label>
           <input id="podcast-title" type="text" placeholder="مثال: Easy German #412" class="w-full px-3 py-2.5 rounded-xl border text-sm" />
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-            <label class="block text-xs font-bold text-sky-300 mb-1">1. ملف JSON من Gemini *</label>
-            <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)"
-              class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-500/20 file:text-sky-300" />
+            <label class="block text-xs font-bold text-sky-300 mb-1">1. ملف JSON *</label>
+            <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)" class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-500/20 file:text-sky-300" />
           </div>
-
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
-            <label class="block text-xs font-bold text-orange-300 mb-1">2. ملف الصوت (MP3/M4A)</label>
-            <input id="uni-audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="handleUnifiedAudioSelect(event)"
-              class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-orange-500/20 file:text-orange-300" />
+            <label class="block text-xs font-bold text-amber-300 mb-1">2. ملف الصوت (MP3/M4A)</label>
+            <input id="uni-audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="handleUnifiedAudioSelect(event)" class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-500/20 file:text-amber-300" />
             <div id="uni-audio-status" class="text-[10px] text-slate-500 mt-1">اختياري للمفردات فقط</div>
           </div>
-
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
             <label class="block text-xs font-bold text-emerald-300 mb-1">3. ملف الـ SRT (دقة القص)</label>
-            <input id="uni-srt-file" type="file" accept=".srt,.txt" onchange="handleUnifiedSrtSelect(event)"
-              class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-500/20 file:text-emerald-300" />
+            <input id="uni-srt-file" type="file" accept=".srt,.txt" onchange="handleUnifiedSrtSelect(event)" class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-500/20 file:text-emerald-300" />
             <div id="uni-srt-status" class="text-[10px] text-slate-500 mt-1">يطابق srt_ids بالمللي ثانية</div>
           </div>
         </div>
-
         <div>
           <label class="block text-xs font-bold text-slate-300 mb-1">أو الصق كود الـ JSON هنا:</label>
-          <textarea id="json-paste-area" rows="6" dir="ltr" placeholder='{ "vocabulary": [ ... ], "shadowing": [ ... ] }'
-            class="w-full p-3 rounded-xl border text-xs font-mono"></textarea>
+          <textarea id="json-paste-area" rows="5" dir="ltr" placeholder='{ "vocabulary": [ ... ], "shadowing": [ ... ] }' class="w-full p-3 rounded-xl border text-xs font-mono"></textarea>
         </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="processUnifiedImport()" class="flex-1 py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-black text-xs sm:text-sm rounded-2xl shadow-lg shadow-orange-500/20">
-            ⚡ استيراد ومعالجة الحلقة (+30 XP)
-          </button>
-          <button onclick="resetImportForm()" class="px-4 py-3 bg-slate-800 text-slate-300 font-bold text-xs rounded-2xl">
-            مسح
-          </button>
+        <div class="flex gap-2">
+          <button onclick="processUnifiedImport()" class="flex-1 py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-xs sm:text-sm rounded-2xl">⚡ استيراد ومعالجة الحلقة (+30 XP)</button>
+          <button onclick="resetImportForm()" class="px-4 py-3 bg-slate-800 text-slate-300 font-bold text-xs rounded-2xl">مسح</button>
         </div>
-
         <div id="import-result" class="hidden p-3.5 rounded-2xl text-xs"></div>
       </div>
 
-      <div class="anime-card p-4 rounded-3xl">
+      <div class="pro-card p-4 rounded-3xl">
         <h3 class="text-sm font-bold text-white mb-3">سجل البودكاستات المستوردة</h3>
         <div id="podcast-history" class="space-y-2 text-xs text-slate-300"></div>
       </div>
@@ -828,41 +759,34 @@
 
     <!-- ==================== TAB 6 (SETTINGS): GEMINI API + CLOUD + BACKUP ==================== -->
     <section id="view-backup" class="hidden space-y-4 view-enter">
-      <!-- Gemini AI API Key Card -->
       <div class="glow-border">
         <div class="glow-border-inner p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-base font-black text-white">✨ ربط Gemini AI API</h2>
+            <h2 class="text-base font-black text-white">✨ مفتاح Gemini AI API</h2>
             <span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير مفعّل</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">
-            أدخل مفتاح Gemini API المجاني (من Google AI Studio) لتفعيل الشرح الذكي لكل مفردة وتقارير الطلاقة الحقيقية. يُحفظ المفتاح على جهازك فقط.
-          </p>
+          <p class="text-xs text-slate-400 leading-relaxed">يُحفظ المفتاح على جهازك فقط. يجرّب التطبيق تلقائياً عدة نماذج (2.0 Flash / 2.5 Flash / 1.5 Flash) لتجنب خطأ 404.</p>
           <div class="flex gap-2">
             <input id="gemini-api-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-mono" />
-            <button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-gradient-to-r from-violet-500 to-indigo-500 text-white font-extrabold text-xs rounded-xl">
-              حفظ
-            </button>
+            <button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">حفظ</button>
           </div>
         </div>
       </div>
 
-      <!-- Firebase Cloud Sync -->
-      <div class="anime-card p-5 rounded-3xl space-y-3">
-        <div class="flex items-center justify-between gap-2">
+      <div class="pro-card p-5 rounded-3xl space-y-3">
+        <div class="flex items-center justify-between">
           <h2 class="text-base font-bold text-white">☁️ المزامنة السحابية (Firebase)</h2>
           <span id="cloud-card-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير متصل</span>
         </div>
-        <p id="cloud-user-info" class="text-xs text-slate-400">سجّل الدخول بحساب Google لمزامنة مفرداتك وجمل الشادونغ وتطور ناروتو أونلاين.</p>
+        <p id="cloud-user-info" class="text-xs text-slate-400">سجّل الدخول بحساب Google لمزامنة مفرداتك وجمل الشادونغ وتقدمك أونلاين.</p>
         <div class="flex flex-wrap gap-2 pt-1">
-          <button id="card-btn-login" onclick="loginWithGoogle()" class="px-4 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">تسجيل الدخول بـ Google</button>
+          <button id="card-btn-login" onclick="loginWithGoogle()" class="px-4 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">دخول بـ Google</button>
           <button id="card-btn-sync" onclick="forceCloudSync()" class="hidden px-4 py-2.5 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl">☁️ مزامنة الآن</button>
           <button id="card-btn-logout" onclick="logoutFromGoogle()" class="hidden px-4 py-2.5 bg-slate-800 text-slate-300 font-bold text-xs rounded-xl">خروج</button>
         </div>
       </div>
 
-      <!-- Manual Backup -->
-      <div class="anime-card p-5 rounded-3xl space-y-3">
+      <div class="pro-card p-5 rounded-3xl space-y-3">
         <h2 class="text-base font-bold text-white">💾 النسخ الاحتياطي اليدوي</h2>
         <div class="flex flex-wrap gap-2">
           <button onclick="exportBackup()" class="px-4 py-2.5 bg-slate-800 text-white font-bold text-xs rounded-xl border border-slate-700">تحميل JSON</button>
@@ -877,27 +801,8 @@
 
   </main>
 
-  <!-- ==================== WALKING CHIBI NARUTO STAGE (ABOVE BOTTOM NAV) ==================== -->
-  <div class="fixed bottom-[64px] left-0 right-0 z-30 pointer-events-none h-10 overflow-hidden">
-    <div id="walking-naruto" onclick="triggerQuickRasengan()" class="pointer-events-auto cursor-pointer absolute bottom-0 flex items-center gap-1 transition-transform duration-150" style="left: 10%;">
-      <div class="chibi-bob relative">
-        <svg width="36" height="36" viewBox="0 0 60 60" fill="none">
-          <path d="M16 26 L12 14 L22 18 L26 8 L32 16 L38 8 L42 18 L50 14 L46 26 Z" fill="#FACC15"/>
-          <circle cx="30" cy="28" r="14" fill="#FED7AA"/>
-          <rect x="17" y="19" width="26" height="5" rx="2" fill="#1E3A8A"/>
-          <rect x="24" y="19" width="12" height="5" rx="1.5" fill="#CBD5E1"/>
-          <circle cx="25" cy="29" r="2.2" fill="#0284C7"/>
-          <circle cx="35" cy="29" r="2.2" fill="#0284C7"/>
-          <path d="M26 35 Q30 38 34 35" stroke="#7C2D12" stroke-width="1.5" stroke-linecap="round" fill="none"/>
-          <rect x="21" y="41" width="18" height="14" rx="5" fill="#F97316"/>
-          <circle id="walker-rasengan" cx="12" cy="44" r="7" fill="#38BDF8" class="hidden rasengan-spin"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== NATIVE BOTTOM NAVIGATION BAR ==================== -->
-  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#070B19]/92 backdrop-blur-xl border-t border-slate-800/90 px-2 pb-1.5 pt-1.5">
+  <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#060A17]/95 backdrop-blur-xl border-t border-slate-800/90 px-2 pb-2 pt-1.5">
     <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1">
       <button onclick="switchTab('review')" id="tab-review" class="flex flex-col items-center py-1 rounded-xl text-sky-400 transition">
         <span class="text-lg leading-none">⚔️</span>
@@ -912,8 +817,8 @@
         <span class="text-[10px] font-bold mt-1">البنك (<span id="nav-count">0</span>)</span>
       </button>
       <button onclick="switchTab('coach')" id="tab-coach" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
-        <span class="text-lg leading-none">🍥</span>
-        <span class="text-[10px] font-bold mt-1">الذكاء</span>
+        <span class="text-lg leading-none">🧠</span>
+        <span class="text-[10px] font-bold mt-1">المختبر</span>
       </button>
       <button onclick="switchTab('import')" id="tab-import" class="flex flex-col items-center py-1 rounded-xl text-slate-400 transition">
         <span class="text-lg leading-none">⚡</span>
@@ -922,20 +827,49 @@
     </div>
   </nav>
 
-  <!-- ==================== AI EXPLANATION MODAL ==================== -->
+  <!-- ==================== AI / DICTIONARY MODAL ==================== -->
   <div id="ai-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="glow-border w-full max-w-lg">
       <div class="glow-border-inner p-5 space-y-3 max-h-[82vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-          <h3 id="ai-modal-title" class="text-sm font-black text-sky-300">✨ شرح Gemini AI</h3>
+          <h3 id="ai-modal-title" class="text-sm font-black text-sky-300">✨ Gemini AI</h3>
           <button onclick="closeAiModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
         </div>
         <div id="ai-modal-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        <div id="ai-modal-actions" class="hidden pt-2 border-t border-slate-800 flex justify-end"></div>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
+  <!-- ==================== EDIT WORD MODAL ==================== -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="pro-card w-full max-w-md rounded-3xl p-5 space-y-3 border border-slate-700">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+        <h3 class="text-sm font-black text-white">✏️ تعديل البطاقة والملاحظة</h3>
+        <button onclick="closeEditModal()" class="text-slate-400 font-bold px-2">✕</button>
+      </div>
+      <input type="hidden" id="edit-word-id" />
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <label class="block text-slate-400 mb-1">الكلمة الألمانية (مع الأداة)</label>
+          <input id="edit-display" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border de-text" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">المعنى بالعربية</label>
+          <input id="edit-ar" type="text" class="w-full px-3 py-2 rounded-xl border" />
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">ملاحظة ذاكرة شخصية (تظهر لك أثناء المراجعة)</label>
+          <textarea id="edit-note" rows="2" placeholder="مثال: أربطها بكلمة كذا، أو تنتبه لحرف الجر..." class="w-full p-2.5 rounded-xl border"></textarea>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="saveWordEdit()" class="flex-1 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">حفظ التعديلات</button>
+        <button onclick="closeEditModal()" class="px-4 py-2.5 bg-slate-800 text-slate-300 font-bold text-xs rounded-xl">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 hidden max-w-[90vw] bg-slate-900/95 border border-sky-400/40 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl text-center"></div>
 
   <script type="module">
@@ -943,7 +877,6 @@
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    // ==================== FIREBASE CONFIG ====================
     const firebaseConfig = {
       apiKey: "AIzaSyBwDqiwhA3RwMs4pwpEY6CYQV5NhLz4UiE",
       authDomain: "vocabularyband.firebaseapp.com",
@@ -963,143 +896,175 @@
     const GEMINI_KEY_STORAGE = 'de_vocab_gemini_api_key';
     const CHUNK_SIZE = 250;
 
-    let currentUser = null;
-    let syncTimer = null;
-    let isSyncing = false;
-    let lastCloudChunkCount = 0;
-    let lastCloudEpisodeIds = new Set();
+    let currentUser = null, syncTimer = null, isSyncing = false;
+    let lastCloudChunkCount = 0, lastCloudEpisodeIds = new Set();
 
-    // ==================== WEB AUDIO API ANIME SFX ENGINE ====================
+    // ==================== SFX ENGINE ====================
     let sfxEnabled = localStorage.getItem('de_vocab_sfx') !== 'off';
     let audioCtx = null;
-
     function getAudioCtx() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
-
-    function playWhoosh() {
+    function playTone(f1, f2, dur = 0.12, type = 'sine', vol = 0.06) {
       if (!sfxEnabled) return;
       try {
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(220, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(540, ctx.currentTime + 0.09);
-        gain.gain.setValueAtTime(0.06, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc.stop(ctx.currentTime + 0.13);
+        const ctx = getAudioCtx(), osc = ctx.createOscillator(), g = ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(f1, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur);
+        g.gain.setValueAtTime(vol, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur + 0.02);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + dur + 0.03);
       } catch (e) {}
     }
-
-    function playRasenganSfx() {
-      if (!sfxEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        const osc = ctx.createOscillator();
-        const osc2 = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc2.type = 'sine';
-        osc.frequency.setValueAtTime(280, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.28);
-        osc2.frequency.setValueAtTime(560, ctx.currentTime);
-        osc2.frequency.exponentialRampToValueAtTime(1120, ctx.currentTime + 0.28);
-        gain.gain.setValueAtTime(0.08, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.34);
-        osc.connect(gain); osc2.connect(gain); gain.connect(ctx.destination);
-        osc.start(); osc2.start();
-        osc.stop(ctx.currentTime + 0.35); osc2.stop(ctx.currentTime + 0.35);
-      } catch (e) {}
-    }
-
-    function playLevelUpSfx() {
-      if (!sfxEnabled) return;
-      try {
-        const ctx = getAudioCtx();
-        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.09);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.09 + 0.25);
-          osc.connect(gain); gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.09);
-          osc.stop(ctx.currentTime + i * 0.09 + 0.26);
-        });
-      } catch (e) {}
-    }
-
+    function playWhoosh() { playTone(240, 520, 0.09, 'sine', 0.05); }
+    function playSuccessSfx() { playTone(440, 880, 0.18, 'triangle', 0.07); }
+    function playErrorSfx() { playTone(200, 110, 0.18, 'sawtooth', 0.05); }
+    function playLevelUpSfx() { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => playTone(f, f * 1.05, 0.16, 'triangle', 0.07), i * 85)); }
     function toggleSfx() {
-      sfxEnabled = !sfxEnabled;
-      localStorage.setItem('de_vocab_sfx', sfxEnabled ? 'on' : 'off');
+      sfxEnabled = !sfxEnabled; localStorage.setItem('de_vocab_sfx', sfxEnabled ? 'on' : 'off');
       document.getElementById('btn-sfx-toggle').textContent = sfxEnabled ? '🔊' : '🔇';
       if (sfxEnabled) playWhoosh();
-      showToast(sfxEnabled ? 'تم تفعيل المؤثرات الصوتية 🔊' : 'تم كتم المؤثرات الصوتية 🔇');
     }
 
-    // ==================== WALKING CHIBI NARUTO ====================
-    let walkerPos = 12;
-    let walkerDir = 1;
-    setInterval(() => {
-      const el = document.getElementById('walking-naruto');
-      if (!el || document.hidden) return;
-      walkerPos += walkerDir * 0.35;
-      if (walkerPos >= 84) walkerDir = -1;
-      if (walkerPos <= 6) walkerDir = 1;
-      el.style.left = `${walkerPos}%`;
-      el.style.transform = `scaleX(${walkerDir === 1 ? -1 : 1})`;
-    }, 60);
+    // ==================== THEME ENGINE ====================
+    function setAppTheme(t) {
+      document.body.setAttribute('data-theme', t);
+      localStorage.setItem('de_vocab_theme', t);
+      playWhoosh();
+    }
+    setAppTheme(localStorage.getItem('de_vocab_theme') || 'cyber');
 
-    // ==================== GEMINI AI API ENGINE ====================
+    // ==================== DYNAMIC 60FPS HTML5 CANVAS ENERGY CORE ====================
+    let corePulse = 0;
+    const coreParticles = Array.from({ length: 34 }, (_, i) => ({
+      angle: (Math.PI * 2 * i) / 34,
+      radius: 42 + (i % 3) * 18,
+      speed: (i % 2 === 0 ? 1 : -1) * (0.008 + (i % 5) * 0.003),
+      size: 1.5 + (i % 3) * 1.1
+    }));
+
+    function pulseCore() { corePulse = 1; playSuccessSfx(); }
+
+    function drawEnergyCore() {
+      const canvas = document.getElementById('energy-core-canvas');
+      if (canvas && currentTab === 'coach' && !document.hidden) {
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width, h = canvas.height, cx = w / 2, cy = h / 2;
+        ctx.clearRect(0, 0, w, h);
+
+        const lvl = getLevelInfo(db.stats.pet?.xp || 0).lvl;
+        const stage = lvl >= 20 ? 5 : lvl >= 15 ? 4 : lvl >= 10 ? 3 : lvl >= 5 ? 2 : 1;
+        const palette = [
+          ['#38BDF8', '#6366F1'],
+          ['#22D3EE', '#818CF8'],
+          ['#10B981', '#38BDF8'],
+          ['#F59E0B', '#F43F5E'],
+          ['#FACC15', '#38BDF8']
+        ][stage - 1];
+
+        const t = performance.now() * 0.002;
+        corePulse *= 0.92;
+        const baseR = 26 + Math.sin(t * 2) * 2.5 + corePulse * 10;
+
+        // Outer Aura Glow
+        const aura = ctx.createRadialGradient(cx, cy, 4, cx, cy, 85 + corePulse * 15);
+        aura.addColorStop(0, palette[0] + '99');
+        aura.addColorStop(0.5, palette[1] + '33');
+        aura.addColorStop(1, 'transparent');
+        ctx.fillStyle = aura;
+        ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2); ctx.fill();
+
+        // Orbital Rings (More rings as stage evolves)
+        for (let r = 0; r < stage + 1; r++) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(t * (r % 2 === 0 ? 0.5 : -0.4) + r * 0.7);
+          ctx.scale(1, 0.42 + (r * 0.1));
+          ctx.strokeStyle = r % 2 === 0 ? palette[0] + 'AA' : palette[1] + 'AA';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(0, 0, 44 + r * 11, 0, Math.PI * 2); ctx.stroke();
+          ctx.restore();
+        }
+
+        // Orbiting Energy Particles
+        coreParticles.slice(0, 12 + stage * 4).forEach(p => {
+          p.angle += p.speed * (1 + corePulse * 3);
+          const x = cx + Math.cos(p.angle) * (p.radius + corePulse * 14);
+          const y = cy + Math.sin(p.angle) * (p.radius * 0.65 + corePulse * 10);
+          ctx.fillStyle = palette[0];
+          ctx.beginPath(); ctx.arc(x, y, p.size, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Core Sphere
+        const coreGrad = ctx.createRadialGradient(cx - 6, cy - 6, 3, cx, cy, baseR);
+        coreGrad.addColorStop(0, '#FFFFFF');
+        coreGrad.addColorStop(0.45, palette[0]);
+        coreGrad.addColorStop(1, palette[1]);
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath(); ctx.arc(cx, cy, baseR, 0, Math.PI * 2); ctx.fill();
+
+        // Level Text in Core
+        ctx.fillStyle = '#060A17';
+        ctx.font = '900 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`LV.${lvl}`, cx, cy);
+      }
+      requestAnimationFrame(drawEnergyCore);
+    }
+    requestAnimationFrame(drawEnergyCore);
+
+    // ==================== GEMINI AI ENGINE (MULTI-MODEL FALLBACK - FIXES 404) ====================
     function getGeminiKey() { return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); }
-
     function updateGeminiKeyUI() {
       const key = getGeminiKey();
-      const badge = document.getElementById('gemini-key-badge');
-      const input = document.getElementById('gemini-api-input');
-      if (input) input.value = key;
-      if (badge) {
-        badge.textContent = key ? '✅ مفعّل وجاهز' : 'غير مفعّل';
-        badge.className = key
-          ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
-          : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
+      const b = document.getElementById('gemini-key-badge'), inp = document.getElementById('gemini-api-input');
+      if (inp) inp.value = key;
+      if (b) {
+        b.textContent = key ? '✅ مفعّل وجاهز' : 'غير مفعّل';
+        b.className = key ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
       }
     }
-
     function saveGeminiKey() {
       const val = document.getElementById('gemini-api-input').value.trim();
       localStorage.setItem(GEMINI_KEY_STORAGE, val);
-      updateGeminiKeyUI();
-      playRasenganSfx();
+      updateGeminiKeyUI(); playSuccessSfx();
       showToast(val ? 'تم حفظ مفتاح Gemini AI بنجاح! ✨' : 'تم مسح المفتاح.');
     }
 
     async function callGeminiAI(promptText) {
       const key = getGeminiKey();
-      if (!key) {
-        showToast('أضف مفتاح Gemini API أولاً من أيقونة ⚙️ في الأعلى.');
-        switchTab('backup');
-        return null;
+      if (!key) { showToast('أضف مفتاح Gemini API أولاً من أيقونة ⚙️.'); switchTab('backup'); return null; }
+      const models = ['gemini-2.0-flash', 'gemini-2.5-flash', 'gemini-1.5-flash'];
+      let lastErr = '';
+      for (const m of models) {
+        try {
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(key)}`;
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
+          }
+          lastErr = `HTTP ${res.status} (${m})`;
+          if (res.status !== 404) break; // Only fallback on 404
+        } catch (e) { lastErr = e.message; break; }
       }
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
-      });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || 'لم يتم استلام رد.';
+      throw new Error(lastErr);
     }
 
-    function openAiModal(title, content) {
+    function openAiModal(title, content, actionHtml = '') {
       document.getElementById('ai-modal-title').textContent = title;
       document.getElementById('ai-modal-body').textContent = content;
+      const act = document.getElementById('ai-modal-actions');
+      if (actionHtml) { act.innerHTML = actionHtml; act.classList.remove('hidden'); }
+      else { act.innerHTML = ''; act.classList.add('hidden'); }
       document.getElementById('ai-modal').classList.remove('hidden');
       playWhoosh();
     }
@@ -1107,54 +1072,333 @@
 
     async function explainWordAI(wordObj) {
       if (!wordObj) return;
-      openAiModal(`✨ شرح: ${wordObj.display_form}`, '⏳ جاري استدعاء Gemini AI...');
+      openAiModal(`✨ شرح: ${wordObj.display_form}`, '⏳ جاري الاتصال بـ Gemini AI...');
       try {
-        const prompt = `اشرح هذه المفردة الألمانية لطالب يحضّر لامتحان Goethe B2/C1 باللغة العربية بشكل مختصر وعملي:
-المفردة: ${wordObj.display_form}
-النوع: ${wordObj.type}
-المعنى: ${wordObj.translation_ar}
-
-أعطني فقط:
-1. متى تُستخدم بالضبط والفرق بينها وبين أقرب مرادف لها.
-2. مثالان جديدان قويان (B2/C1) مع ترجمتهما.
-3. حيلة ذكية لحفظها بسرعة.`;
-        const reply = await callGeminiAI(prompt);
+        const reply = await callGeminiAI(`اشرح هذه المفردة الألمانية لطالب B2/C1 بالعربية باختصار عملي:
+المفردة: ${wordObj.display_form} (${wordObj.type}) - المعنى: ${wordObj.translation_ar}
+أعطني: 1) متى تُستخدم والفرق عن أقرب مرادف. 2) مثالان قويان مع الترجمة. 3) حيلة سريعة لحفظها.`);
         if (reply) document.getElementById('ai-modal-body').textContent = reply;
-      } catch (err) {
-        document.getElementById('ai-modal-body').textContent = `تعذر الاتصال بـ Gemini API (${err.message}). تأكد من صحة المفتاح والإنترنت.`;
-      }
+      } catch (e) { document.getElementById('ai-modal-body').textContent = `تعذر الاتصال (${e.message}). تأكد من المفتاح والـ VPN.`; }
+    }
+
+    async function wortfamilieAI(wordObj) {
+      if (!wordObj) return;
+      openAiModal(`🌳 عائلة الكلمة: ${wordObj.display_form}`, '⏳ جاري استخراج شجرة الكلمة...');
+      try {
+        const reply = await callGeminiAI(`أعطني عائلة الكلمة (Wortfamilie) للمفردة الألمانية "${wordObj.display_form}" بشكل منظم ومختصر مع الترجمة العربية لكل عنصر:
+- الاسم (مع أداة التعريف)
+- الفعل
+- الصفة
+- أقوى مرادفين (Synonyme)
+- الضد (Antonym)`);
+        if (reply) document.getElementById('ai-modal-body').textContent = reply;
+      } catch (e) { document.getElementById('ai-modal-body').textContent = `تعذر الاتصال (${e.message}).`; }
     }
 
     function explainCurrentCardAI() { if (currentCard) explainWordAI(currentCard); }
-    function explainWordById(id) { const item = db.vocab.find(v => v.id === id); if (item) explainWordAI(item); }
+    function wortfamilieCurrentCardAI() { if (currentCard) wortfamilieAI(currentCard); }
+    function explainWordById(id) { const v = db.vocab.find(x => x.id === id); if (v) explainWordAI(v); }
+    function wortfamilieById(id) { const v = db.vocab.find(x => x.id === id); if (v) wortfamilieAI(v); }
 
-    async function runGeminiFluencyReport() {
-      const box = document.getElementById('gemini-report-box');
-      const btn = document.getElementById('btn-gemini-report');
-      const leeches = db.vocab.filter(v => (v.srs?.lapses || 0) >= 2).slice(0, 8).map(v => v.display_form);
-      const total = db.vocab.length;
-      const mastered = db.vocab.filter(v => (v.srs?.reps || 0) >= 2 && (v.srs?.interval || 0) >= 4).length;
+    // ==================== AI LAB (SENTENCE + GOETHE B2 + STORY) ====================
+    let labSentenceTargets = [], labGoetheTargets = [], lastGeneratedStoryDe = '';
+    const GOETHE_TOPICS = [
+      'Homeoffice: Sollten Unternehmen ihren Mitarbeitern dauerhaft das Arbeiten von zu Hause erlauben?',
+      'Soziale Medien: Verlieren Jugendliche durch Smartphones die Fähigkeit zu echten Gesprächen?',
+      'Umweltschutz im Alltag: Reichen individuelle Maßnahmen aus oder braucht es strengere Gesetze?',
+      'Künstliche Intelligenz im Beruf: Chance für mehr Effizienz oder Gefahr für Arbeitsplätze?',
+      'Autofreie Innenstädte: Sollten Privatwagen aus Großstädten verbannt werden?'
+    ];
 
-      box.classList.remove('hidden');
-      box.textContent = '⏳ Gemini يحلل مفرداتك ومستوى طلاقتك الآن...';
-      btn.disabled = true;
-      try {
-        const prompt = `أنت مدرب لغة ألمانية ذكي. حلّل إحصائيات الطالب وأعطه تقييماً حقيقياً وخطة عملية قصيرة (5 نقاط) بالعربية:
-- إجمالي المفردات: ${total}
-- المتقنة: ${mastered}
-- المستوى التقديري الحالي: ${document.getElementById('ai-cefr-level').textContent}
-- أصعب الكلمات التي ينساها: ${leeches.join(', ') || 'لا يوجد بعد'}
-- عدد حلقات الشادونغ: ${db.shadowing.length}`;
-        const reply = await callGeminiAI(prompt);
-        if (reply) { box.textContent = reply; playRasenganSfx(); }
-      } catch (err) {
-        box.textContent = `تعذر الاتصال بـ Gemini API (${err.message}).`;
-      } finally {
-        btn.disabled = false;
+    function openAiLabTool(tool) {
+      ['sentence', 'goethe', 'story'].forEach(t => {
+        document.getElementById(`lab-panel-${t}`).classList.toggle('hidden', t !== tool);
+        const btn = document.getElementById(`lab-tab-${t}`);
+        btn.className = t === tool
+          ? 'py-2 px-1 rounded-xl text-[11px] font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200'
+          : 'py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-400';
+      });
+      if (tool === 'sentence' && !labSentenceTargets.length) pickLabWords(3, 'sentence');
+      if (tool === 'goethe' && !labGoetheTargets.length) pickGoetheTopic();
+      playWhoosh();
+    }
+
+    function pickLabWords(count, target) {
+      if (!db.vocab.length) return;
+      const pool = [...db.vocab].sort(() => Math.random() - 0.5).slice(0, count);
+      if (target === 'sentence') {
+        labSentenceTargets = pool;
+        document.getElementById('lab-sentence-words').innerHTML = pool.map(w => `<span class="px-2.5 py-1 rounded-lg bg-sky-500/15 border border-sky-400/30 text-sky-200 text-xs font-bold de-text">${escapeHtml(w.display_form)}</span>`).join('');
+      } else {
+        labGoetheTargets = pool;
+        document.getElementById('lab-goethe-words').innerHTML = pool.map(w => `<span class="px-2.5 py-1 rounded-lg bg-violet-500/15 border border-violet-400/30 text-violet-200 text-xs font-bold de-text">${escapeHtml(w.display_form)}</span>`).join('');
       }
     }
 
-    // ==================== NARUTO EVOLUTION & XP ENGINE ====================
+    function pickGoetheTopic() {
+      document.getElementById('lab-goethe-topic').textContent = GOETHE_TOPICS[Math.floor(Math.random() * GOETHE_TOPICS.length)];
+      pickLabWords(4, 'goethe');
+    }
+
+    async function evaluateLabSentence() {
+      const txt = document.getElementById('lab-sentence-input').value.trim();
+      if (!txt) { showToast('اكتب جملتك بالألمانية أولاً.'); return; }
+      const box = document.getElementById('lab-sentence-result');
+      box.classList.remove('hidden'); box.textContent = '⏳ Gemini يصحح جملتك...';
+      try {
+        const words = labSentenceTargets.map(w => w.display_form).join(' | ');
+        const reply = await callGeminiAI(`صحح هذه الجملة الألمانية لطالب B2/C1 باللغة العربية باختصار واضح:
+الكلمات المطلوبة: ${words}
+كتابة الطالب: "${txt}"
+أعطني:
+1. التصحيح القواعدي الدقيق (إن وجدت أخطاء).
+2. صياغة ألمانية أصلية راقية (Native C1 Rewrite).
+3. سبب التعديل في سطرين.`);
+        if (reply) { box.textContent = reply; addXP(25); saveDB(true); }
+      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; }
+    }
+
+    async function evaluateGoetheText() {
+      const txt = document.getElementById('lab-goethe-input').value.trim();
+      if (txt.length < 25) { showToast('اكتب فقرة قصيرة على الأقل للتقييم.'); return; }
+      const box = document.getElementById('lab-goethe-result');
+      box.classList.remove('hidden'); box.textContent = '⏳ Gemini يقيّم نصك بمعايير معهد غوته...';
+      try {
+        const topic = document.getElementById('lab-goethe-topic').textContent;
+        const words = labGoetheTargets.map(w => w.display_form).join(', ');
+        const reply = await callGeminiAI(`أنت مصحح رسمي لامتحان Goethe-Zertifikat B2 (Schreiben Teil 1).
+الموضوع: ${topic}
+الكلمات المطلوب توظيفها: ${words}
+نص الطالب: "${txt}"
+قيّم النص بالعربية وأعطني:
+1. الدرجة التقديرية من 100 وتقييم سريع لـ (المحتوى، الترابط، القواعد، المفردات).
+2. أهم الأخطاء القواعدية وتصحيحها.
+3. نسخة محسّنة (B2+/C1) لنفس أفكار الطالب.`);
+        if (reply) { box.textContent = reply; addXP(40); saveDB(true); }
+      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; }
+    }
+
+    async function generateAiStory() {
+      if (db.vocab.length < 3) { showToast('أضف مفردات أولاً.'); return; }
+      const pool = [...db.vocab].sort((a, b) => (a.srs?.reps || 0) - (b.srs?.reps || 0)).slice(0, 7);
+      const wrap = document.getElementById('lab-story-wrap'), box = document.getElementById('lab-story-result');
+      wrap.classList.remove('hidden'); box.textContent = '⏳ Gemini يؤلّف قصة من كلماتك...';
+      try {
+        const words = pool.map(w => `${w.display_form} (${w.translation_ar})`).join('\n');
+        const reply = await callGeminiAI(`اكتب قصة قصيرة ومشوّقة باللغة الألمانية (مستوى B2، حوالي 120 كلمة) تدمج فيها جميع هذه الكلمات بشكل طبيعي وضع كل كلمة مستخدمة بين نجمتين **الكلمة**، ثم أضف تحتها الترجمة العربية الكاملة للقصة:
+${words}`);
+        if (reply) {
+          box.textContent = reply;
+          lastGeneratedStoryDe = reply.split('\n\n')[0].replace(/\*\*/g, '');
+          addXP(20); saveDB(true);
+        }
+      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; }
+    }
+    function speakGeneratedStory() { if (lastGeneratedStoryDe) speakGerman(lastGeneratedStoryDe); }
+
+    async function runGeminiFluencyReport() {
+      const box = document.getElementById('gemini-report-box'), btn = document.getElementById('btn-gemini-report');
+      const leeches = db.vocab.filter(v => (v.srs?.lapses || 0) >= 2).slice(0, 8).map(v => v.display_form);
+      box.classList.remove('hidden'); box.textContent = '⏳ Gemini يحلل بياناتك...'; btn.disabled = true;
+      try {
+        const reply = await callGeminiAI(`حلّل إحصائيات طالب ألمانية وأعطه خطة عملية قصيرة (5 نقاط) بالعربية:
+- إجمالي المفردات: ${db.vocab.length}
+- المتقنة: ${document.getElementById('ai-m-mastered').textContent}
+- قيد التعلم: ${document.getElementById('ai-m-learning').textContent}
+- أصعب الكلمات: ${leeches.join(', ') || 'لا يوجد بعد'}`);
+        if (reply) { box.textContent = reply; playSuccessSfx(); }
+      } catch (e) { box.textContent = `تعذر الاتصال (${e.message}).`; } finally { btn.disabled = false; }
+    }
+
+    // ==================== SHADOWING CLICKABLE DICTIONARY ====================
+    async function lookupShadowWord(rawWord) {
+      const clean = rawWord.replace(/[.,!?;:"„“()«»]/g, '').trim();
+      if (!clean) return;
+      const existing = db.vocab.find(v => normalizeLemma(v.lemma) === normalizeLemma(clean) || v.display_form.toLowerCase().includes(clean.toLowerCase()));
+      if (existing) {
+        openAiModal(`📚 موجودة في بنكك: ${existing.display_form}`, `المعنى: ${existing.translation_ar}\nالنوع: ${existing.type} • المستوى: ${existing.level}`);
+        return;
+      }
+      openAiModal(`🔍 قاموس فوري: ${clean}`, '⏳ جاري التحليل بـ Gemini AI...');
+      try {
+        const reply = await callGeminiAI(`حلّل الكلمة الألمانية "${clean}" في سطرين فقط بالعربية، ثم أعطني سطراً أخيراً بصيغة:
+ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كانت اسماً] | [المعنى العربي المختصر]`);
+        if (reply) {
+          document.getElementById('ai-modal-body').textContent = reply;
+          const m = reply.match(/ADD_FORM:\s*(.+?)\s*\|\s*(.+)/i);
+          const form = m ? m[1].trim() : clean;
+          const ar = m ? m[2].trim() : 'معنى من الشادونغ';
+          const act = document.getElementById('ai-modal-actions');
+          act.innerHTML = `<button onclick="quickAddShadowWord('${escapeHtml(form).replace(/'/g, "\\'")}', '${escapeHtml(ar).replace(/'/g, "\\'")}')" class="px-4 py-2 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl">+ أضف لبنك المفردات</button>`;
+          act.classList.remove('hidden');
+        }
+      } catch (e) { document.getElementById('ai-modal-body').textContent = `تعذر التحليل (${e.message}).`; }
+    }
+
+    function quickAddShadowWord(displayForm, translationAr) {
+      const lm = normalizeLemma(displayForm);
+      if (db.vocab.some(v => normalizeLemma(v.lemma) === lm)) { showToast('الكلمة موجودة بالفعل في بنكك.'); closeAiModal(); return; }
+      const nowIso = new Date().toISOString();
+      db.vocab.unshift({
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+        lemma: lm, display_form: displayForm, type: /^(der|die|das)\s+/i.test(displayForm) ? 'Nomen' : 'Verb',
+        category: 'شادونغ', level: 'B2', frequency: 'high', translation_ar: translationAr,
+        examples: [], occurrences: 1, dateAdded: nowIso,
+        srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }
+      });
+      saveDB(true); closeAiModal(); playSuccessSfx(); showToast(`تمت إضافة «${displayForm}» لبنكك! ✅`);
+    }
+
+    // ==================== HANDS-FREE AUDIO MODE ====================
+    let hfActive = false, hfTimer = null, hfIdx = 0;
+    function stopHandsFree() {
+      hfActive = false; clearTimeout(hfTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      const btn = document.getElementById('hf-toggle-btn');
+      if (btn) { btn.textContent = '▶️ تشغيل الوضع الصوتي'; btn.className = 'flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl'; }
+      const st = document.getElementById('hf-status'); if (st) st.textContent = 'متوقف';
+    }
+    function toggleHandsFree() {
+      if (hfActive) { stopHandsFree(); return; }
+      const cards = getMatchingReviewCards();
+      if (!cards.length) { showToast('لا توجد بطاقات. فعّل «تدريب حر» أولاً.'); return; }
+      hfActive = true; hfIdx = 0;
+      const btn = document.getElementById('hf-toggle-btn');
+      btn.textContent = '⏹️ إيقاف الوضع الصوتي'; btn.className = 'flex-1 py-3 bg-rose-600 text-white font-black text-sm rounded-2xl';
+      const step = () => {
+        if (!hfActive) return;
+        const c = cards[hfIdx % cards.length];
+        document.getElementById('hf-status').textContent = `بطاقة ${(hfIdx % cards.length) + 1} / ${cards.length} • استمع وتذكّر...`;
+        document.getElementById('hf-word').innerHTML = colorizeGermanWord(c.display_form);
+        document.getElementById('hf-meaning').textContent = '...';
+        document.getElementById('hf-example').textContent = '';
+        speakGerman(c.display_form);
+        hfTimer = setTimeout(() => {
+          if (!hfActive) return;
+          document.getElementById('hf-status').textContent = 'الإجابة والمثال:';
+          document.getElementById('hf-meaning').textContent = c.translation_ar;
+          const ex = c.examples?.[0]?.de || '';
+          document.getElementById('hf-example').textContent = ex;
+          if (ex) speakGerman(ex);
+          hfTimer = setTimeout(() => { hfIdx++; step(); }, ex ? 5000 : 3000);
+        }, 4000);
+      };
+      step();
+    }
+
+    // ==================== 60-SEC BLITZ & BOSS BATTLE ====================
+    let blitzActive = false, blitzInterval = null, blitzTime = 60, blitzScore = 0, blitzBossHp = 100, blitzMode = 'articles', blitzCurrentAns = '';
+    function setReviewMode(mode) {
+      stopHandsFree(); stopBlitz();
+      if (sessionActive) endReviewSession();
+      ['anki', 'handsfree', 'blitz'].forEach(m => {
+        const b = document.getElementById(`mode-btn-${m}`);
+        b.className = m === mode
+          ? 'py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition'
+          : 'py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition';
+      });
+      document.getElementById('review-setup').classList.toggle('hidden', mode !== 'anki');
+      document.getElementById('handsfree-panel').classList.toggle('hidden', mode !== 'handsfree');
+      document.getElementById('blitz-panel').classList.toggle('hidden', mode !== 'blitz');
+      document.getElementById('blitz-highscore').textContent = localStorage.getItem('de_vocab_blitz_hs') || '0';
+      playWhoosh();
+    }
+
+    function startBlitz(mode) {
+      blitzMode = mode;
+      const nouns = db.vocab.filter(v => /^(der|die|das)\s+/i.test(v.display_form));
+      if (mode === 'articles' && nouns.length < 4) { showToast('تحتاج 4 أسماء بأدوات تعريف على الأقل.'); return; }
+      if (mode === 'meaning' && db.vocab.length < 4) { showToast('تحتاج 4 مفردات على الأقل.'); return; }
+      blitzActive = true; blitzTime = 60; blitzScore = 0; blitzBossHp = 100;
+      document.getElementById('blitz-start-view').classList.add('hidden');
+      document.getElementById('blitz-hud').classList.remove('hidden');
+      document.getElementById('blitz-arena').classList.remove('hidden');
+      updateBlitzHud(); nextBlitzQuestion();
+      clearInterval(blitzInterval);
+      blitzInterval = setInterval(() => {
+        blitzTime--; updateBlitzHud();
+        if (blitzTime <= 0) finishBlitz(false);
+      }, 1000);
+    }
+
+    function updateBlitzHud() {
+      document.getElementById('blitz-timer').textContent = blitzTime;
+      document.getElementById('blitz-score').textContent = blitzScore;
+      document.getElementById('blitz-boss-hp').textContent = `${Math.max(0, blitzBossHp)}%`;
+      document.getElementById('blitz-boss-bar').style.width = `${Math.max(0, blitzBossHp)}%`;
+    }
+
+    function nextBlitzQuestion() {
+      if (!blitzActive) return;
+      const optBox = document.getElementById('blitz-options');
+      if (blitzMode === 'articles') {
+        const nouns = db.vocab.filter(v => /^(der|die|das)\s+/i.test(v.display_form));
+        const item = nouns[Math.floor(Math.random() * nouns.length)];
+        const m = item.display_form.match(/^(der|die|das)\s+([^,]+)/i);
+        blitzCurrentAns = m[1].toLowerCase();
+        document.getElementById('blitz-q-type').textContent = `اختر أداة التعريف الصحيحة (${item.translation_ar})`;
+        document.getElementById('blitz-question').textContent = `___ ${m[2].trim()}`;
+        optBox.className = 'grid grid-cols-3 gap-2';
+        optBox.innerHTML = ['der', 'die', 'das'].map(a => `<button onclick="answerBlitz('${a}')" class="py-3.5 rounded-2xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-base font-black de-text text-white">${a}</button>`).join('');
+      } else {
+        const pool = [...db.vocab].sort(() => Math.random() - 0.5).slice(0, 4);
+        const target = pool[0];
+        blitzCurrentAns = target.translation_ar;
+        document.getElementById('blitz-q-type').textContent = 'اختر المعنى الصحيح بسرعة:';
+        document.getElementById('blitz-question').innerHTML = colorizeGermanWord(target.display_form);
+        optBox.className = 'grid grid-cols-2 gap-2';
+        optBox.innerHTML = pool.sort(() => Math.random() - 0.5).map(p => `<button onclick="answerBlitz('${escapeHtml(p.translation_ar).replace(/'/g, "\\'")}')" class="py-3 px-2 rounded-2xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-xs font-bold text-white">${escapeHtml(p.translation_ar)}</button>`).join('');
+      }
+    }
+
+    function answerBlitz(ans) {
+      if (!blitzActive) return;
+      if (ans === blitzCurrentAns) {
+        blitzScore += 10; blitzBossHp -= 10; playSuccessSfx();
+        if (blitzBossHp <= 0) { finishBlitz(true); return; }
+      } else {
+        blitzBossHp = Math.min(100, blitzBossHp + 5); playErrorSfx();
+      }
+      updateBlitzHud(); nextBlitzQuestion();
+    }
+
+    function finishBlitz(won) {
+      stopBlitz();
+      const prevHs = Number(localStorage.getItem('de_vocab_blitz_hs') || 0);
+      if (blitzScore > prevHs) localStorage.setItem('de_vocab_blitz_hs', String(blitzScore));
+      document.getElementById('blitz-highscore').textContent = Math.max(prevHs, blitzScore);
+      const xpGain = won ? 50 : Math.min(35, Math.floor(blitzScore / 3));
+      if (xpGain > 0) { addXP(xpGain); saveDB(true); }
+      if (won) playLevelUpSfx();
+      showToast(won ? `🏆 هزمت الزعيم! نتيجتك ${blitzScore} (+${xpGain} XP)` : `⏱ انتهى الوقت! نتيجتك ${blitzScore} (+${xpGain} XP)`);
+    }
+
+    function stopBlitz() {
+      blitzActive = false; clearInterval(blitzInterval);
+      const sv = document.getElementById('blitz-start-view'), hud = document.getElementById('blitz-hud'), ar = document.getElementById('blitz-arena');
+      if (sv) sv.classList.remove('hidden'); if (hud) hud.classList.add('hidden'); if (ar) ar.classList.add('hidden');
+    }
+
+    // ==================== EDIT CARD & NOTES ====================
+    function openEditModal(id) {
+      const v = db.vocab.find(x => x.id === id); if (!v) return;
+      document.getElementById('edit-word-id').value = v.id;
+      document.getElementById('edit-display').value = v.display_form || '';
+      document.getElementById('edit-ar').value = v.translation_ar || '';
+      document.getElementById('edit-note').value = v.note || '';
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+    function closeEditModal() { document.getElementById('edit-modal').classList.add('hidden'); }
+    function saveWordEdit() {
+      const id = document.getElementById('edit-word-id').value;
+      const v = db.vocab.find(x => x.id === id); if (!v) return;
+      v.display_form = document.getElementById('edit-display').value.trim() || v.display_form;
+      v.translation_ar = document.getElementById('edit-ar').value.trim() || v.translation_ar;
+      v.note = document.getElementById('edit-note').value.trim();
+      closeEditModal(); saveDB(true); showToast('تم حفظ التعديلات! ✏️');
+    }
+
+    // ==================== CORE XP, LEVELS & ACHIEVEMENTS ====================
     const VOCAB_TYPES = [
       { key: 'all', label: 'الكل', badgeCls: 'bg-slate-800 text-slate-200 border border-slate-700' },
       { key: 'Nomen', label: 'أسماء', badgeCls: 'bg-sky-500/15 text-sky-300 border border-sky-500/30' },
@@ -1167,201 +1411,84 @@
       { key: 'Redewendung', label: 'Redewendungen', badgeCls: 'bg-rose-500/15 text-rose-300 border border-rose-500/30' }
     ];
 
-    const NARUTO_QUOTES = {
-      rasengan: [
-        'RASENGAN!! 🌀 Dattebayo! ضربة تشاكرا قوية!',
-        'لن أستسلم أبداً.. طريق الهوكاجي يبدأ بالألمانية! ⚡',
-        'Super gemacht! تشاكرا جديدة تتدفق الآن 🍥',
-        'Weiter so! أنت تقترب من الطور الأسطوري! 🔥'
-      ],
-      hard: [
-        'لا بأس! النينجا الحقيقي لا يستسلم أبداً! 💪',
-        'Übung macht den Meister! سنحفظها المرة القادمة ⚡'
-      ],
-      levelUp: ['🔥 DATTEBAYO!! ارتفع مستواي وتطورت تشاكرا ناروتو! ⚡']
-    };
-
     let db = loadLocalDB();
-    let currentTab = 'review';
-    let activeBankType = 'all';
-    let reviewQueue = [], currentCard = null, sessionActive = false, sessionSeconds = 0, timerInterval = null, toastTimeout = null;
+    let currentTab = 'review', activeBankType = 'all', bankLimit = 40;
+    let reviewQueue = [], currentCard = null, sessionActive = false, sessionSeconds = 0, timerInterval = null, comboCount = 0, toastTimeout = null;
     let pendingAudioFile = null, pendingSrtMap = null, activeEpisodeId = null, activeSentenceIdx = 0;
     let currentAudioUrl = null, hasActiveAudio = false, shadowSpeed = 1.0, shadowHideDe = false, shadowHideAr = false;
     let shadowPlayWatcher = null, shadowLoopActive = false, shadowPauseTimer = null, shadowCountdownInterval = null;
 
-    function getNarutoInfo(totalXp) {
+    function getLevelInfo(totalXp) {
       let lvl = 1, rem = Math.max(0, Math.floor(totalXp || 0));
       while (rem >= lvl * 100) { rem -= lvl * 100; lvl++; }
-      const nextXp = lvl * 100;
-      const pct = Math.min(100, Math.round((rem / nextXp) * 100));
-
-      let stage = 'نينجا مبتدئ (Genin)';
-      let icon = '🍥';
-      let nextUnlock = 'التطور القادم: طور شيبودن عند Lv.5 ⚡';
-
-      if (lvl >= 20) {
-        stage = 'حكيم المسارات الستة (Six Paths) 🌟';
-        icon = '🌟';
-        nextUnlock = 'وصلت للطور الأسطوري الأقصى! Dattebayo! 👑';
-      } else if (lvl >= 15) {
-        stage = 'طور تشاكرا كوراما (Kurama Mode) 🔥';
-        icon = '🦊';
-        nextUnlock = 'التطور القادم: حكيم المسارات الستة عند Lv.20 🌟';
-      } else if (lvl >= 10) {
-        stage = 'طور الناسك (Sage Mode) 🐸';
-        icon = '⚡';
-        nextUnlock = 'التطور القادم: طور كوراما عند Lv.15 🦊';
-      } else if (lvl >= 5) {
-        stage = 'ناروتو شيبودن (Shippuden) 🌀';
-        icon = '🌀';
-        nextUnlock = 'التطور القادم: طور الناسك عند Lv.10 ⚡';
-      }
-      return { lvl, currentXp: rem, nextXp, pct, stage, icon, nextUnlock };
+      const nextXp = lvl * 100, pct = Math.min(100, Math.round((rem / nextXp) * 100));
+      let stage = 'الطور 1 • تأسيس القاعدة', nextUnlock = 'الطور 2 عند Lv.5';
+      if (lvl >= 20) { stage = 'الطور 5 • إتقان أسطوري (Mastery)'; nextUnlock = 'وصلت للطور الأعلى!'; }
+      else if (lvl >= 15) { stage = 'الطور 4 • طلاقة متقدمة (C1)'; nextUnlock = 'الطور 5 عند Lv.20'; }
+      else if (lvl >= 10) { stage = 'الطور 3 • جاهزية غوته (B2)'; nextUnlock = 'الطور 4 عند Lv.15'; }
+      else if (lvl >= 5) { stage = 'الطور 2 • تسارع المفردات'; nextUnlock = 'الطور 3 عند Lv.10'; }
+      return { lvl, currentXp: rem, nextXp, pct, stage, nextUnlock };
     }
 
-    function addNarutoXP(amount, reaction = 'good') {
-      if (!db.stats.pet) db.stats.pet = { name: 'ناروتو', xp: 0 };
-      const beforeLvl = getNarutoInfo(db.stats.pet.xp).lvl;
+    function addXP(amount) {
+      if (!db.stats.pet) db.stats.pet = { name: 'Core', xp: 0 };
+      const before = getLevelInfo(db.stats.pet.xp).lvl;
       db.stats.pet.xp = (db.stats.pet.xp || 0) + amount;
-      const after = getNarutoInfo(db.stats.pet.xp);
-
-      if (after.lvl > beforeLvl) {
-        setNarutoSpeech(NARUTO_QUOTES.levelUp[0]);
-        playLevelUpSfx();
-        animateRasengan(true);
-        showToast(`🔥 LEVEL UP! ناروتو وصل إلى Lv.${after.lvl}!`);
-      } else if (reaction === 'good') {
-        const msg = NARUTO_QUOTES.rasengan[Math.floor(Math.random() * NARUTO_QUOTES.rasengan.length)];
-        setNarutoSpeech(`${msg} (+${amount} XP)`);
-        playRasenganSfx();
-        animateRasengan(false);
-      } else {
-        setNarutoSpeech(NARUTO_QUOTES.hard[Math.floor(Math.random() * NARUTO_QUOTES.hard.length)]);
-      }
-      renderNarutoUI();
+      const after = getLevelInfo(db.stats.pet.xp).lvl;
+      if (after > before) { playLevelUpSfx(); showToast(`🔥 LEVEL UP! وصلت إلى Lv.${after}!`); }
+      pulseCore(); renderCoreUI();
     }
 
-    function setNarutoSpeech(text) {
-      const m = document.getElementById('mini-naruto-speech');
-      const b = document.getElementById('naruto-speech-bubble');
-      if (m) m.textContent = text;
-      if (b) b.textContent = text;
-    }
-
-    function animateRasengan(big = false) {
-      const g = document.getElementById('naruto-anim-group');
-      const r = document.getElementById('n-rasengan');
-      const wr = document.getElementById('walker-rasengan');
-      if (r) { r.classList.remove('hidden'); setTimeout(() => r.classList.add('hidden'), big ? 2000 : 1200); }
-      if (wr) { wr.classList.remove('hidden'); setTimeout(() => wr.classList.add('hidden'), 1100); }
-      if (g) {
-        g.classList.remove('naruto-strike'); void g.offsetWidth; g.classList.add('naruto-strike');
-        setTimeout(() => g.classList.remove('naruto-strike'), 650);
-      }
-      const layer = document.getElementById('naruto-sparks-layer');
-      if (layer) {
-        const icons = ['🌀', '⚡', '✨', '🔥'];
-        for (let i = 0; i < (big ? 8 : 4); i++) {
-          const s = document.createElement('span');
-          s.textContent = icons[Math.floor(Math.random() * icons.length)];
-          s.className = 'spark-p absolute text-lg';
-          s.style.left = `${20 + Math.random() * 55}%`;
-          s.style.top = `${30 + Math.random() * 35}%`;
-          s.style.setProperty('--tx', `${(Math.random() - 0.5) * 60}px`);
-          layer.appendChild(s);
-          setTimeout(() => s.remove(), 950);
-        }
-      }
-    }
-
-    function triggerMainRasengan() {
-      playRasenganSfx();
-      animateRasengan(true);
-      setNarutoSpeech(NARUTO_QUOTES.rasengan[Math.floor(Math.random() * NARUTO_QUOTES.rasengan.length)]);
-    }
-
-    function triggerQuickRasengan() {
-      playRasenganSfx();
-      animateRasengan(false);
-      switchTab('coach');
-    }
-
-    function renderNarutoUI() {
-      if (!db.stats.pet) db.stats.pet = { name: 'ناروتو', xp: 0 };
-      const info = getNarutoInfo(db.stats.pet.xp);
-
+    function renderCoreUI() {
+      const info = getLevelInfo(db.stats.pet?.xp || 0);
       document.getElementById('hdr-lvl').textContent = info.lvl;
-      document.getElementById('hdr-naruto-icon').textContent = info.icon;
-      document.getElementById('mini-naruto-badge').textContent = info.icon;
-      document.getElementById('mini-naruto-stage').textContent = info.stage;
-      document.getElementById('mini-lvl').textContent = info.lvl;
-      document.getElementById('mini-xp-bar').style.width = `${Math.max(6, info.pct)}%`;
-
-      document.getElementById('naruto-stage-desc').textContent = `${info.stage} • ${db.stats.pet.xp || 0} XP`;
-      document.getElementById('naruto-room-lvl').textContent = info.lvl;
-      document.getElementById('naruto-room-xp').textContent = info.currentXp;
-      document.getElementById('naruto-room-next-xp').textContent = info.nextXp;
-      document.getElementById('naruto-xp-bar').style.width = `${Math.max(5, info.pct)}%`;
-      document.getElementById('naruto-next-unlock').textContent = info.nextUnlock;
-
-      // Visual Evolution Layers
-      document.getElementById('n-aura-blue').classList.toggle('hidden', info.lvl < 5 || info.lvl >= 15);
-      document.getElementById('n-sage-cloak').classList.toggle('hidden', info.lvl < 10);
-      document.getElementById('n-sage-mark').classList.toggle('hidden', info.lvl < 10);
-      document.getElementById('n-aura-kurama').classList.toggle('hidden', info.lvl < 15);
-      document.getElementById('n-sixpaths-orbs').classList.toggle('hidden', info.lvl < 20);
-
-      const eyeColor = info.lvl >= 10 ? '#F59E0B' : '#0284C7';
-      document.getElementById('n-iris-l').setAttribute('fill', eyeColor);
-      document.getElementById('n-iris-r').setAttribute('fill', eyeColor);
+      document.getElementById('core-stage-desc').textContent = `${info.stage} • ${db.stats.pet?.xp || 0} XP`;
+      document.getElementById('core-lvl').textContent = info.lvl;
+      document.getElementById('core-xp').textContent = info.currentXp;
+      document.getElementById('core-next-xp').textContent = info.nextXp;
+      document.getElementById('core-xp-bar').style.width = `${Math.max(5, info.pct)}%`;
+      document.getElementById('core-next-unlock').textContent = info.nextUnlock;
     }
 
-    // ==================== ARTICLE COLOR-CODING ====================
     function colorizeGermanWord(text) {
-      const safe = escapeHtml(text || '');
-      return safe
+      return escapeHtml(text || '')
         .replace(/\b(der)\b/gi, '<span class="text-sky-400 font-black">$1</span>')
         .replace(/\b(die)\b/gi, '<span class="text-rose-400 font-black">$1</span>')
         .replace(/\b(das)\b/gi, '<span class="text-emerald-400 font-black">$1</span>');
     }
 
-    // ==================== SMART ANALYTICS ====================
     function renderSmartAnalytics() {
       const vocab = db.vocab || [], episodes = db.shadowing || [];
       const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
       const weights = { A1: 1, A2: 1.5, B1: 2.5, B2: 4, C1: 6, C2: 8 };
-      let masteredVocab = 0, leeches = [], totalReps = 0, totalLapses = 0, weightedPoints = 0;
+      let masteredVocab = 0, learningVocab = 0, leeches = [], totalReps = 0, totalLapses = 0, weightedPoints = 0;
 
-      const levelStats = {}; levels.forEach(l => levelStats[l] = { total: 0, mastered: 0 });
-      const typeStats = {}; VOCAB_TYPES.filter(t => t.key !== 'all').forEach(t => typeStats[t.key] = { label: t.label, total: 0, mastered: 0 });
+      const levelStats = {}; levels.forEach(l => levelStats[l] = { total: 0, active: 0 });
+      const typeStats = {}; VOCAB_TYPES.filter(t => t.key !== 'all').forEach(t => typeStats[t.key] = { label: t.label, total: 0, active: 0 });
 
       vocab.forEach(v => {
         const lvl = levels.includes(v.level) ? v.level : 'B1';
         const srs = v.srs || { reps: 0, interval: 0, lapses: 0, ease: 2.5 };
         const isMastered = srs.reps >= 2 && srs.interval >= 4;
+        const isLearning = !isMastered && srs.reps >= 1;
         levelStats[lvl].total++;
-        if (isMastered) { levelStats[lvl].mastered++; masteredVocab++; weightedPoints += weights[lvl]; }
-        else if (srs.reps >= 1) weightedPoints += weights[lvl] * 0.4;
-        else weightedPoints += weights[lvl] * 0.08;
+        if (isMastered) { levelStats[lvl].active++; masteredVocab++; weightedPoints += weights[lvl]; }
+        else if (isLearning) { levelStats[lvl].active++; learningVocab++; weightedPoints += weights[lvl] * 0.45; }
         if (srs.lapses >= 2 || srs.ease <= 1.9) leeches.push(v);
         totalReps += srs.reps || 0; totalLapses += srs.lapses || 0;
-        if (typeStats[v.type]) { typeStats[v.type].total++; if (isMastered) typeStats[v.type].mastered++; }
+        if (typeStats[v.type]) { typeStats[v.type].total++; if (isMastered || isLearning) typeStats[v.type].active++; }
       });
 
-      let totalShadow = 0, masteredShadow = 0, shadowReps = 0;
-      episodes.forEach(ep => (ep.sentences || []).forEach(s => {
-        totalShadow++; if (s.mastered) { masteredShadow++; weightedPoints += 5; }
-        shadowReps += s.practiced || 0;
-      }));
-      weightedPoints += Math.min(150, shadowReps * 0.6);
+      let masteredShadow = 0;
+      episodes.forEach(ep => (ep.sentences || []).forEach(s => { if (s.mastered) { masteredShadow++; weightedPoints += 5; } }));
 
-      const score = Math.min(100, Math.round((Math.log10(weightedPoints + 10) - 1) * 38));
-      let cefr = 'A1', summary = 'مرحلة البناء الأولى! كل مراجعة يومية تشحن التشاكرا وترفع طلاقتك.';
-      if (score >= 88) { cefr = 'C2'; summary = 'مستوى أسطوري يضاهي الإتقان الكامل!'; }
+      const score = weightedPoints > 0 ? Math.min(100, Math.round((Math.log10(weightedPoints + 10) - 1) * 40)) : 0;
+      let cefr = 'A1', summary = 'ابدأ بمراجعة الكلمات اليومية وسيرتفع مؤشر الطلاقة الفعلي فوراً.';
+      if (score >= 88) { cefr = 'C2'; summary = 'إتقان كامل للمفردات والتراكيب المتقدمة!'; }
       else if (score >= 72) { cefr = 'C1'; summary = 'طلاقة متقدمة جداً وثقة عالية في البودكاست الأصلي!'; }
-      else if (score >= 54) { cefr = 'B2'; summary = 'مستوى ممتاز ومؤهّل لامتحان Goethe B2 والنقاشات!'; }
-      else if (score >= 36) { cefr = 'B1'; summary = 'أساس قوي! أنت الآن على أبواب B2؛ واظب على الشادونغ.'; }
-      else if (score >= 18) { cefr = 'A2'; summary = 'تقدم سريع وممتاز! استمر في المراجعة اليومية نحو B1.'; }
+      else if (score >= 54) { cefr = 'B2'; summary = 'مستوى ممتاز ومؤهّل لامتحان Goethe B2!'; }
+      else if (score >= 36) { cefr = 'B1'; summary = 'أساس قوي! واصل المراجعة واستخدم مختبر الإنتاج النشط.'; }
+      else if (score >= 16) { cefr = 'A2'; summary = 'تقدم واضح وممتاز! كل جلسة تقرّبك من B1.'; }
 
       document.getElementById('hdr-cefr-pill').textContent = cefr;
       document.getElementById('ai-cefr-level').textContent = cefr;
@@ -1369,61 +1496,44 @@
       document.getElementById('ai-fluency-bar').style.width = `${Math.max(4, score)}%`;
       document.getElementById('ai-fluency-summary').textContent = summary;
       document.getElementById('ai-m-mastered').textContent = masteredVocab;
+      document.getElementById('ai-m-learning').textContent = learningVocab;
       document.getElementById('ai-m-leeches').textContent = leeches.length;
-      document.getElementById('ai-m-shadow').textContent = masteredShadow;
       document.getElementById('ai-m-retention').textContent = (totalReps + totalLapses) > 0 ? `${Math.round((totalReps / (totalReps + totalLapses)) * 100)}%` : '—';
 
-      const recs = [];
-      if (leeches.length > 0) {
-        recs.push({ tone: 'rose', title: `اكتشفنا ${leeches.length} كلمة صعبة`, text: `أصعبها: ${leeches.slice(0, 3).map(w => w.display_form).join(' ، ')}`, btn: 'راجعها الآن', action: 'startLeechesSession()' });
-      }
-      const dueCount = vocab.filter(v => isCardDue(v)).length;
-      if (dueCount > 0) {
-        recs.push({ tone: 'sky', title: `لديك ${dueCount} بطاقة مستحقة اليوم`, text: 'أنهِ بطاقات اليوم لتقوية الـ Streak وتطوير ناروتو.', btn: 'ابدأ المراجعة', action: "switchTab('review')" });
-      }
-      if (!recs.length) {
-        recs.push({ tone: 'amber', title: 'أضف حلقة بودكاست جديدة', text: 'استخدم البرومبت الموحّد وارفع حلقة جديدة في تبويب الاستيراد.', btn: 'استيراد حلقة', action: "switchTab('import')" });
-      }
-
-      document.getElementById('ai-recommendations').innerHTML = recs.map(r => `
-        <div class="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between gap-2">
-          <div>
-            <div class="text-xs font-extrabold text-white">${escapeHtml(r.title)}</div>
-            <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(r.text)}</p>
-          </div>
-          <button onclick="${r.action}" class="shrink-0 px-3 py-2 rounded-xl bg-sky-500/20 border border-sky-400/40 text-sky-300 text-xs font-bold">${escapeHtml(r.btn)}</button>
-        </div>
-      `).join('');
-
       document.getElementById('ai-cefr-bars').innerHTML = levels.map(l => {
-        const s = levelStats[l], pct = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="font-bold de-text text-sky-300">${l}</span><span class="text-slate-400">${s.mastered}/${s.total} (${pct}%)</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width:${pct}%"></div></div></div>`;
+        const s = levelStats[l], pct = s.total ? Math.round((s.active / s.total) * 100) : 0;
+        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="font-bold de-text text-sky-300">${l}</span><span class="text-slate-400">${s.active}/${s.total} (${pct}%)</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width:${pct}%"></div></div></div>`;
       }).join('');
 
       document.getElementById('ai-type-bars').innerHTML = Object.entries(typeStats).map(([, s]) => {
-        const pct = s.total ? Math.round((s.mastered / s.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.mastered}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-orange-500 to-amber-400" style="width:${pct}%"></div></div></div>`;
+        const pct = s.total ? Math.round((s.active / s.total) * 100) : 0;
+        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.active}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-emerald-500 to-sky-400" style="width:${pct}%"></div></div></div>`;
       }).join('');
-    }
 
-    function startLeechesSession() {
-      const leeches = db.vocab.filter(v => (v.srs?.lapses || 0) >= 2 || (v.srs?.ease || 2.5) <= 1.9);
-      if (!leeches.length) return;
-      switchTab('review');
-      reviewQueue = [...leeches]; sessionActive = true; sessionSeconds = 0;
-      document.getElementById('review-setup').classList.add('hidden');
-      document.getElementById('review-done').classList.add('hidden');
-      document.getElementById('review-arena').classList.remove('hidden');
-      startTimer(); showNextCard();
+      // Achievements
+      const streak = getActiveStreak();
+      const achs = [
+        { icon: '📚', title: 'جامع 500 مفردة', ok: vocab.length >= 500 },
+        { icon: '🔥', title: 'مواظبة 7 أيام', ok: streak >= 7 },
+        { icon: '🎯', title: 'إتقان 50 كلمة', ok: (masteredVocab + learningVocab) >= 50 },
+        { icon: '🎧', title: 'إتقان 10 شادونغ', ok: masteredShadow >= 10 },
+        { icon: '⚡', title: 'بطل السرعة (100+)', ok: Number(localStorage.getItem('de_vocab_blitz_hs') || 0) >= 100 },
+        { icon: '🏆', title: 'المستوى 10+', ok: getLevelInfo(db.stats.pet?.xp || 0).lvl >= 10 }
+      ];
+      document.getElementById('achievements-grid').innerHTML = achs.map(a => `
+        <div class="p-2.5 rounded-2xl border text-center ${a.ok ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-slate-900/70 border-slate-800 text-slate-500 opacity-60'}">
+          <div class="text-xl">${a.icon}</div>
+          <div class="text-[11px] font-bold mt-1">${a.title}</div>
+        </div>
+      `).join('');
     }
 
     // ==================== INDEXEDDB AUDIO ====================
     function openAudioDB() {
-      return new Promise((resolve, reject) => {
+      return new Promise((res, rej) => {
         const req = indexedDB.open('shadowing_audio_store_v1', 1);
         req.onupgradeneeded = (e) => { if (!e.target.result.objectStoreNames.contains('audios')) e.target.result.createObjectStore('audios', { keyPath: 'id' }); };
-        req.onsuccess = () => resolve(req.result);
-        req.onerror = () => reject(req.error);
+        req.onsuccess = () => res(req.result); req.onerror = () => rej(req.error);
       });
     }
     async function saveAudioBlob(id, blob) { const idb = await openAudioDB(); return new Promise((res, rej) => { const tx = idb.transaction('audios', 'readwrite'); tx.objectStore('audios').put({ id, blob }); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
@@ -1433,27 +1543,25 @@
     // ==================== SRT & UNIFIED IMPORT ====================
     function parseTimeToSeconds(str) {
       if (typeof str === 'number') return str;
-      const parts = (str || '').toString().trim().replace(',', '.').split(':').map(Number);
-      if (parts.some(isNaN)) return 0;
-      return parts.length === 3 ? parts[0] * 3600 + parts[1] * 60 + parts[2] : parts.length === 2 ? parts[0] * 60 + parts[1] : parts[0] || 0;
+      const p = (str || '').toString().trim().replace(',', '.').split(':').map(Number);
+      return p.some(isNaN) ? 0 : p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0] || 0;
     }
     function formatSecDisplay(sec) {
-      const s = Math.max(0, Number(sec) || 0), m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, '0');
-      return `${String(m).padStart(2, '0')}:${r}`;
+      const s = Math.max(0, Number(sec) || 0);
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(1).padStart(4, '0')}`;
     }
-    function parseSrtContent(srtText) {
+    function parseSrtContent(t) {
       const map = new Map();
-      srtText.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim().split(/\n\s*\n/).forEach(block => {
-        const lines = block.trim().split('\n'); if (lines.length < 2) return;
-        const idNum = parseInt(lines[0].trim(), 10), tl = lines.find(l => l.includes('-->'));
-        if (!tl || isNaN(idNum)) return;
-        const [a, b] = tl.split('-->').map(s => s.trim().split(' ')[0]);
-        const s1 = parseTimeToSeconds(a), s2 = parseTimeToSeconds(b);
-        if (s2 > s1) map.set(idNum, { startSec: s1, endSec: s2 });
+      t.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim().split(/\n\s*\n/).forEach(b => {
+        const l = b.trim().split('\n'); if (l.length < 2) return;
+        const id = parseInt(l[0].trim(), 10), tl = l.find(x => x.includes('-->'));
+        if (!tl || isNaN(id)) return;
+        const [a, c] = tl.split('-->').map(s => s.trim().split(' ')[0]);
+        const s1 = parseTimeToSeconds(a), s2 = parseTimeToSeconds(c);
+        if (s2 > s1) map.set(id, { startSec: s1, endSec: s2 });
       });
       return map;
     }
-
     function handleFileUpload(e) {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -1464,8 +1572,7 @@
       r.readAsText(f);
     }
     function handleUnifiedAudioSelect(e) {
-      const f = e.target.files[0]; if (!f) return;
-      pendingAudioFile = f;
+      const f = e.target.files[0]; if (!f) return; pendingAudioFile = f;
       document.getElementById('uni-audio-status').textContent = `✅ ${f.name}`;
       if (!document.getElementById('podcast-title').value.trim()) document.getElementById('podcast-title').value = f.name.replace(/\.[^.]+$/, '');
     }
@@ -1481,7 +1588,6 @@
       document.getElementById('uni-audio-status').textContent = 'اختياري للمفردات فقط';
       document.getElementById('uni-srt-status').textContent = 'يطابق srt_ids بالمللي ثانية';
     }
-
     async function processUnifiedImport(silent = false) {
       const raw = document.getElementById('json-paste-area').value;
       const title = document.getElementById('podcast-title').value.trim() || `بودكاست #${db.podcasts.length + 1}`;
@@ -1547,7 +1653,7 @@
       }
 
       db.podcasts.unshift({ id: String(Date.now()), title, date: new Date().toLocaleDateString('ar-EG'), newAdded, merged: mergedCount, shadowCount });
-      if (!silent) addNarutoXP(30, 'good');
+      if (!silent) addXP(30);
       saveDB(true);
       if (shadowCount) await loadEpisodeAudio(activeEpisodeId);
       resetImportForm();
@@ -1555,7 +1661,6 @@
       if (!silent) showImportMessage(`✅ تمت إضافة «${escapeHtml(title)}»: <b>${summary}</b>`, 'success');
       showToast(summary);
     }
-
     function showImportMessage(html, type) {
       const b = document.getElementById('import-result');
       b.className = `p-3.5 rounded-2xl text-xs border ${type === 'success' ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-rose-500/15 text-rose-300 border-rose-500/30'}`;
@@ -1576,12 +1681,7 @@
         else { el.removeAttribute('src'); hasActiveAudio = false; document.getElementById('sh-missing-audio-banner').classList.remove('hidden'); }
       } catch (e) { hasActiveAudio = false; document.getElementById('sh-missing-audio-banner').classList.remove('hidden'); }
     }
-
-    async function reattachEpisodeAudio(e) {
-      const f = e.target.files[0], ep = getActiveEpisode();
-      if (!f || !ep) return;
-      await saveAudioBlob(ep.id, f); await loadEpisodeAudio(ep.id); showToast('تم ربط الصوت! 🎧');
-    }
+    async function reattachEpisodeAudio(e) { const f = e.target.files[0], ep = getActiveEpisode(); if (!f || !ep) return; await saveAudioBlob(ep.id, f); await loadEpisodeAudio(ep.id); showToast('تم ربط الصوت! 🎧'); }
     async function selectShadowEpisode(id) { stopShadowPlayback(); activeEpisodeId = id; activeSentenceIdx = 0; renderShadowUI(); await loadEpisodeAudio(id); }
     async function deleteShadowEpisode() {
       const ep = getActiveEpisode(); if (!ep || !confirm(`حذف «${ep.title}»؟`)) return;
@@ -1617,8 +1717,10 @@
       mb.textContent = s.mastered ? '✅ متقنة' : 'تمييز كمتقنة';
       mb.className = s.mastered ? 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700';
 
+      // Render Clickable Words!
       const deEl = document.getElementById('sh-sentence-de'), arEl = document.getElementById('sh-sentence-ar');
-      deEl.textContent = s.sentence_de; arEl.textContent = s.translation_ar;
+      deEl.innerHTML = s.sentence_de.split(/\s+/).map(w => `<span onclick="lookupShadowWord('${escapeHtml(w).replace(/'/g, "\\'")}')" class="clickable-word">${escapeHtml(w)}</span>`).join(' ');
+      arEl.textContent = s.translation_ar;
       deEl.classList.toggle('blur-md', shadowHideDe); arEl.classList.toggle('hidden', shadowHideAr);
       document.getElementById('sh-btn-hide-de').textContent = shadowHideDe ? 'إظهار الألماني' : 'إخفاء الألماني';
       document.getElementById('sh-btn-hide-ar').textContent = shadowHideAr ? 'إظهار الترجمة' : 'إخفاء الترجمة';
@@ -1631,7 +1733,7 @@
       document.getElementById('sh-end-lbl').textContent = formatSecDisplay(s.endSec);
 
       list.innerHTML = filtered.map((item, idx) => `
-        <button onclick="selectShadowSentence(${idx})" class="w-full text-right p-3 rounded-2xl border transition flex items-start justify-between gap-2 ${idx === activeSentenceIdx ? 'bg-sky-500/15 border-sky-400/50' : 'anime-card hover:border-slate-600'}">
+        <button onclick="selectShadowSentence(${idx})" class="w-full text-right p-3 rounded-2xl border transition flex items-start justify-between gap-2 ${idx === activeSentenceIdx ? 'bg-sky-500/15 border-sky-400/50' : 'pro-card hover:border-slate-600'}">
           <div class="min-w-0 flex-1 space-y-0.5">
             <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
               <span class="font-bold text-sky-400">#${idx + 1}</span>
@@ -1659,7 +1761,7 @@
       shadowLoopActive = false; clearInterval(shadowPlayWatcher); clearTimeout(shadowPauseTimer); clearInterval(shadowCountdownInterval);
       const el = document.getElementById('shadow-audio-el'); if (el) el.pause();
       const lb = document.getElementById('sh-btn-loop');
-      if (lb) { lb.textContent = '🔁 شادونغ ذكي'; lb.className = 'py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl transition shadow-md shadow-sky-500/20'; }
+      if (lb) { lb.textContent = '🔁 شادونغ ذكي'; lb.className = 'py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl'; }
       setShadowStatus(null);
     }
     function playCurrentSnippet(onDone) {
@@ -1672,7 +1774,7 @@
       shadowPlayWatcher = setInterval(() => {
         if (el.currentTime >= s.endSec || el.ended) {
           clearInterval(shadowPlayWatcher); el.pause();
-          s.practiced = (s.practiced || 0) + 1; recordDailyStudy(); addNarutoXP(8, 'good'); saveDB(true);
+          s.practiced = (s.practiced || 0) + 1; recordDailyStudy(); addXP(8); saveDB(true);
           if (onDone) onDone(s); else setShadowStatus(null);
         }
       }, 30);
@@ -1712,7 +1814,7 @@
     }
     function toggleShadowHideDe() { shadowHideDe = !shadowHideDe; renderShadowSentences(); }
     function toggleShadowHideAr() { shadowHideAr = !shadowHideAr; renderShadowSentences(); }
-    function toggleShadowMastered() { const s = getFilteredShadowSentences(getActiveEpisode())[activeSentenceIdx]; if (!s) return; s.mastered = !s.mastered; if (s.mastered) addNarutoXP(20, 'good'); saveDB(true); }
+    function toggleShadowMastered() { const s = getFilteredShadowSentences(getActiveEpisode())[activeSentenceIdx]; if (!s) return; s.mastered = !s.mastered; if (s.mastered) addXP(20); saveDB(true); }
 
     // ==================== CLOUD AUTH & SYNC ====================
     function setCloudStatus(text, tone = 'neutral') {
@@ -1728,7 +1830,7 @@
       document.getElementById('card-btn-login').classList.toggle('hidden', li);
       document.getElementById('card-btn-sync').classList.toggle('hidden', !li);
       document.getElementById('card-btn-logout').classList.toggle('hidden', !li);
-      document.getElementById('cloud-user-info').innerHTML = li ? `متصل بحسابك: <b class="de-text text-sky-300">${escapeHtml(user.email || user.displayName)}</b>` : 'سجّل الدخول بحساب Google لمزامنة بياناتك وتطور ناروتو.';
+      document.getElementById('cloud-user-info').innerHTML = li ? `متصل بحسابك: <b class="de-text text-sky-300">${escapeHtml(user.email || user.displayName)}</b>` : 'سجّل الدخول بحساب Google لمزامنة بياناتك أونلاين.';
       if (!li) setCloudStatus('محلي', 'neutral');
     }
     async function loginWithGoogle() { try { setCloudStatus('⏳ دخول...', 'warn'); await signInWithPopup(auth, googleProvider); } catch (e) { setCloudStatus('فشل', 'err'); showToast('تعذر الدخول.'); } }
@@ -1771,7 +1873,7 @@
         if (legacySnap.exists() && Array.isArray(legacySnap.data().episodes)) legacySnap.data().episodes.forEach(ep => { if (ep?.id && !sMap.has(ep.id)) sMap.set(ep.id, ep); });
 
         if (!metaSnap.exists() && !cloudVocab.length && !sMap.size) { if (db.vocab.length || db.shadowing.length) await syncToCloud(false); else setCloudStatus('☁️ متصل', 'ok'); return; }
-        const cm = metaSnap.exists() ? metaSnap.data() : {}, cs = cm.stats || { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'ناروتو', xp: 0 } };
+        const cm = metaSnap.exists() ? metaSnap.data() : {}, cs = cm.stats || { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'Core', xp: 0 } };
         const mMap = new Map(); let dirty = false;
         cloudVocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; mMap.set(normalizeLemma(v.lemma), v); });
         db.vocab.forEach(lv => {
@@ -1791,7 +1893,7 @@
             lastStudyDate: [cs.lastStudyDate, db.stats.lastStudyDate].filter(Boolean).sort().pop() || null,
             totalSeconds: Math.max(cs.totalSeconds || 0, db.stats.totalSeconds || 0),
             dailyLogs: logs,
-            pet: { name: 'ناروتو', xp: Math.max(cs.pet?.xp || 0, db.stats.pet?.xp || 0) }
+            pet: { name: 'Core', xp: Math.max(cs.pet?.xp || 0, db.stats.pet?.xp || 0) }
           }
         };
         saveLocalOnly(); renderAllUI();
@@ -1819,13 +1921,13 @@
     function getYesterdayKey() { const d = new Date(); d.setDate(d.getDate() - 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 
     function loadLocalDB() {
-      const fb = { vocab: [], podcasts: [], shadowing: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'ناروتو', xp: 0 } } };
+      const fb = { vocab: [], podcasts: [], shadowing: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'Core', xp: 0 } } };
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
           p.vocab = p.vocab || []; p.podcasts = p.podcasts || []; p.shadowing = p.shadowing || [];
-          p.stats = p.stats || fb.stats; p.stats.dailyLogs = p.stats.dailyLogs || {}; p.stats.pet = p.stats.pet || { name: 'ناروتو', xp: 0 };
+          p.stats = p.stats || fb.stats; p.stats.dailyLogs = p.stats.dailyLogs || {}; p.stats.pet = p.stats.pet || { name: 'Core', xp: 0 };
           p.vocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; });
           return p;
         }
@@ -1833,7 +1935,12 @@
       return fb;
     }
     function saveLocalOnly() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
-    function renderAllUI() { updateStats(); populateCategories(); renderTypePills(); renderBank(); renderPodcastHistory(); updateReviewPreview(); renderActivityStrip(); renderShadowUI(); renderNarutoUI(); renderSmartAnalytics(); updateGeminiKeyUI(); }
+    function renderAllUI() {
+      updateStats(); populateCategories(); renderTypePills(); renderPodcastHistory(); updateReviewPreview(); renderActivityStrip(); renderCoreUI(); updateGeminiKeyUI();
+      if (currentTab === 'bank') renderBank();
+      if (currentTab === 'shadow') renderShadowUI();
+      if (currentTab === 'coach') renderSmartAnalytics();
+    }
     function saveDB(cloud = true) { saveLocalOnly(); renderAllUI(); if (cloud) scheduleCloudSync(); }
     function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); clearTimeout(toastTimeout); toastTimeout = setTimeout(() => el.classList.add('hidden'), 3000); }
 
@@ -1852,15 +1959,16 @@
     async function switchTab(tab) {
       if (currentTab !== tab) playWhoosh();
       currentTab = tab;
-      if (tab !== 'review' && sessionActive) stopTimer(); else if (tab === 'review' && sessionActive) startTimer();
+      if (tab !== 'review') { stopHandsFree(); stopBlitz(); if (sessionActive) stopTimer(); } else if (sessionActive) startTimer();
       if (tab !== 'shadow') stopShadowPlayback();
-      else if (db.shadowing.length && !currentAudioUrl) { const ep = getActiveEpisode(); if (ep) await loadEpisodeAudio(ep.id); }
-      if (tab === 'coach') { renderNarutoUI(); renderSmartAnalytics(); }
+      else { renderShadowUI(); if (db.shadowing.length && !currentAudioUrl) { const ep = getActiveEpisode(); if (ep) await loadEpisodeAudio(ep.id); } }
+      if (tab === 'bank') renderBank();
+      if (tab === 'coach') { renderCoreUI(); renderSmartAnalytics(); if (!labSentenceTargets.length && db.vocab.length) pickLabWords(3, 'sentence'); }
 
       ['review', 'shadow', 'bank', 'coach', 'import', 'backup'].forEach(t => {
         const v = document.getElementById(`view-${t}`); if (v) v.classList.toggle('hidden', t !== tab);
         const b = document.getElementById(`tab-${t}`);
-        if (b) b.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-sky-400 scale-105 transition' : 'flex flex-col items-center py-1 rounded-xl text-slate-500 hover:text-slate-300 transition';
+        if (b) b.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-sky-400 scale-105 transition' : 'flex flex-col items-center py-1 rounded-xl text-slate-500 transition';
       });
     }
 
@@ -1902,7 +2010,7 @@
 
     function startReviewSession() {
       const c = getMatchingReviewCards(); if (!c.length) { showToast('لا توجد بطاقات! فعّل «تدريب حر».'); return; }
-      playWhoosh(); reviewQueue = [...c]; sessionActive = true; sessionSeconds = 0;
+      playWhoosh(); reviewQueue = [...c]; sessionActive = true; sessionSeconds = 0; comboCount = 0;
       document.getElementById('review-setup').classList.add('hidden');
       document.getElementById('review-done').classList.add('hidden');
       document.getElementById('review-arena').classList.remove('hidden');
@@ -1917,6 +2025,10 @@
       shell.classList.remove('flip-pulse'); void shell.offsetWidth; shell.classList.add('flip-pulse');
 
       document.getElementById('arena-remaining').textContent = reviewQueue.length + 1;
+      const cb = document.getElementById('combo-badge');
+      if (comboCount >= 3) { cb.textContent = `Combo x${Math.min(3, Math.floor(comboCount / 3) + 1)} 🔥`; cb.classList.remove('hidden'); }
+      else cb.classList.add('hidden');
+
       document.getElementById('card-badges').innerHTML = `${levelBadge(currentCard.level)} ${freqBadge(currentCard.frequency)} ${typeBadge(currentCard.type)}`;
       document.getElementById('card-category').textContent = currentCard.category || '';
       document.getElementById('card-front-word').innerHTML = colorizeGermanWord(currentCard.display_form);
@@ -1935,6 +2047,10 @@
       document.getElementById('card-reveal-wrap').classList.add('hidden');
       document.getElementById('card-back').classList.remove('hidden');
       document.getElementById('card-translation').textContent = currentCard.translation_ar;
+      const nb = document.getElementById('card-note-box');
+      if (currentCard.note) { nb.textContent = `💡 ملاحظتك: ${currentCard.note}`; nb.classList.remove('hidden'); }
+      else nb.classList.add('hidden');
+
       document.getElementById('card-examples').innerHTML = (currentCard.examples || []).map((ex, i) => `
         <div class="bg-slate-900/90 p-3 rounded-xl text-xs space-y-1 border border-slate-800">
           <div class="flex items-start justify-between gap-2">
@@ -1947,13 +2063,17 @@
     function rateCard(r) {
       if (!currentCard) return;
       currentCard.srs = computeNextSrs(currentCard.srs, r).nextSrs;
-      if (r === 1) reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard);
-      addNarutoXP({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5, r >= 3 ? 'good' : 'hard');
+      if (r === 1) { reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard); comboCount = 0; playErrorSfx(); }
+      else if (r >= 3) { comboCount++; playSuccessSfx(); }
+      const mult = comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1;
+      addXP(({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5) * mult);
       recordDailyStudy(); saveDB(true); showNextCard();
     }
 
-    // ==================== BANK & RENDERING ====================
-    function selectBankType(k) { activeBankType = k; renderTypePills(); renderBank(); }
+    // ==================== BANK (PAGINATED FOR BLAZING SPEED) ====================
+    function resetBankPagination() { bankLimit = 40; }
+    function loadMoreBankItems() { bankLimit += 40; renderBank(); }
+    function selectBankType(k) { activeBankType = k; resetBankPagination(); renderTypePills(); renderBank(); }
     function renderTypePills() {
       document.getElementById('type-pills').innerHTML = VOCAB_TYPES.map(t => {
         const c = t.key === 'all' ? db.vocab.length : db.vocab.filter(v => v.type === t.key).length;
@@ -1995,21 +2115,23 @@
         html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-emerald-500/15 border-emerald-500/30' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[10px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-emerald-400' : 'text-slate-600'}">${rev}</div></div>`);
       }
       document.getElementById('activity-strip').innerHTML = html.join('');
-      const mins = Math.floor((db.stats.totalSeconds || 0) / 60);
-      document.getElementById('total-time-detail').textContent = `الإجمالي: ${mins} دقيقة`;
+      document.getElementById('total-time-detail').textContent = `الإجمالي: ${Math.floor((db.stats.totalSeconds || 0) / 60)} دقيقة`;
     }
 
     function renderBank() {
       const q = document.getElementById('search-input').value.trim().toLowerCase(), lvl = document.getElementById('filter-level').value, freq = document.getElementById('filter-freq').value, cat = document.getElementById('filter-category').value;
       const filtered = db.vocab.filter(v => (activeBankType === 'all' || v.type === activeBankType) && (lvl === 'all' || v.level === lvl) && (freq === 'all' || v.frequency === freq) && (cat === 'all' || v.category === cat) && (!q || `${v.lemma} ${v.display_form} ${v.translation_ar}`.toLowerCase().includes(q)));
       document.getElementById('filtered-count').textContent = filtered.length;
-      const list = document.getElementById('vocab-list'), empty = document.getElementById('empty-state');
-      if (!filtered.length) { list.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      const list = document.getElementById('vocab-list'), empty = document.getElementById('empty-state'), more = document.getElementById('bank-load-more-wrap');
+      if (!filtered.length) { list.innerHTML = ''; empty.classList.remove('hidden'); more.classList.add('hidden'); return; }
       empty.classList.add('hidden');
-      list.innerHTML = filtered.map(v => {
+      const slice = filtered.slice(0, bankLimit);
+      more.classList.toggle('hidden', filtered.length <= bankLimit);
+
+      list.innerHTML = slice.map(v => {
         const memPct = Math.min(100, (v.srs?.reps || 0) * 25);
         return `
-        <article class="anime-card p-4 rounded-3xl flex flex-col justify-between gap-2.5">
+        <article class="pro-card p-4 rounded-3xl flex flex-col justify-between gap-2.5">
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div class="flex flex-wrap items-center gap-1">${levelBadge(v.level)} ${freqBadge(v.frequency)} ${typeBadge(v.type)}</div>
@@ -2018,18 +2140,23 @@
             <div class="flex items-start justify-between gap-2">
               <h3 dir="ltr" class="text-left text-base font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3>
               <div class="flex gap-1 shrink-0">
-                <button onclick="explainWordById('${v.id}')" class="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs" title="شرح بالذكاء">✨</button>
-                <button onclick="speakWordById('${v.id}')" class="w-8 h-8 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-xs">🔊</button>
+                <button onclick="explainWordById('${v.id}')" class="w-7 h-7 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs" title="شرح">✨</button>
+                <button onclick="wortfamilieById('${v.id}')" class="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs" title="عائلة الكلمة">🌳</button>
+                <button onclick="speakWordById('${v.id}')" class="w-7 h-7 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-xs">🔊</button>
               </div>
             </div>
             <div class="text-amber-300 font-bold text-sm">${escapeHtml(v.translation_ar)}</div>
+            ${v.note ? `<div class="text-[11px] text-amber-200/90 bg-amber-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}
             ${v.examples?.length ? `<div class="bg-slate-900/80 p-2.5 rounded-xl text-xs space-y-1 border border-slate-800/80"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-300 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-sky-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p></div>` : ''}
           </div>
           <div class="space-y-1.5 pt-1">
-            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-400" style="width:${memPct}%"></div></div>
+            <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-400" style="width:${memPct}%"></div></div>
             <div class="flex items-center justify-between text-[10px] text-slate-400">
               <span>قوة الذاكرة: ${memPct}%</span>
-              <button onclick="deleteWord('${v.id}')" class="text-rose-400 font-bold">حذف</button>
+              <div class="flex gap-3">
+                <button onclick="openEditModal('${v.id}')" class="text-sky-400 font-bold">✏️ تعديل</button>
+                <button onclick="deleteWord('${v.id}')" class="text-rose-400 font-bold">حذف</button>
+              </div>
             </div>
           </div>
         </article>`;
@@ -2044,7 +2171,7 @@
     function deleteWord(id) { if (!confirm('حذف المفردة؟')) return; db.vocab = db.vocab.filter(v => v.id !== id); saveDB(true); }
     function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = `german-vocab-${getTodayKey()}.json`; a.click(); }
     function restoreBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { try { const p = JSON.parse(ev.target.result); if (!Array.isArray(p.vocab)) throw 0; db = p; saveDB(true); showToast('تمت الاستعادة! ✅'); } catch (err) { alert('ملف غير صالح'); } }; r.readAsText(f); }
-    function clearAllData() { if (!confirm('مسح جميع البيانات؟')) return; db = { vocab: [], podcasts: [], shadowing: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'ناروتو', xp: 0 } } }; saveDB(true); }
+    function clearAllData() { if (!confirm('مسح جميع البيانات؟')) return; db = { vocab: [], podcasts: [], shadowing: [], stats: { streak: 0, lastStudyDate: null, totalSeconds: 0, dailyLogs: {}, pet: { name: 'Core', xp: 0 } } }; saveDB(true); }
     function loadSampleData() {
       const s = { vocabulary: [
         { lemma: "voraussetzung", display_form: "die Voraussetzung, die Voraussetzungen", type: "Nomen", category: "العمل والاقتصاد", level: "B2", frequency: "high", translation_ar: "شرط أساسي", example_de: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung.", example_ar: "إتقان الألمانية شرط أساسي مهم." },
@@ -2052,15 +2179,17 @@
         { lemma: "ergebnis", display_form: "das Ergebnis, die Ergebnisse", type: "Nomen", category: "التعليم والعلم", level: "B1", frequency: "high", translation_ar: "نتيجة", example_de: "Das Ergebnis der Prüfung war hervorragend.", example_ar: "كانت نتيجة الامتحان رائعة." },
         { lemma: "anfangen", display_form: "an|fangen mit + Dat", type: "Trennbares Verb", category: "الوقت والحركة", level: "A2", frequency: "high", translation_ar: "يبدأ بـ", example_de: "Wir fangen sofort mit dem Training an.", example_ar: "سنبدأ بالتدريب فوراً." }
       ], shadowing: [] };
-      document.getElementById('podcast-title').value = 'عينة نينجا ألمانية';
+      document.getElementById('podcast-title').value = 'عينة ألمانية B2';
       document.getElementById('json-paste-area').value = JSON.stringify(s, null, 2);
       processUnifiedImport(true);
     }
 
     Object.assign(window, {
-      loginWithGoogle, logoutFromGoogle, forceCloudSync, switchTab, toggleSfx,
-      saveGeminiKey, explainCurrentCardAI, explainWordById, runGeminiFluencyReport, closeAiModal,
-      triggerMainRasengan, triggerQuickRasengan, startLeechesSession,
+      loginWithGoogle, logoutFromGoogle, forceCloudSync, switchTab, toggleSfx, setAppTheme, pulseCore,
+      saveGeminiKey, explainCurrentCardAI, wortfamilieCurrentCardAI, explainWordById, wortfamilieById, runGeminiFluencyReport, closeAiModal,
+      openAiLabTool, pickLabWords, pickGoetheTopic, evaluateLabSentence, evaluateGoetheText, generateAiStory, speakGeneratedStory,
+      lookupShadowWord, quickAddShadowWord, setReviewMode, toggleHandsFree, startBlitz, answerBlitz, stopBlitz,
+      openEditModal, closeEditModal, saveWordEdit, resetBankPagination, loadMoreBankItems,
       updateReviewPreview, startReviewSession, endReviewSession,
       speakCurrentWord, showCardHint, speakCurrentExample, revealAnswer, rateCard,
       selectShadowEpisode, deleteShadowEpisode, reattachEpisodeAudio,
@@ -2079,9 +2208,7 @@
 
   <script>
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
     }
   </script>
 </body>
