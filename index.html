@@ -148,7 +148,7 @@
 
   <main class="max-w-3xl mx-auto px-3 pt-3.5 space-y-4">
 
-    <!-- ==================== TAB 1: REVIEW (SRS + MCQ + HANDS-FREE + BLITZ) ==================== -->
+    <!-- ==================== TAB 1: REVIEW (TOP RATINGS + OCCURRENCES + SIMILAR WORDS) ==================== -->
     <section id="view-review" class="space-y-4 view-enter">
       <div class="grid grid-cols-3 gap-2">
         <div class="sys-card p-3 rounded-2xl text-center">
@@ -184,6 +184,7 @@
 
         <select id="rev-sort" onchange="updateReviewPreview()" class="px-3 py-2.5 rounded-xl border text-xs w-full font-bold">
           <option value="easy_first" selected>📈 الأسهل فالأصعب (A1 ← C2 + الأكثر شيوعاً أولاً)</option>
+          <option value="most_repeated">🔁 الأكثر تكراراً في البودكاستات أولاً</option>
           <option value="hard_first">🔥 الأصعب أولاً (التركيز على الكلمات الصعبة)</option>
           <option value="random">🔀 ترتيب عشوائي</option>
         </select>
@@ -214,7 +215,7 @@
         </label>
 
         <button onclick="startReviewSession()" class="w-full py-3.5 bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-black text-sm rounded-2xl shadow-lg shadow-cyan-500/20">
-          ⚡ ابدأ الجلسة (كل 5 كلمات = مهمة اختبار جديدة)
+          ⚡ ابدأ الجلسة الآن
         </button>
       </div>
 
@@ -229,20 +230,20 @@
         </div>
 
         <div class="sys-frame">
-          <div class="sys-frame-inner p-5 sm:p-7 space-y-4">
+          <div class="sys-frame-inner p-4 sm:p-6 space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div id="card-badges" class="flex flex-wrap items-center gap-1.5"></div>
               <span id="card-category" class="text-xs text-slate-400 font-semibold"></span>
             </div>
 
-            <div class="py-4 text-center space-y-3">
+            <div class="py-2.5 text-center space-y-2.5">
               <div class="flex items-center justify-center gap-2.5">
                 <h3 id="card-front-word" dir="ltr" class="text-2xl sm:text-3xl font-black text-white de-text break-words leading-snug"></h3>
-                <button onclick="speakCurrentWord()" class="w-11 h-11 shrink-0 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-lg">🔊</button>
+                <button onclick="speakCurrentWord()" class="w-10 h-10 shrink-0 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-base">🔊</button>
               </div>
               <div id="card-hint-wrapper" class="hidden">
-                <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-cyan-300 font-bold bg-cyan-500/10 border border-cyan-400/25 px-3.5 py-1.5 rounded-full">إظهار جملة البودكاست كتلميح</button>
-                <div id="card-hint-box" class="hidden bg-slate-900/90 p-3 rounded-xl border border-cyan-500/25 mt-2 flex items-center justify-between gap-2">
+                <button id="card-hint-btn" onclick="showCardHint()" class="text-xs text-cyan-300 font-bold bg-cyan-500/10 border border-cyan-400/25 px-3 py-1 rounded-full">إظهار جملة كتلميح</button>
+                <div id="card-hint-box" class="hidden bg-slate-900/90 p-2.5 rounded-xl border border-cyan-500/25 mt-2 flex items-center justify-between gap-2">
                   <p id="card-hint-text" dir="ltr" class="text-left text-sm text-slate-200 de-text leading-relaxed flex-1"></p>
                   <button onclick="speakCurrentExample(0)" class="shrink-0 text-cyan-400 text-base px-2 py-1">🔊</button>
                 </div>
@@ -251,51 +252,57 @@
 
             <div id="card-reveal-wrap" class="space-y-2">
               <button onclick="revealAnswer()" class="w-full py-3.5 bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-black text-sm rounded-2xl">إظهار الإجابة والترجمة</button>
-              <button onclick="markCardTooEasy()" class="w-full py-2 bg-slate-900/90 hover:bg-emerald-500/15 border border-slate-700 text-emerald-300 font-bold text-xs rounded-xl">🚫 سهلة جداً — لا تعرضها مجدداً (متقنة نهائياً)</button>
+              <button onclick="markCardTooEasy()" class="w-full py-2 bg-slate-900/90 hover:bg-emerald-500/15 border border-slate-700 text-emerald-300 font-bold text-xs rounded-xl">🚫 سهلة جداً — لا تعرضها مجدداً</button>
             </div>
 
-            <div id="card-mcq-wrap" class="hidden space-y-2.5">
+            <div id="card-mcq-wrap" class="hidden space-y-2">
               <div class="text-xs text-center text-slate-400 font-bold">اختر المعنى الصحيح:</div>
               <div id="card-mcq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
 
-            <div id="card-back" class="hidden space-y-4 border-t border-cyan-500/20 pt-4">
-              <div class="text-center space-y-2">
+            <!-- CARD BACK: RATING BUTTONS AT THE VERY TOP (ZERO SCROLLING!) -->
+            <div id="card-back" class="hidden space-y-3.5 border-t border-cyan-500/20 pt-3.5">
+              <div class="text-center space-y-1.5">
                 <div id="card-mcq-feedback" class="hidden text-xs font-black px-3 py-1.5 rounded-xl"></div>
-                <div class="text-xs text-slate-400 font-semibold">المعنى بالعربية</div>
                 <div id="card-translation" class="text-2xl font-black text-amber-300"></div>
-                <div id="card-note-box" class="hidden text-xs bg-amber-500/10 border border-amber-400/30 text-amber-200 px-3 py-2 rounded-xl"></div>
-                <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <button onclick="explainCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-xs font-bold">✨ اشرحلي بالذكاء</button>
-                  <button onclick="wortfamilieCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold">🌳 عائلة الكلمة</button>
-                </div>
+                <div id="card-note-box" class="hidden text-xs bg-amber-500/10 border border-amber-400/30 text-amber-200 px-3 py-1.5 rounded-xl"></div>
               </div>
 
-              <div id="card-examples" class="space-y-2"></div>
-
-              <!-- Self-Rating Buttons -->
-              <div id="card-self-ratings" class="space-y-2 pt-1">
+              <!-- TOP SELF-RATING BUTTONS -->
+              <div id="card-self-ratings" class="space-y-2">
                 <div class="grid grid-cols-4 gap-1.5">
-                  <button onclick="rateCard(1)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300"><span class="text-xs font-extrabold">مرة أخرى</span><span id="lbl-rate-1" class="text-[11px] opacity-80 mt-0.5">10 د</span></button>
-                  <button onclick="rateCard(2)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300"><span class="text-xs font-extrabold">صعب</span><span id="lbl-rate-2" class="text-[11px] opacity-80 mt-0.5">1 ي</span></button>
-                  <button onclick="rateCard(3)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300"><span class="text-xs font-extrabold">جيد</span><span id="lbl-rate-3" class="text-[11px] opacity-80 mt-0.5">4 ي</span></button>
-                  <button onclick="rateCard(4)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300"><span class="text-xs font-extrabold">سهل</span><span id="lbl-rate-4" class="text-[11px] opacity-80 mt-0.5">6 ي</span></button>
+                  <button onclick="rateCard(1)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-rose-500/15 border border-rose-500/35 text-rose-300"><span class="text-xs font-extrabold">مرة أخرى</span><span id="lbl-rate-1" class="text-[11px] opacity-80 mt-0.5">10 د</span></button>
+                  <button onclick="rateCard(2)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300"><span class="text-xs font-extrabold">صعب</span><span id="lbl-rate-2" class="text-[11px] opacity-80 mt-0.5">1 ي</span></button>
+                  <button onclick="rateCard(3)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300"><span class="text-xs font-extrabold">وسط</span><span id="lbl-rate-3" class="text-[11px] opacity-80 mt-0.5">4 ي</span></button>
+                  <button onclick="rateCard(4)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300"><span class="text-xs font-extrabold">سهل</span><span id="lbl-rate-4" class="text-[11px] opacity-80 mt-0.5">6 ي</span></button>
                 </div>
                 <button onclick="markCardTooEasy()" class="w-full py-2 bg-slate-900/90 hover:bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-xs rounded-xl">🚫 سهلة جداً — لا تعرضها مجدداً (متقنة نهائياً)</button>
               </div>
 
-              <!-- MCQ Difficulty Rating & Next Buttons -->
-              <div id="card-mcq-next-wrap" class="hidden space-y-2 pt-1">
-                <div class="text-xs text-center text-slate-400 font-semibold">كيف كانت هذه الكلمة لك؟</div>
+              <!-- TOP MCQ DIFFICULTY RATING BUTTONS -->
+              <div id="card-mcq-next-wrap" class="hidden space-y-2">
                 <div class="grid grid-cols-3 gap-1.5">
                   <button onclick="rateCard(2)" class="py-2.5 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-extrabold text-xs">🟠 صعبة</button>
                   <button onclick="rateCard(3)" class="py-2.5 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs">🟢 وسط</button>
                   <button onclick="rateCard(4)" class="py-2.5 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 font-extrabold text-xs">🔵 سهلة</button>
                 </div>
-                <button onclick="markCardTooEasy()" class="w-full py-2.5 bg-slate-900/90 hover:bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs rounded-xl">
-                  🚫 سهلة جداً — لا تعرضها مجدداً (متقنة نهائياً)
-                </button>
+                <button onclick="markCardTooEasy()" class="w-full py-2 bg-slate-900/90 hover:bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-extrabold text-xs rounded-xl">🚫 سهلة جداً — لا تعرضها مجدداً</button>
               </div>
+
+              <!-- AI TOOLS & SIMILAR WORDS (BELOW RATINGS) -->
+              <div class="flex flex-wrap items-center justify-center gap-1.5 pt-1 border-t border-slate-800/80">
+                <button onclick="explainCurrentCardAI()" class="px-3 py-1.5 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-xs font-bold">✨ اشرحلي</button>
+                <button onclick="wortfamilieCurrentCardAI()" class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold">🌳 عائلة الكلمة</button>
+                <button onclick="generateSimilarWordsForCurrent()" id="btn-gen-similar" class="px-3 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-xs font-bold">⚖️ المتشابهات</button>
+              </div>
+
+              <!-- SIMILAR / CONFUSABLE WORDS BOX -->
+              <div id="card-similar-box" class="hidden bg-amber-500/10 border border-amber-400/30 p-3 rounded-2xl space-y-1">
+                <div class="text-xs font-black text-amber-300">⚖️ مفردات وأفعال متشابهة (لمحة سريعة):</div>
+                <div id="card-similar-text" class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+              </div>
+
+              <div id="card-examples" class="space-y-2"></div>
             </div>
           </div>
         </div>
@@ -349,9 +356,7 @@
       </div>
 
       <div class="sys-card p-4 rounded-3xl">
-        <div class="flex items-center justify-between mb-3">
-          <h3 class="text-xs font-bold text-cyan-300">نشاط آخر 7 أيام</h3>
-        </div>
+        <div class="flex items-center justify-between mb-3"><h3 class="text-xs font-bold text-cyan-300">نشاط آخر 7 أيام</h3></div>
         <div id="activity-strip" class="grid grid-cols-7 gap-1.5 text-center"></div>
       </div>
     </section>
@@ -372,18 +377,9 @@
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="bg-slate-900/90 border border-rose-500/30 p-2.5 rounded-2xl">
-            <div class="text-[11px] text-rose-300 font-bold">تراكمات واجبة</div>
-            <div id="q-stat-pending" class="text-lg font-black text-rose-400">0</div>
-          </div>
-          <div class="bg-slate-900/90 border border-violet-500/30 p-2.5 rounded-2xl">
-            <div class="text-[11px] text-violet-300 font-bold">قيد التصحيح</div>
-            <div id="q-stat-grading" class="text-lg font-black text-violet-300">0</div>
-          </div>
-          <div class="bg-slate-900/90 border border-emerald-500/30 p-2.5 rounded-2xl">
-            <div class="text-[11px] text-emerald-300 font-bold">اختبارات مكتملة</div>
-            <div id="q-stat-done" class="text-lg font-black text-emerald-400">0</div>
-          </div>
+          <div class="bg-slate-900/90 border border-rose-500/30 p-2.5 rounded-2xl"><div class="text-[11px] text-rose-300 font-bold">تراكمات واجبة</div><div id="q-stat-pending" class="text-lg font-black text-rose-400">0</div></div>
+          <div class="bg-slate-900/90 border border-violet-500/30 p-2.5 rounded-2xl"><div class="text-[11px] text-violet-300 font-bold">قيد التصحيح</div><div id="q-stat-grading" class="text-lg font-black text-violet-300">0</div></div>
+          <div class="bg-slate-900/90 border border-emerald-500/30 p-2.5 rounded-2xl"><div class="text-[11px] text-emerald-300 font-bold">اختبارات مكتملة</div><div id="q-stat-done" class="text-lg font-black text-emerald-400">0</div></div>
         </div>
 
         <button onclick="generateQuestsBatch(true)" id="btn-gen-quests" class="w-full py-2.5 bg-slate-900 hover:bg-slate-800 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs rounded-2xl">
@@ -391,7 +387,6 @@
         </button>
       </div>
 
-      <!-- ACTIVE QUEST RUNNER -->
       <div id="quest-runner-card" class="hidden sys-frame">
         <div class="sys-frame-inner p-5 space-y-4">
           <div class="flex items-center justify-between gap-2 border-b border-cyan-500/20 pb-2.5">
@@ -399,41 +394,29 @@
               <span id="qr-register-badge" class="px-2.5 py-0.5 rounded-md text-xs font-black bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">فصحى B2</span>
               <span id="qr-type-badge" class="text-xs text-slate-400 font-bold">مهمة تطبيق</span>
             </div>
-            <div class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black text-xs de-text">
-              ⏱ <span id="qr-timer">03:00</span>
-            </div>
+            <div class="px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-300 font-black text-xs de-text">⏱ <span id="qr-timer">03:00</span></div>
           </div>
-
           <div class="space-y-2">
             <div id="qr-instruction" class="text-sm font-bold text-white leading-relaxed"></div>
             <div id="qr-target-words" class="flex flex-wrap gap-1.5 pt-1"></div>
           </div>
-
           <div class="space-y-2">
             <div class="flex items-center justify-between">
-              <label class="text-xs font-bold text-cyan-300">إجابتك بالألمانية (اكتب أو تحدث بالمايك):</label>
+              <label class="text-xs font-bold text-cyan-300">إجابتك بالألمانية (اكتب أو تحدث):</label>
               <button type="button" id="btn-voice-input" onclick="toggleVoiceInput()" class="px-3 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-xs font-extrabold transition">🎙️ تحدث بالألمانية</button>
             </div>
-            <textarea id="qr-answer-input" rows="4" dir="ltr" placeholder="Schreib hier deine Antwort oder drücke das Mikrofon und sprich auf Deutsch..." class="w-full p-3 rounded-2xl border text-sm de-text"></textarea>
+            <textarea id="qr-answer-input" rows="4" dir="ltr" placeholder="Schreib hier deine Antwort oder sprich auf Deutsch..." class="w-full p-3 rounded-2xl border text-sm de-text"></textarea>
           </div>
-
           <div class="flex gap-2">
-            <button onclick="submitActiveQuest()" class="flex-1 py-3 bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-black text-sm rounded-2xl">🚀 إرسال للتصحيح بالخلفية والانتقال للتالي</button>
+            <button onclick="submitActiveQuest()" class="flex-1 py-3 bg-gradient-to-r from-cyan-500 to-violet-600 text-white font-black text-sm rounded-2xl">🚀 إرسال للتصحيح بالخلفية</button>
             <button onclick="cancelActiveQuest()" class="px-4 py-3 bg-slate-800 text-slate-300 font-bold text-xs rounded-2xl">إلغاء</button>
           </div>
         </div>
       </div>
 
+      <div class="space-y-2"><h3 class="text-xs font-extrabold text-cyan-300 px-1">⚔️ المهام الجاهزة للحل:</h3><div id="pending-quests-list" class="space-y-2"></div></div>
       <div class="space-y-2">
-        <h3 class="text-xs font-extrabold text-cyan-300 px-1">⚔️ المهام الجاهزة للحل:</h3>
-        <div id="pending-quests-list" class="space-y-2"></div>
-      </div>
-
-      <div class="space-y-2">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-xs font-extrabold text-emerald-300">📜 سجل التصحيحات والتقييمات:</h3>
-          <button onclick="clearGradedLog()" class="text-[11px] text-slate-500 hover:text-rose-400">مسح السجل</button>
-        </div>
+        <div class="flex items-center justify-between px-1"><h3 class="text-xs font-extrabold text-emerald-300">📜 سجل التصحيحات:</h3><button onclick="clearGradedLog()" class="text-[11px] text-slate-500 hover:text-rose-400">مسح السجل</button></div>
         <div id="graded-quests-list" class="space-y-2.5"></div>
       </div>
     </section>
@@ -457,13 +440,8 @@
           <button onclick="addManualSentence()" class="px-3.5 py-2 bg-cyan-500 text-slate-950 font-black text-xs rounded-xl shrink-0">+ حفظ</button>
         </div>
       </div>
-
       <div id="saved-sentences-list" class="space-y-2.5"></div>
-      <div id="sentences-empty" class="hidden sys-card rounded-3xl border-dashed p-10 text-center space-y-2">
-        <div class="text-3xl">💬</div>
-        <p class="text-slate-300 font-bold text-sm">لا توجد جمل محفوظة بعد</p>
-        <p class="text-xs text-slate-400">اضغط زر «📌 حفظ كجملة» على أي مثال أثناء المراجعة أو في البنك.</p>
-      </div>
+      <div id="sentences-empty" class="hidden sys-card rounded-3xl border-dashed p-10 text-center space-y-2"><div class="text-3xl">💬</div><p class="text-slate-300 font-bold text-sm">لا توجد جمل محفوظة بعد</p></div>
     </section>
 
     <!-- ==================== TAB 4: VOCABULARY BANK ==================== -->
@@ -501,7 +479,7 @@
       <div id="empty-state" class="hidden sys-card rounded-3xl border-dashed p-10 text-center"><p class="text-slate-300 font-semibold text-sm">لا توجد مفردات مطابقة حالياً</p></div>
     </section>
 
-    <!-- ==================== TAB 5: SOLO LEVELING STATUS WINDOW + REAL CEFR ==================== -->
+    <!-- ==================== TAB 5: SOLO LEVELING STATUS WINDOW ==================== -->
     <section id="view-system" class="hidden space-y-4 view-enter">
       <div class="sys-frame">
         <div class="sys-frame-inner p-5 space-y-4 bg-gradient-to-b from-[#071329] to-[#030712]">
@@ -515,17 +493,10 @@
               <div class="text-[11px] text-slate-400 de-text"><span id="sys-xp">0</span> / <span id="sys-next-xp">100</span> XP</div>
             </div>
           </div>
-
           <div class="space-y-1">
-            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-cyan-500/30" dir="ltr">
-              <div id="sys-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 transition-all duration-500" style="width: 5%"></div>
-            </div>
-            <div class="flex justify-between text-[11px] text-slate-400">
-              <span id="sys-next-rank">الرتبة القادمة: D-Rank عند Lv.3</span>
-              <span class="de-text text-cyan-300 font-bold" id="sys-cefr-lbl">CEFR: A1</span>
-            </div>
+            <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-cyan-500/30" dir="ltr"><div id="sys-xp-bar" class="h-full bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500 transition-all duration-500" style="width: 5%"></div></div>
+            <div class="flex justify-between text-[11px] text-slate-400"><span id="sys-next-rank">الرتبة القادمة: D-Rank عند Lv.3</span><span class="de-text text-cyan-300 font-bold" id="sys-cefr-lbl">CEFR: A1</span></div>
           </div>
-
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center pt-1">
             <div class="bg-slate-950/80 border border-cyan-500/25 p-2.5 rounded-xl"><div class="text-[10px] text-cyan-400 font-black sys-font">INT</div><div class="text-[11px] text-slate-400">المفردات</div><div id="stat-rpg-int" class="text-lg font-black text-white mt-0.5 de-text">10</div></div>
             <div class="bg-slate-950/80 border border-violet-500/25 p-2.5 rounded-xl"><div class="text-[10px] text-violet-400 font-black sys-font">AGI</div><div class="text-[11px] text-slate-400">القواعد</div><div id="stat-rpg-agi" class="text-lg font-black text-white mt-0.5 de-text">10</div></div>
@@ -536,22 +507,14 @@
         </div>
       </div>
 
-      <!-- GRAMMAR WEAKNESS RADAR -->
       <div class="sys-card p-4 sm:p-5 rounded-3xl space-y-3 border-rose-500/35">
-        <div>
-          <h3 class="text-base font-black text-rose-300">⚠️ رادار نقاط الضعف والقواعد</h3>
-          <p class="text-xs text-slate-400 mt-0.5">يرصد Gemini تلقائياً القواعد التي تخطئ فيها أثناء الاختبارات ويضع لك شرحها هنا.</p>
-        </div>
+        <div><h3 class="text-base font-black text-rose-300">⚠️ رادار نقاط الضعف والقواعد</h3><p class="text-xs text-slate-400 mt-0.5">يرصد Gemini تلقائياً القواعد التي تخطئ فيها أثناء الاختبارات ويضع لك شرحها هنا.</p></div>
         <div id="weakness-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- REAL CEFR FLUENCY BAR -->
       <div class="sys-card p-5 rounded-3xl space-y-3">
         <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-sm font-black text-cyan-300">📊 مستوى المفردات الحقيقي (معيار غوته)</h3>
-            <p id="cefr-real-desc" class="text-xs text-slate-400 mt-0.5">A1: 500 • A2: 1000 • B1: 2000 • B2: 4000 • C1: 7000</p>
-          </div>
+          <div><h3 class="text-sm font-black text-cyan-300">📊 مستوى المفردات الحقيقي (معيار غوته)</h3><p id="cefr-real-desc" class="text-xs text-slate-400 mt-0.5">A1: 500 • A2: 1000 • B1: 2000 • B2: 4000 • C1: 7000</p></div>
           <span id="ai-fluency-score" class="text-lg font-black text-amber-300 de-text">0%</span>
         </div>
         <div class="space-y-1.5" dir="ltr">
@@ -566,14 +529,11 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 6 (SUB): IMPORT JSON ==================== -->
+    <!-- ==================== TAB 6: IMPORT JSON ==================== -->
     <section id="view-import" class="hidden space-y-4 view-enter">
       <div class="sys-card p-5 rounded-3xl space-y-4">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-extrabold text-cyan-300">⚡ استيراد مفردات بودكاست (JSON)</h2>
-          <button onclick="switchTab('bank')" class="text-xs text-slate-400 font-bold">← عودة للبنك</button>
-        </div>
-        <input id="podcast-title" type="text" placeholder="اسم البودكاست / الحلقة" class="w-full px-3 py-2.5 rounded-xl border text-sm" />
+        <div class="flex items-center justify-between"><h2 class="text-base font-extrabold text-cyan-300">⚡ استيراد مفردات (JSON)</h2><button onclick="switchTab('bank')" class="text-xs text-slate-400 font-bold">← عودة للبنك</button></div>
+        <input id="podcast-title" type="text" placeholder="اسم البودكاست / ملف غوته" class="w-full px-3 py-2.5 rounded-xl border text-sm" />
         <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)" class="w-full text-xs text-slate-400 file:ml-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-cyan-500/20 file:text-cyan-300" />
         <textarea id="json-paste-area" rows="6" dir="ltr" placeholder='{ "vocabulary": [ ... ] }' class="w-full p-3 rounded-xl border text-xs font-mono"></textarea>
         <div class="flex gap-2">
@@ -585,28 +545,19 @@
       <div class="sys-card p-4 rounded-3xl"><h3 class="text-sm font-bold text-white mb-3">سجل الاستيراد (الإجمالي / الجديد / المكرر)</h3><div id="podcast-history" class="space-y-2 text-xs text-slate-300"></div></div>
     </section>
 
-    <!-- ==================== TAB 7 (SETTINGS): GEMINI API + CLOUD ==================== -->
+    <!-- ==================== TAB 7: SETTINGS ==================== -->
     <section id="view-backup" class="hidden space-y-4 view-enter">
       <div class="sys-frame">
         <div class="sys-frame-inner p-5 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-black text-cyan-300">✨ مفتاح Gemini AI API</h2>
-            <span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير مفعّل</span>
-          </div>
-          <div class="flex gap-2">
-            <input id="gemini-api-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-mono" />
-            <button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-cyan-500 text-slate-950 font-black text-xs rounded-xl">حفظ</button>
-          </div>
+          <div class="flex items-center justify-between"><h2 class="text-base font-black text-cyan-300">✨ مفتاح Gemini AI API</h2><span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير مفعّل</span></div>
+          <div class="flex gap-2"><input id="gemini-api-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-mono" /><button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-cyan-500 text-slate-950 font-black text-xs rounded-xl">حفظ</button></div>
           <button onclick="testGeminiConnection()" id="btn-test-gemini" class="w-full py-2.5 bg-slate-900 border border-cyan-500/40 text-cyan-300 font-extrabold text-xs rounded-xl">🔍 فحص وتشخيص الاتصال تلقائياً</button>
           <div id="gemini-diag-box" class="hidden bg-slate-950 border border-slate-700 p-3 rounded-xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         </div>
       </div>
 
       <div class="sys-card p-5 rounded-3xl space-y-3">
-        <div class="flex items-center justify-between">
-          <h2 class="text-base font-bold text-white">☁️ المزامنة السحابية (Firebase)</h2>
-          <span id="cloud-card-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير متصل</span>
-        </div>
+        <div class="flex items-center justify-between"><h2 class="text-base font-bold text-white">☁️ المزامنة السحابية (Firebase)</h2><span id="cloud-card-pill" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير متصل</span></div>
         <p id="cloud-user-info" class="text-xs text-slate-400">سجّل الدخول بحساب Google لمزامنة بياناتك أونلاين.</p>
         <div class="flex flex-wrap gap-2 pt-1">
           <button id="card-btn-login" onclick="loginWithGoogle()" class="px-4 py-2.5 bg-cyan-500 text-slate-950 font-black text-xs rounded-xl">دخول بـ Google</button>
@@ -627,7 +578,6 @@
 
   </main>
 
-  <!-- ==================== SYSTEM BOTTOM NAVIGATION ==================== -->
   <nav class="fixed bottom-0 left-0 right-0 z-40 bg-[#030712]/95 backdrop-blur-xl border-t border-cyan-500/25 px-2 pb-2 pt-1.5">
     <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1">
       <button onclick="switchTab('review')" id="tab-review" class="flex flex-col items-center py-1 rounded-xl text-cyan-400 transition"><span class="text-lg leading-none">🧠</span><span class="text-[10px] font-extrabold mt-1">مراجعة (<span id="nav-due">0</span>)</span></button>
@@ -655,14 +605,15 @@
   <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="sys-card w-full max-w-md rounded-3xl p-5 space-y-3">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h3 class="text-base font-black text-cyan-300">✏️ تعديل البطاقة والملاحظة</h3>
+        <h3 class="text-base font-black text-cyan-300">✏️ تعديل البطاقة والملاحظات</h3>
         <button onclick="closeEditModal()" class="text-slate-400 font-bold px-2">✕</button>
       </div>
       <input type="hidden" id="edit-word-id" />
       <div class="space-y-2.5 text-sm">
         <div><label class="block text-xs text-slate-400 mb-1">الكلمة الألمانية</label><input id="edit-display" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border de-text" /></div>
         <div><label class="block text-xs text-slate-400 mb-1">المعنى بالعربية</label><input id="edit-ar" type="text" class="w-full px-3 py-2 rounded-xl border" /></div>
-        <div><label class="block text-xs text-slate-400 mb-1">ملاحظة ذاكرة</label><textarea id="edit-note" rows="2" class="w-full p-2.5 rounded-xl border"></textarea></div>
+        <div><label class="block text-xs text-slate-400 mb-1">⚖️ الكلمات المتشابهة (تظهر تحت الشرح)</label><textarea id="edit-similar" rows="2" placeholder="مثال: kennen (يعرف شخصاً) ≠ wissen (يعرف معلومة)" class="w-full p-2.5 rounded-xl border text-xs"></textarea></div>
+        <div><label class="block text-xs text-slate-400 mb-1">💡 ملاحظة ذاكرة شخصية</label><textarea id="edit-note" rows="2" class="w-full p-2.5 rounded-xl border text-xs"></textarea></div>
       </div>
       <div class="flex gap-2 pt-1">
         <button onclick="saveWordEdit()" class="flex-1 py-2.5 bg-cyan-500 text-slate-950 font-black text-sm rounded-xl">حفظ</button>
@@ -700,17 +651,12 @@
 
     let currentUser = null, syncTimer = null, isSyncing = false, lastCloudChunkCount = 0;
 
-    // ==================== SFX ENGINE ====================
+    // ==================== SFX ====================
     let sfxEnabled = localStorage.getItem('de_vocab_sfx') !== 'off', audioCtx = null;
     function getAudioCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
     function playTone(f1, f2, dur = 0.12, type = 'sine', vol = 0.06) {
       if (!sfxEnabled) return;
-      try {
-        const ctx = getAudioCtx(), osc = ctx.createOscillator(), g = ctx.createGain();
-        osc.type = type; osc.frequency.setValueAtTime(f1, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur);
-        g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur + 0.02);
-        osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + dur + 0.03);
-      } catch (e) {}
+      try { const ctx = getAudioCtx(), osc = ctx.createOscillator(), g = ctx.createGain(); osc.type = type; osc.frequency.setValueAtTime(f1, ctx.currentTime); osc.frequency.exponentialRampToValueAtTime(f2, ctx.currentTime + dur); g.gain.setValueAtTime(vol, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur + 0.02); osc.connect(g); g.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + dur + 0.03); } catch (e) {}
     }
     function playWhoosh() { playTone(280, 620, 0.09, 'sine', 0.05); }
     function playSuccessSfx() { playTone(520, 980, 0.16, 'triangle', 0.07); }
@@ -724,16 +670,9 @@
       const key = getGeminiKey(), savedEp = localStorage.getItem(GEMINI_WORKING_MODEL_STORAGE) || '';
       const b = document.getElementById('gemini-key-badge'), inp = document.getElementById('gemini-api-input');
       if (inp) inp.value = key;
-      if (b) {
-        b.textContent = key ? (savedEp ? `✅ جاهز (${savedEp.split('/').pop()})` : '✅ محفوظ') : 'غير مفعّل';
-        b.className = key ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400';
-      }
+      if (b) { b.textContent = key ? (savedEp ? `✅ جاهز (${savedEp.split('/').pop()})` : '✅ محفوظ') : 'غير مفعّل'; b.className = key ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400'; }
     }
-    function saveGeminiKey() {
-      const val = document.getElementById('gemini-api-input').value.trim();
-      localStorage.setItem(GEMINI_KEY_STORAGE, val); localStorage.removeItem(GEMINI_WORKING_MODEL_STORAGE);
-      updateGeminiKeyUI(); playSuccessSfx(); showToast(val ? '[ SYSTEM ] تم حفظ المفتاح!' : 'تم مسح المفتاح.');
-    }
+    function saveGeminiKey() { const val = document.getElementById('gemini-api-input').value.trim(); localStorage.setItem(GEMINI_KEY_STORAGE, val); localStorage.removeItem(GEMINI_WORKING_MODEL_STORAGE); updateGeminiKeyUI(); playSuccessSfx(); showToast(val ? '[ SYSTEM ] تم حفظ المفتاح!' : 'تم مسح المفتاح.'); }
     async function tryEndpoint(endpoint, key, promptText) {
       const url = `https://generativelanguage.googleapis.com/${endpoint}:generateContent?key=${encodeURIComponent(key)}`;
       const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }) });
@@ -766,15 +705,11 @@
       throw new Error(lastError);
     }
     async function testGeminiConnection() {
-      const box = document.getElementById('gemini-diag-box'), btn = document.getElementById('btn-test-gemini');
-      const val = document.getElementById('gemini-api-input').value.trim();
+      const box = document.getElementById('gemini-diag-box'), btn = document.getElementById('btn-test-gemini'), val = document.getElementById('gemini-api-input').value.trim();
       if (val) { localStorage.setItem(GEMINI_KEY_STORAGE, val); localStorage.removeItem(GEMINI_WORKING_MODEL_STORAGE); }
       box.classList.remove('hidden'); box.textContent = '⏳ جاري الفحص...'; btn.disabled = true;
-      try {
-        const reply = await callGeminiAI('أجب بكلمة واحدة فقط: جاهز');
-        box.textContent = `✅ نجح الاتصال!\nالنموذج: ${localStorage.getItem(GEMINI_WORKING_MODEL_STORAGE)}\nالرد: ${reply}`;
-        playSuccessSfx();
-      } catch (e) { box.textContent = `❌ ${e.message}`; playErrorSfx(); } finally { btn.disabled = false; }
+      try { const reply = await callGeminiAI('أجب بكلمة واحدة فقط: جاهز'); box.textContent = `✅ نجح الاتصال!\nالنموذج: ${localStorage.getItem(GEMINI_WORKING_MODEL_STORAGE)}\nالرد: ${reply}`; playSuccessSfx(); }
+      catch (e) { box.textContent = `❌ ${e.message}`; playErrorSfx(); } finally { btn.disabled = false; }
     }
 
     // ==================== DATABASE & REAL CEFR ====================
@@ -807,8 +742,7 @@
           p.quests.reviewCounter = p.quests.reviewCounter || 0; p.quests.register = p.quests.register || 'mixed';
           p.weaknesses = p.weaknesses || [];
           p.stats = p.stats || fb.stats; p.stats.dailyLogs = p.stats.dailyLogs || {};
-          p.stats.pet = p.stats.pet || { name: 'Hunter', xp: 0 };
-          p.stats.rpg = p.stats.rpg || { int: 10, agi: 10, str: 10, per: 10, vit: 10 };
+          p.stats.pet = p.stats.pet || { name: 'Hunter', xp: 0 }; p.stats.rpg = p.stats.rpg || { int: 10, agi: 10, str: 10, per: 10, vit: 10 };
           p.vocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; });
           return p;
         }
@@ -831,14 +765,11 @@
       if (lvl >= 3) return { code: 'D', title: 'D-RANK HUNTER', next: 'C-Rank عند Lv.6' };
       return { code: 'E', title: 'E-RANK HUNTER', next: 'D-Rank عند Lv.3' };
     }
-
     function getLevelInfo(totalXp) {
       let lvl = 1, rem = Math.max(0, Math.floor(totalXp || 0));
       while (rem >= lvl * 100) { rem -= lvl * 100; lvl++; }
-      const nextXp = lvl * 100, pct = Math.min(100, Math.round((rem / nextXp) * 100));
-      return { lvl, currentXp: rem, nextXp, pct, rank: getHunterRank(lvl) };
+      return { lvl, currentXp: rem, nextXp: lvl * 100, pct: Math.min(100, Math.round((rem / (lvl * 100)) * 100)), rank: getHunterRank(lvl) };
     }
-
     function addXP(amount, statKey = null, statInc = 1) {
       const before = getLevelInfo(db.stats.pet.xp).lvl;
       db.stats.pet.xp = (db.stats.pet.xp || 0) + amount;
@@ -847,8 +778,6 @@
       if (after > before) { playLevelUpSfx(); showToast(`[ LEVEL UP! ] ارتفع مستواك إلى LV.${after}! ⚡`); }
       renderSystemUI();
     }
-
-    // REALISTIC GOETHE CEFR BENCHMARKS (A1:500, A2:1000, B1:2000, B2:4000, C1:7000, C2:10000)
     function computeRealCefr(effectiveMastered) {
       let cefr = 'A1', pct = 0, nextTarget = 500;
       if (effectiveMastered >= 7000) { cefr = 'C2'; pct = 100; nextTarget = 10000; }
@@ -859,147 +788,84 @@
       else { cefr = 'A1'; pct = Math.round((effectiveMastered / 500) * 20); nextTarget = 500; }
       return { cefr, pct: Math.min(100, pct), nextTarget };
     }
-
     function renderSystemUI() {
       const info = getLevelInfo(db.stats.pet?.xp || 0);
-      document.getElementById('hdr-lvl').textContent = info.lvl;
-      document.getElementById('hdr-rank-badge').textContent = info.rank.code;
-      document.getElementById('sys-lvl').textContent = info.lvl;
-      document.getElementById('sys-xp').textContent = info.currentXp;
-      document.getElementById('sys-next-xp').textContent = info.nextXp;
-      document.getElementById('sys-xp-bar').style.width = `${Math.max(5, info.pct)}%`;
-      document.getElementById('sys-rank-title').textContent = info.rank.title;
-      document.getElementById('sys-next-rank').textContent = `الرتبة القادمة: ${info.rank.next}`;
+      document.getElementById('hdr-lvl').textContent = info.lvl; document.getElementById('hdr-rank-badge').textContent = info.rank.code;
+      document.getElementById('sys-lvl').textContent = info.lvl; document.getElementById('sys-xp').textContent = info.currentXp;
+      document.getElementById('sys-next-xp').textContent = info.nextXp; document.getElementById('sys-xp-bar').style.width = `${Math.max(5, info.pct)}%`;
+      document.getElementById('sys-rank-title').textContent = info.rank.title; document.getElementById('sys-next-rank').textContent = `الرتبة القادمة: ${info.rank.next}`;
       const r = db.stats.rpg || { int: 10, agi: 10, str: 10, per: 10, vit: 10 };
-      document.getElementById('stat-rpg-int').textContent = r.int;
-      document.getElementById('stat-rpg-agi').textContent = r.agi;
-      document.getElementById('stat-rpg-str').textContent = r.str;
-      document.getElementById('stat-rpg-per').textContent = r.per;
+      document.getElementById('stat-rpg-int').textContent = r.int; document.getElementById('stat-rpg-agi').textContent = r.agi;
+      document.getElementById('stat-rpg-str').textContent = r.str; document.getElementById('stat-rpg-per').textContent = r.per;
       document.getElementById('stat-rpg-vit').textContent = r.vit + getActiveStreak();
 
       let mastered = 0, learning = 0, leeches = 0;
       db.vocab.forEach(v => {
         if (v.ignored) { mastered++; return; }
         const s = v.srs || { reps: 0, interval: 0, lapses: 0, ease: 2.5 };
-        if (s.reps >= 2 && s.interval >= 4) mastered++;
-        else if (s.reps >= 1) learning++;
+        if (s.reps >= 2 && s.interval >= 4) mastered++; else if (s.reps >= 1) learning++;
         if (s.lapses >= 2 || s.ease <= 1.9) leeches++;
       });
-
-      const effectiveMastered = mastered + Math.floor(learning * 0.25);
-      const real = computeRealCefr(effectiveMastered);
+      const effectiveMastered = mastered + Math.floor(learning * 0.25), real = computeRealCefr(effectiveMastered);
       document.getElementById('hdr-cefr-pill').textContent = real.cefr;
       document.getElementById('sys-cefr-lbl').textContent = `CEFR: ${real.cefr} (${mastered} متقنة)`;
       document.getElementById('ai-fluency-score').textContent = `${real.pct}%`;
       document.getElementById('ai-fluency-bar').style.width = `${Math.max(2, real.pct)}%`;
       document.getElementById('cefr-real-desc').textContent = `رصيدك الحقيقي: ${effectiveMastered} كلمة متقنة (الهدف للمستوى التالي: ${real.nextTarget} كلمة)`;
-      document.getElementById('ai-m-mastered').textContent = mastered;
-      document.getElementById('ai-m-learning').textContent = learning;
-      document.getElementById('ai-m-leeches').textContent = leeches;
+      document.getElementById('ai-m-mastered').textContent = mastered; document.getElementById('ai-m-learning').textContent = learning; document.getElementById('ai-m-leeches').textContent = leeches;
 
       const wl = document.getElementById('weakness-list');
-      if (!db.weaknesses.length) {
-        wl.innerHTML = '<div class="text-xs text-slate-400 bg-slate-900/70 p-3 rounded-2xl">لا توجد نقاط ضعف مرصودة بعد — ابدأ بحل المهام في تبويب ⚔️ المهام ليحلل النظام أخطاءك القواعدية.</div>';
-      } else {
-        wl.innerHTML = db.weaknesses.map((w, idx) => `
-          <div class="bg-rose-500/10 border border-rose-500/35 p-3.5 rounded-2xl space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-black text-rose-300">⚠️ ${escapeHtml(w.topic)} (تكرر ×${w.count || 1})</span>
-              <button onclick="dismissWeakness(${idx})" class="text-[11px] text-slate-400 hover:text-emerald-300 font-bold">✅ فهمتها</button>
-            </div>
-            <p class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(w.explanation)}</p>
-          </div>
-        `).join('');
-      }
+      wl.innerHTML = !db.weaknesses.length
+        ? '<div class="text-xs text-slate-400 bg-slate-900/70 p-3 rounded-2xl">لا توجد نقاط ضعف مرصودة بعد — ابدأ بحل المهام في تبويب ⚔️ المهام ليحلل النظام أخطاءك القواعدية.</div>'
+        : db.weaknesses.map((w, idx) => `<div class="bg-rose-500/10 border border-rose-500/35 p-3.5 rounded-2xl space-y-1.5"><div class="flex items-center justify-between gap-2"><span class="text-xs font-black text-rose-300">⚠️ ${escapeHtml(w.topic)} (تكرر ×${w.count || 1})</span><button onclick="dismissWeakness(${idx})" class="text-[11px] text-slate-400 hover:text-emerald-300 font-bold">✅ فهمتها</button></div><p class="text-xs text-slate-200 leading-relaxed whitespace-pre-wrap">${escapeHtml(w.explanation)}</p></div>`).join('');
     }
+    function dismissWeakness(idx) { db.weaknesses.splice(idx, 1); addXP(15, 'agi', 1); saveDB(true); showToast('[ SYSTEM ] تم إغلاق نقطة الضعف! +1 AGI'); }
 
-    function dismissWeakness(idx) {
-      db.weaknesses.splice(idx, 1); addXP(15, 'agi', 1); saveDB(true); showToast('[ SYSTEM ] تم إغلاق نقطة الضعف! +1 AGI');
-    }
-
-    // ==================== ACTIVE QUESTS (HIGH-FREQ WORDS + REAL PODCAST SENTENCES) ====================
+    // ==================== ACTIVE QUESTS ====================
     function saveQuestRegister() { db.quests.register = document.getElementById('quest-register-select').value; saveDB(true); }
-
     async function generateQuestsBatch(manual = false) {
       if (!getGeminiKey()) { if (manual) { showToast('أضف مفتاح Gemini أولاً من ⚙️.'); switchTab('backup'); } return; }
       if (db.vocab.length < 3) { if (manual) showToast('أضف مفردات أولاً.'); return; }
       const btn = document.getElementById('btn-gen-quests');
       if (btn) { btn.disabled = true; btn.textContent = '⏳ النظام يجهّز اختبارات من الأشيع والجمل الحقيقية...'; }
       try {
-        const reg = db.quests.register || 'mixed';
-        const regDesc = reg === 'formal' ? 'الفصحى الرسمية فقط (Hochdeutsch B2/C1)' : reg === 'colloquial' ? 'اللغة اليومية العامية فقط (Umgangssprache)' : 'مزيج بين الفصحى الرسمية (B2/C1) واللغة اليومية العامية';
-
-        // Prioritize HIGH frequency non-ignored words!
-        const highFreq = db.vocab.filter(v => !v.ignored && v.frequency === 'high');
-        const activePool = highFreq.length >= 6 ? highFreq : db.vocab.filter(v => !v.ignored);
+        const reg = db.quests.register || 'mixed', regDesc = reg === 'formal' ? 'الفصحى الرسمية فقط (Hochdeutsch B2/C1)' : reg === 'colloquial' ? 'اللغة اليومية العامية فقط (Umgangssprache)' : 'مزيج بين الفصحى الرسمية (B2/C1) واللغة اليومية العامية';
+        const highFreq = db.vocab.filter(v => !v.ignored && v.frequency === 'high'), activePool = highFreq.length >= 6 ? highFreq : db.vocab.filter(v => !v.ignored);
         const wordsPool = [...activePool].sort(() => Math.random() - 0.5).slice(0, 9).map(w => `${w.display_form} (${w.translation_ar})`).join(' | ');
-
-        // Gather REAL podcast sentences (saved sentences + real examples from high-freq vocab)
-        const realSentences = [
-          ...db.sentences.map(s => `${s.de} (${s.ar})`),
-          ...activePool.filter(v => v.examples?.length).sort(() => Math.random() - 0.5).slice(0, 5).map(v => `${v.examples[0].de} (${v.examples[0].ar})`)
-        ].slice(0, 6).join('\n');
-
+        const realSentences = [...db.sentences.map(s => `${s.de} (${s.ar})`), ...activePool.filter(v => v.examples?.length).sort(() => Math.random() - 0.5).slice(0, 5).map(v => `${v.examples[0].de} (${v.examples[0].ar})`)].slice(0, 6).join('\n');
         const prompt = `أنت مصمم اختبارات ألمانية عملي ودقيق لمستوى B2/C1. أنشئ 3 اختبارات تطبيقية بصيغة JSON Array فقط بدون أي نص خارجي.
 الأسلوب المطلوب: ${regDesc}.
-الشرط الأساسي: استخدم الكلمات الأكثر شيوعاً التالية، واجعل اختباراً واحداً على الأقل يطلب من الطالب كتابة أو إعادة صياغة إحدى الجمل الحقيقية من البودكاست أدناه (مثلاً إعطاء المعنى العربي للجملة الحقيقية ليصوغها الطالب بالألمانية بأسلوب طبيعي).
-
-المفردات الأكثر شيوعاً:
-${wordsPool}
-
-جمل البودكاست الحقيقية:
-${realSentences || 'لا توجد جمل مضافة بعد'}
-
-أرجع JSON Array يحتوي 3 عناصر بهذا الشكل بالضبط:
-[
-  {
-    "register": "فصحى B2" أو "عامية يومية",
-    "type": "جملة بودكاست حقيقية" أو "تطبيق مفردات شائعة" أو "موقف محادثة",
-    "instruction": "تعليمة واضحة بالعربية (مثلاً: عبّر عن هذه الجملة الحقيقية بالألمانية: ...)",
-    "targets": ["كلمة1", "كلمة2"]
-  }
-]`;
+استخدم الكلمات الأكثر شيوعاً التالية، واجعل اختباراً واحداً على الأقل يطلب من الطالب كتابة أو إعادة صياغة إحدى الجمل الحقيقية من البودكاست أدناه.
+المفردات: ${wordsPool}
+الجمل الحقيقية:\n${realSentences || 'لا توجد جمل مضافة بعد'}
+أرجع JSON Array يحتوي 3 عناصر:
+[{"register":"فصحى B2","type":"جملة بودكاست حقيقية","instruction":"تعليمة واضحة بالعربية","targets":["كلمة1","كلمة2"]}]`;
         const reply = await callGeminiAI(prompt, !manual);
         if (reply) {
-          const clean = reply.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '');
-          const arr = JSON.parse(clean);
+          const arr = JSON.parse(reply.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, ''));
           if (Array.isArray(arr)) {
-            arr.forEach((q, i) => {
-              db.quests.pending.push({
-                id: `q_${Date.now()}_${i}`,
-                register: q.register || 'فصحى B2',
-                type: q.type || 'تطبيق عملي',
-                instruction: q.instruction || 'اكتب جملة ألمانية سليمة باستخدام الكلمات التالية:',
-                targets: Array.isArray(q.targets) ? q.targets : []
-              });
-            });
-            saveDB(true);
-            if (manual) { playSuccessSfx(); showToast(`[ SYSTEM ] تم تجهيز ${arr.length} مهام من الأشيع والجمل الحقيقية! ⚔️`); }
+            arr.forEach((q, i) => db.quests.pending.push({ id: `q_${Date.now()}_${i}`, register: q.register || 'فصحى B2', type: q.type || 'تطبيق عملي', instruction: q.instruction || 'اكتب جملة ألمانية سليمة:', targets: Array.isArray(q.targets) ? q.targets : [] }));
+            saveDB(true); if (manual) { playSuccessSfx(); showToast(`[ SYSTEM ] تم تجهيز ${arr.length} مهام جديدة! ⚔️`); }
           }
         }
       } catch (e) { if (manual) showToast(`تعذر التجهيز: ${e.message}`); }
       finally { if (btn) { btn.disabled = false; btn.textContent = '⚡ جهّز 3 اختبارات دقيقة الآن (من الأشيع + جمل البودكاست)'; } }
     }
-
     function openQuestRunner(id) {
       const q = db.quests.pending.find(x => x.id === id); if (!q) return;
       activeQuest = q; usedVoiceForQuest = false; questTimeLeft = 180;
       document.getElementById('quest-runner-card').classList.remove('hidden');
-      document.getElementById('qr-register-badge').textContent = q.register;
-      document.getElementById('qr-type-badge').textContent = q.type;
+      document.getElementById('qr-register-badge').textContent = q.register; document.getElementById('qr-type-badge').textContent = q.type;
       document.getElementById('qr-instruction').textContent = q.instruction;
       document.getElementById('qr-target-words').innerHTML = (q.targets || []).map(t => `<span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/35 text-cyan-200 text-xs font-bold de-text">${escapeHtml(t)}</span>`).join('');
-      document.getElementById('qr-answer-input').value = '';
-      clearInterval(questTimerInterval); updateQuestTimerUI();
-      questTimerInterval = setInterval(() => { questTimeLeft--; updateQuestTimerUI(); if (questTimeLeft <= 0) { clearInterval(questTimerInterval); showToast('⏱ انتهى الوقت! يمكنك الإرسال الآن.'); } }, 1000);
+      document.getElementById('qr-answer-input').value = ''; clearInterval(questTimerInterval); updateQuestTimerUI();
+      questTimerInterval = setInterval(() => { questTimeLeft--; updateQuestTimerUI(); if (questTimeLeft <= 0) { clearInterval(questTimerInterval); showToast('⏱ انتهى الوقت!'); } }, 1000);
       playWhoosh(); document.getElementById('quest-runner-card').scrollIntoView({ behavior: 'smooth' });
     }
-    function updateQuestTimerUI() { const m = String(Math.floor(Math.max(0, questTimeLeft) / 60)).padStart(2, '0'), s = String(Math.max(0, questTimeLeft) % 60).padStart(2, '0'); document.getElementById('qr-timer').textContent = `${m}:${s}`; }
+    function updateQuestTimerUI() { document.getElementById('qr-timer').textContent = `${String(Math.floor(Math.max(0, questTimeLeft) / 60)).padStart(2, '0')}:${String(Math.max(0, questTimeLeft) % 60).padStart(2, '0')}`; }
     function cancelActiveQuest() { activeQuest = null; clearInterval(questTimerInterval); stopVoiceInput(); document.getElementById('quest-runner-card').classList.add('hidden'); }
-
     function toggleVoiceInput() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { showToast('متصفحك لا يدعم الإملاء الصوتي — استخدم Chrome.'); return; }
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) { showToast('استخدم Chrome للإملاء الصوتي.'); return; }
       if (isRecordingVoice) { stopVoiceInput(); return; }
       recognition = new SR(); recognition.lang = 'de-DE'; recognition.continuous = true; recognition.interimResults = true;
       const btn = document.getElementById('btn-voice-input'), inp = document.getElementById('qr-answer-input'), baseText = inp.value.trim();
@@ -1008,55 +874,39 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       recognition.onerror = () => stopVoiceInput(); recognition.onend = () => stopVoiceInput(); recognition.start();
     }
     function stopVoiceInput() { isRecordingVoice = false; if (recognition) { try { recognition.stop(); } catch (e) {} recognition = null; } const btn = document.getElementById('btn-voice-input'); if (btn) { btn.classList.remove('mic-recording'); btn.textContent = '🎙️ تحدث بالألمانية'; } }
-
     function submitActiveQuest() {
-      if (!activeQuest) return;
-      const ans = document.getElementById('qr-answer-input').value.trim();
-      if (ans.length < 4) { showToast('اكتب أو تحدث إجابتك بالألمانية أولاً.'); return; }
+      if (!activeQuest) return; const ans = document.getElementById('qr-answer-input').value.trim();
+      if (ans.length < 4) { showToast('اكتب أو تحدث إجابتك أولاً.'); return; }
       stopVoiceInput(); clearInterval(questTimerInterval);
       db.quests.pending = db.quests.pending.filter(x => x.id !== activeQuest.id);
       db.quests.grading.push({ ...activeQuest, answer: ans, usedVoice: usedVoiceForQuest, submittedAt: new Date().toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' }) });
-      const nextQuest = db.quests.pending[0] || null;
-      activeQuest = null; document.getElementById('quest-runner-card').classList.add('hidden');
+      const nextQuest = db.quests.pending[0] || null; activeQuest = null; document.getElementById('quest-runner-card').classList.add('hidden');
       saveDB(true); playSuccessSfx(); showToast('[ SYSTEM ] تم الإرسال للتصحيح بالخلفية! ⚡');
       processBackgroundGradingQueue();
       if (nextQuest) setTimeout(() => openQuestRunner(nextQuest.id), 350);
       if (db.quests.pending.length === 0 && getGeminiKey()) setTimeout(() => generateQuestsBatch(false), 6000);
     }
-
     async function processBackgroundGradingQueue() {
       if (isBgWorkerRunning || !db.quests.grading.length || !getGeminiKey()) { updateBgWorkerBadge(); return; }
       isBgWorkerRunning = true; updateBgWorkerBadge();
       while (db.quests.grading.length > 0) {
         const item = db.quests.grading[0];
         try {
-          const prompt = `أنت مدقق ألماني خبير (B2/C1). قيّم إجابة الطالب بدقة عالية وأرجع JSON Object فقط بدون نص خارجي:
+          const prompt = `أنت مدقق ألماني خبير (B2/C1). قيّم إجابة الطالب وأرجع JSON Object فقط بدون نص خارجي:
 المهمة (${item.register}): ${item.instruction}
 الكلمات المطلوبة: ${(item.targets || []).join(', ')}
 إجابة الطالب: "${item.answer}"
-
-أرجع JSON بهذا الشكل بالضبط:
-{
-  "score": 85,
-  "verdict": "تقييم سريع بسطر واحد بالعربية",
-  "corrected_de": "الصياغة الألمانية المصححة والطبيعية",
-  "grammar_weakness": "اسم القاعدة التي أخطأ فيها الطالب إن وجد خطأ قواعدي واضح أو null",
-  "grammar_explanation": "شرح مختصر وواضح بالعربية للقاعدة مع مثالين إذا وُجد خطأ، أو null"
-}`;
+{"score":85,"verdict":"تقييم سريع بالعربية","corrected_de":"الصياغة المصححة","grammar_weakness":"اسم القاعدة أو null","grammar_explanation":"شرح مختصر للقاعدة مع مثالين أو null"}`;
           const reply = await callGeminiAI(prompt, true);
           if (reply) {
             const parsed = JSON.parse(reply.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, ''));
-            db.quests.grading.shift(); db.quests.graded.unshift({ ...item, result: parsed });
-            if (db.quests.graded.length > 30) db.quests.graded.pop();
-            const sc = Number(parsed.score) || 70;
-            addXP(sc >= 80 ? 35 : 20, item.usedVoice ? 'str' : 'per', 2);
-            if (sc >= 85) db.stats.rpg.agi += 1;
+            db.quests.grading.shift(); db.quests.graded.unshift({ ...item, result: parsed }); if (db.quests.graded.length > 30) db.quests.graded.pop();
+            const sc = Number(parsed.score) || 70; addXP(sc >= 80 ? 35 : 20, item.usedVoice ? 'str' : 'per', 2); if (sc >= 85) db.stats.rpg.agi += 1;
             if (parsed.grammar_weakness && parsed.grammar_weakness !== 'null' && parsed.grammar_explanation) {
               const ex = db.weaknesses.find(w => w.topic.toLowerCase() === parsed.grammar_weakness.toLowerCase());
-              if (ex) { ex.count = (ex.count || 1) + 1; ex.explanation = parsed.grammar_explanation; }
-              else db.weaknesses.unshift({ topic: parsed.grammar_weakness, explanation: parsed.grammar_explanation, count: 1 });
+              if (ex) { ex.count = (ex.count || 1) + 1; ex.explanation = parsed.grammar_explanation; } else db.weaknesses.unshift({ topic: parsed.grammar_weakness, explanation: parsed.grammar_explanation, count: 1 });
               showToast(`[ SYSTEM ] تم التصحيح (${sc}%) + رصد قاعدة للتحسين! ⚠️`);
-            } else { showToast(`[ SYSTEM ] تم التصحيح بالخلفية! النتيجة: ${sc}% ✅`); }
+            } else showToast(`[ SYSTEM ] تم التصحيح بالخلفية! النتيجة: ${sc}% ✅`);
             saveDB(true);
           } else break;
         } catch (e) { break; }
@@ -1064,40 +914,22 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       }
       isBgWorkerRunning = false; updateBgWorkerBadge();
     }
-
-    function updateBgWorkerBadge() {
-      const p = document.getElementById('bg-worker-pill'), c = document.getElementById('bg-worker-count'), count = db.quests.grading.length;
-      if (count > 0) { p.classList.remove('hidden'); p.classList.add('flex'); c.textContent = count; } else { p.classList.add('hidden'); p.classList.remove('flex'); }
-    }
-
+    function updateBgWorkerBadge() { const p = document.getElementById('bg-worker-pill'), c = document.getElementById('bg-worker-count'), count = db.quests.grading.length; if (count > 0) { p.classList.remove('hidden'); p.classList.add('flex'); c.textContent = count; } else { p.classList.add('hidden'); p.classList.remove('flex'); } }
     function renderQuestsUI() {
       document.getElementById('quest-register-select').value = db.quests.register || 'mixed';
-      document.getElementById('q-stat-pending').textContent = db.quests.pending.length;
-      document.getElementById('q-stat-grading').textContent = db.quests.grading.length;
-      document.getElementById('q-stat-done').textContent = db.quests.graded.length;
+      document.getElementById('q-stat-pending').textContent = db.quests.pending.length; document.getElementById('q-stat-grading').textContent = db.quests.grading.length; document.getElementById('q-stat-done').textContent = db.quests.graded.length;
       updateBgWorkerBadge();
-      const pl = document.getElementById('pending-quests-list');
-      pl.innerHTML = !db.quests.pending.length
-        ? '<div class="sys-card p-5 rounded-2xl text-center text-xs text-slate-400">لا توجد مهام متراكمة حالياً — اضغط «جهّز 3 اختبارات» أو راجع 5 كلمات لفتح مهمة تلقائياً.</div>'
+      document.getElementById('pending-quests-list').innerHTML = !db.quests.pending.length
+        ? '<div class="sys-card p-5 rounded-2xl text-center text-xs text-slate-400">لا توجد مهام متراكمة حالياً — اضغط «جهّز 3 اختبارات».</div>'
         : db.quests.pending.map(q => `<div class="sys-card p-3.5 rounded-2xl flex items-center justify-between gap-3"><div class="min-w-0 flex-1 space-y-1"><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-black">${escapeHtml(q.register)}</span><span class="text-[11px] text-slate-400 font-bold">${escapeHtml(q.type)}</span></div><p class="text-xs font-bold text-white truncate">${escapeHtml(q.instruction)}</p></div><button onclick="openQuestRunner('${q.id}')" class="px-3.5 py-2 bg-gradient-to-r from-cyan-500 to-violet-600 text-white text-xs font-black rounded-xl shrink-0">ابدأ ⚔️</button></div>`).join('');
-      const gl = document.getElementById('graded-quests-list');
-      gl.innerHTML = !db.quests.graded.length
+      document.getElementById('graded-quests-list').innerHTML = !db.quests.graded.length
         ? '<div class="text-xs text-slate-500 text-center py-4">ستظهر هنا نتائج التصحيح الخلفي فور جاهزيتها.</div>'
-        : db.quests.graded.map(g => {
-          const r = g.result || {}, sc = Number(r.score) || 0;
-          const badgeCls = sc >= 80 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : sc >= 60 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40';
-          return `<div class="sys-card p-4 rounded-2xl space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-300">${escapeHtml(g.register)} • ${g.usedVoice ? '🎙️ صوت' : '✍️ كتابة'}</span><span class="px-2.5 py-0.5 rounded-full text-xs font-black border de-text ${badgeCls}">${sc}%</span></div><div class="text-xs text-slate-400">إجابتك: <span dir="ltr" class="de-text text-slate-200">${escapeHtml(g.answer)}</span></div><div class="bg-slate-950/90 border border-emerald-500/25 p-2.5 rounded-xl text-xs space-y-1"><div class="text-emerald-300 font-bold">✅ الصياغة المثالية:</div><div dir="ltr" class="de-text text-white text-left font-semibold">${escapeHtml(r.corrected_de || '')}</div></div><div class="text-xs text-cyan-200">${escapeHtml(r.verdict || '')}</div></div>`;
-        }).join('');
+        : db.quests.graded.map(g => { const r = g.result || {}, sc = Number(r.score) || 0, badgeCls = sc >= 80 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : sc >= 60 ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-rose-500/20 text-rose-300 border-rose-500/40'; return `<div class="sys-card p-4 rounded-2xl space-y-2"><div class="flex items-center justify-between gap-2"><span class="text-xs font-bold text-slate-300">${escapeHtml(g.register)} • ${g.usedVoice ? '🎙️ صوت' : '✍️ كتابة'}</span><span class="px-2.5 py-0.5 rounded-full text-xs font-black border de-text ${badgeCls}">${sc}%</span></div><div class="text-xs text-slate-400">إجابتك: <span dir="ltr" class="de-text text-slate-200">${escapeHtml(g.answer)}</span></div><div class="bg-slate-950/90 border border-emerald-500/25 p-2.5 rounded-xl text-xs space-y-1"><div class="text-emerald-300 font-bold">✅ الصياغة المثالية:</div><div dir="ltr" class="de-text text-white text-left font-semibold">${escapeHtml(r.corrected_de || '')}</div></div><div class="text-xs text-cyan-200">${escapeHtml(r.verdict || '')}</div></div>`; }).join('');
     }
     function clearGradedLog() { if (!confirm('مسح سجل التصحيحات؟')) return; db.quests.graded = []; saveDB(true); }
 
-    // ==================== SAVED SENTENCES ====================
-    function saveExampleAsSentence(de, ar) {
-      if (!de) return;
-      if (db.sentences.some(s => s.de.toLowerCase() === de.toLowerCase())) { showToast('الجملة محفوظة مسبقاً!'); return; }
-      db.sentences.unshift({ id: `sn_${Date.now()}`, de, ar: ar || '', date: new Date().toLocaleDateString('ar-EG') });
-      addXP(5, 'int', 1); saveDB(true); playSuccessSfx(); showToast('📌 تم حفظ الجملة في «جملي الذهبية»!');
-    }
+    // ==================== SENTENCES & AI ====================
+    function saveExampleAsSentence(de, ar) { if (!de) return; if (db.sentences.some(s => s.de.toLowerCase() === de.toLowerCase())) { showToast('الجملة محفوظة مسبقاً!'); return; } db.sentences.unshift({ id: `sn_${Date.now()}`, de, ar: ar || '', date: new Date().toLocaleDateString('ar-EG') }); addXP(5, 'int', 1); saveDB(true); playSuccessSfx(); showToast('📌 تم حفظ الجملة في «جملي الذهبية»!'); }
     function addManualSentence() { const de = document.getElementById('manual-sent-de').value.trim(), ar = document.getElementById('manual-sent-ar').value.trim(); if (!de) return; saveExampleAsSentence(de, ar); document.getElementById('manual-sent-de').value = ''; document.getElementById('manual-sent-ar').value = ''; }
     function deleteSavedSentence(id) { db.sentences = db.sentences.filter(s => s.id !== id); saveDB(true); }
     function setSentenceSpeed(r) { sentenceSpeed = r; document.querySelectorAll('.ss-btn').forEach(b => { b.className = `ss-btn px-2 py-1 rounded-lg text-xs font-bold de-text ${Number(b.dataset.ss) === r ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`; }); }
@@ -1108,7 +940,6 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       empty.classList.add('hidden');
       list.innerHTML = db.sentences.map(s => `<div class="sys-card p-4 rounded-2xl space-y-2"><div class="flex items-start justify-between gap-2"><div dir="ltr" class="text-left text-base font-extrabold text-white de-text leading-relaxed flex-1">${s.de.split(/\s+/).map(w => `<span onclick="lookupWordInstant('${escapeHtml(w).replace(/'/g, "\\'")}')" class="clickable-word">${escapeHtml(w)}</span>`).join(' ')}</div><button onclick="speakSentenceById('${s.id}')" class="w-9 h-9 shrink-0 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center">🔊</button></div>${s.ar ? `<p class="text-sm font-bold text-amber-300">${escapeHtml(s.ar)}</p>` : ''}<div class="flex justify-end pt-1"><button onclick="deleteSavedSentence('${s.id}')" class="text-xs text-rose-400 font-bold">حذف</button></div></div>`).join('');
     }
-
     async function lookupWordInstant(rawWord) {
       const clean = rawWord.replace(/[.,!?;:"„“()«»]/g, '').trim(); if (!clean) return;
       const existing = db.vocab.find(v => normalizeLemma(v.lemma) === normalizeLemma(clean) || v.display_form.toLowerCase().includes(clean.toLowerCase()));
@@ -1116,21 +947,15 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       openAiModal(`🔍 قاموس النظام: ${clean}`, '⏳ جاري التحليل...');
       try {
         const reply = await callGeminiAI(`حلّل الكلمة الألمانية "${clean}" في سطرين فقط بالعربية، ثم أعطني سطراً أخيراً بصيغة:\nADD_FORM: [الصيغة المعجمية مع الأداة] | [المعنى العربي المختصر]`);
-        if (reply) {
-          document.getElementById('ai-modal-body').textContent = reply;
-          const m = reply.match(/ADD_FORM:\s*(.+?)\s*\|\s*(.+)/i), form = m ? m[1].trim() : clean, ar = m ? m[2].trim() : 'معنى مضاف';
-          const act = document.getElementById('ai-modal-actions'); act.innerHTML = `<button onclick="quickAddWord('${escapeHtml(form).replace(/'/g, "\\'")}', '${escapeHtml(ar).replace(/'/g, "\\'")}')" class="px-4 py-2 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl">+ أضف للبنك</button>`; act.classList.remove('hidden');
-        }
+        if (reply) { document.getElementById('ai-modal-body').textContent = reply; const m = reply.match(/ADD_FORM:\s*(.+?)\s*\|\s*(.+)/i), form = m ? m[1].trim() : clean, ar = m ? m[2].trim() : 'معنى مضاف'; const act = document.getElementById('ai-modal-actions'); act.innerHTML = `<button onclick="quickAddWord('${escapeHtml(form).replace(/'/g, "\\'")}', '${escapeHtml(ar).replace(/'/g, "\\'")}')" class="px-4 py-2 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl">+ أضف للبنك</button>`; act.classList.remove('hidden'); }
       } catch (e) { document.getElementById('ai-modal-body').textContent = `❌ ${e.message}`; }
     }
     function quickAddWord(displayForm, translationAr) {
       const lm = normalizeLemma(displayForm); if (db.vocab.some(v => normalizeLemma(v.lemma) === lm)) { showToast('موجودة بالفعل.'); closeAiModal(); return; }
-      const nowIso = new Date().toISOString();
-      db.vocab.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), lemma: lm, display_form: displayForm, type: /^(der|die|das)\s+/i.test(displayForm) ? 'Nomen' : 'Verb', category: 'جملي', level: 'B2', frequency: 'high', translation_ar: translationAr, examples: [], occurrences: 1, dateAdded: nowIso, srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' } });
+      const nowIso = new Date().toISOString(); db.vocab.unshift({ id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()), lemma: lm, display_form: displayForm, type: /^(der|die|das)\s+/i.test(displayForm) ? 'Nomen' : 'Verb', category: 'جملي', level: 'B2', frequency: 'high', translation_ar: translationAr, examples: [], occurrences: 1, dateAdded: nowIso, srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' } });
       saveDB(true); closeAiModal(); playSuccessSfx(); showToast(`تمت إضافة «${displayForm}»! ✅`);
     }
 
-    // ==================== MODALS & AI ====================
     function openAiModal(title, content, actionHtml = '') { document.getElementById('ai-modal-title').textContent = title; document.getElementById('ai-modal-body').textContent = content; const act = document.getElementById('ai-modal-actions'); if (actionHtml) { act.innerHTML = actionHtml; act.classList.remove('hidden'); } else { act.innerHTML = ''; act.classList.add('hidden'); } document.getElementById('ai-modal').classList.remove('hidden'); playWhoosh(); }
     function closeAiModal() { document.getElementById('ai-modal').classList.add('hidden'); }
     async function explainWordAI(w) { if (!w) return; openAiModal(`✨ شرح: ${w.display_form}`, '⏳ جاري الاتصال بـ Gemini...'); try { const r = await callGeminiAI(`اشرح هذه المفردة الألمانية لطالب B2/C1 بالعربية باختصار:\n${w.display_form} (${w.type}) - ${w.translation_ar}\n1) الاستخدام والفرق عن أقرب مرادف. 2) مثالان مع الترجمة. 3) حيلة حفظ.`); if (r) document.getElementById('ai-modal-body').textContent = r; } catch (e) { document.getElementById('ai-modal-body').textContent = `❌ ${e.message}`; } }
@@ -1140,13 +965,29 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
     function explainWordById(id) { const v = db.vocab.find(x => x.id === id); if (v) explainWordAI(v); }
     function wortfamilieById(id) { const v = db.vocab.find(x => x.id === id); if (v) wortfamilieAI(v); }
 
-    // ==================== REVIEW ENGINE (WITH "TOO EASY / IGNORE" + MCQ RATINGS) ====================
+    // SIMILAR / CONFUSABLE WORDS GENERATOR (SAVED PERMANENTLY IN CARD)
+    async function generateSimilarWordsForCurrent() {
+      if (!currentCard) return;
+      const box = document.getElementById('card-similar-box'), txt = document.getElementById('card-similar-text'), btn = document.getElementById('btn-gen-similar');
+      box.classList.remove('hidden'); txt.textContent = '⏳ جاري استخراج الكلمات المتشابهة وحفظها في البطاقة...'; btn.disabled = true;
+      try {
+        const reply = await callGeminiAI(`أعطني 2 إلى 3 مفردات أو أفعال ألمانية متشابهة جداً في الشكل أو المعنى مع "${currentCard.display_form}" (${currentCard.translation_ar}) يخلط بينها الطلاب، بصيغة سطر لكل كلمة (مختصرة جداً للحفظ بنظرة واحدة):\n• الكلمة المتشابهة = الفرق الدقيق بالعربية`);
+        if (reply) {
+          currentCard.similar_words = reply.trim();
+          txt.textContent = currentCard.similar_words;
+          saveDB(true); playSuccessSfx();
+        }
+      } catch (e) { txt.textContent = `❌ ${e.message}`; } finally { btn.disabled = false; }
+    }
+
+    // ==================== REVIEW ENGINE ====================
     const LEVEL_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 }, FREQ_RANK = { high: 1, medium: 2, low: 3 };
     function setReviewStyle(style) { reviewStyle = style; ['self', 'mcq'].forEach(s => { document.getElementById(`style-btn-${s}`).className = s === style ? 'py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-cyan-500/20 border-cyan-400/50 text-cyan-200 transition' : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition'; }); playWhoosh(); }
     function isCardDue(v) { if (v.ignored) return false; return !v.srs?.due || new Date(v.srs.due).getTime() <= Date.now(); }
     function getMatchingReviewCards() {
       const typ = document.getElementById('rev-type').value, lvl = document.getElementById('rev-level').value, freq = document.getElementById('rev-freq').value, cat = document.getElementById('rev-category').value, cram = document.getElementById('rev-cram-mode').checked, sortMode = document.getElementById('rev-sort')?.value || 'easy_first';
       const list = db.vocab.filter(v => !v.ignored && (typ === 'all' || v.type === typ) && (lvl === 'all' || v.level === lvl) && (freq === 'all' || v.frequency === freq) && (cat === 'all' || v.category === cat) && (cram || isCardDue(v)));
+      if (sortMode === 'most_repeated') return list.sort((a, b) => (b.occurrences || 1) - (a.occurrences || 1));
       if (sortMode === 'easy_first') return list.sort((a, b) => (LEVEL_RANK[a.level] || 3) - (LEVEL_RANK[b.level] || 3) || (FREQ_RANK[a.frequency] || 2) - (FREQ_RANK[b.frequency] || 2) || (b.srs?.ease || 2.5) - (a.srs?.ease || 2.5));
       if (sortMode === 'hard_first') return list.sort((a, b) => (a.srs?.ease || 2.5) - (b.srs?.ease || 2.5) || (b.srs?.lapses || 0) - (a.srs?.lapses || 0));
       return list.sort(() => Math.random() - 0.5);
@@ -1179,12 +1020,17 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       currentCard = reviewQueue.shift(); mcqAnswered = false;
       document.getElementById('arena-remaining').textContent = reviewQueue.length + 1;
       const cb = document.getElementById('combo-badge'); if (comboCount >= 3) { cb.textContent = `Combo x${Math.min(3, Math.floor(comboCount / 3) + 1)} 🔥`; cb.classList.remove('hidden'); } else cb.classList.add('hidden');
-      document.getElementById('card-badges').innerHTML = `${levelBadge(currentCard.level)} ${freqBadge(currentCard.frequency)} ${typeBadge(currentCard.type)}`;
+
+      // Show Occurrence Counter Badge (🔁 ×N)
+      const occBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-black bg-amber-500/15 text-amber-300 border border-amber-400/30 de-text">🔁 ×${currentCard.occurrences || 1}</span>`;
+      document.getElementById('card-badges').innerHTML = `${levelBadge(currentCard.level)} ${freqBadge(currentCard.frequency)} ${typeBadge(currentCard.type)} ${occBadge}`;
       document.getElementById('card-category').textContent = currentCard.category || '';
       document.getElementById('card-front-word').innerHTML = colorizeGermanWord(currentCard.display_form);
+
       const hw = document.getElementById('card-hint-wrapper');
       if (currentCard.examples?.length) { hw.classList.remove('hidden'); document.getElementById('card-hint-btn').classList.remove('hidden'); document.getElementById('card-hint-box').classList.add('hidden'); document.getElementById('card-hint-text').textContent = `“${currentCard.examples[0].de}”`; } else hw.classList.add('hidden');
       document.getElementById('card-back').classList.add('hidden'); document.getElementById('card-mcq-feedback').classList.add('hidden');
+
       if (reviewStyle === 'mcq') {
         document.getElementById('card-reveal-wrap').classList.add('hidden'); document.getElementById('card-mcq-wrap').classList.remove('hidden');
         document.getElementById('card-mcq-options').innerHTML = buildMcqOptions(currentCard).map((opt, idx) => `<button id="mcq-opt-${idx}" onclick="answerMcqCard(${idx}, '${escapeHtml(opt).replace(/'/g, "\\'")}')" class="py-3 px-3 rounded-2xl bg-slate-900/90 hover:bg-cyan-500/20 border border-slate-700 text-sm font-bold text-white text-center transition">${escapeHtml(opt)}</button>`).join('');
@@ -1197,73 +1043,37 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
     function populateCardBack() {
       document.getElementById('card-back').classList.remove('hidden'); document.getElementById('card-translation').textContent = currentCard.translation_ar;
       const nb = document.getElementById('card-note-box'); if (currentCard.note) { nb.textContent = `💡 ملاحظتك: ${currentCard.note}`; nb.classList.remove('hidden'); } else nb.classList.add('hidden');
+      const sb = document.getElementById('card-similar-box'), st = document.getElementById('card-similar-text');
+      if (currentCard.similar_words) { sb.classList.remove('hidden'); st.textContent = currentCard.similar_words; } else sb.classList.add('hidden');
       document.getElementById('card-examples').innerHTML = (currentCard.examples || []).map((ex, i) => `
         <div class="bg-slate-900/90 p-3 rounded-xl text-sm space-y-1.5 border border-cyan-500/20">
-          <div class="flex items-start justify-between gap-2">
-            <p dir="ltr" class="text-left de-text text-slate-200 leading-relaxed flex-1">“${escapeHtml(ex.de)}”</p>
-            <button onclick="speakCurrentExample(${i})" class="shrink-0 text-cyan-400 px-1">🔊</button>
-          </div>
+          <div class="flex items-start justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 leading-relaxed flex-1">“${escapeHtml(ex.de)}”</p><button onclick="speakCurrentExample(${i})" class="shrink-0 text-cyan-400 px-1">🔊</button></div>
           <p class="text-slate-400 text-xs">${escapeHtml(ex.ar)}</p>
-          <div class="flex justify-end">
-            <button onclick="saveExampleAsSentence('${escapeHtml(ex.de).replace(/'/g, "\\'")}', '${escapeHtml(ex.ar).replace(/'/g, "\\'")}')" class="text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-bold">📌 حفظ كجملة</button>
-          </div>
+          <div class="flex justify-end"><button onclick="saveExampleAsSentence('${escapeHtml(ex.de).replace(/'/g, "\\'")}', '${escapeHtml(ex.ar).replace(/'/g, "\\'")}')" class="text-[11px] px-2.5 py-1 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-bold">📌 حفظ كجملة</button></div>
         </div>`).join('');
     }
     function revealAnswer() { playWhoosh(); document.getElementById('card-reveal-wrap').classList.add('hidden'); document.getElementById('card-self-ratings').classList.remove('hidden'); document.getElementById('card-mcq-next-wrap').classList.add('hidden'); populateCardBack(); }
-
     function answerMcqCard(idx, chosen) {
       if (mcqAnswered || !currentCard) return; mcqAnswered = true;
       const isCorrect = chosen === currentCard.translation_ar;
       document.querySelectorAll('#card-mcq-options button').forEach(b => { b.disabled = true; if (b.textContent.trim() === currentCard.translation_ar.trim()) b.className = 'py-3 px-3 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-sm font-black text-emerald-200 text-center'; });
       const clickedBtn = document.getElementById(`mcq-opt-${idx}`); if (!isCorrect && clickedBtn) clickedBtn.className = 'py-3 px-3 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-sm font-black text-rose-200 text-center';
       const fb = document.getElementById('card-mcq-feedback'); fb.classList.remove('hidden');
-      if (isCorrect) {
-        fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        fb.textContent = '✅ إجابة صحيحة! اختر مستوى صعوبتها للانتقال للتالي:';
-        playSuccessSfx();
-      } else {
-        fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30';
-        fb.textContent = '❌ إجابة خاطئة — اضغط «صعبة» لإعادتها قريباً';
-        playErrorSfx();
-      }
-      document.getElementById('card-self-ratings').classList.add('hidden');
-      document.getElementById('card-mcq-next-wrap').classList.remove('hidden');
-      populateCardBack();
+      if (isCorrect) { fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'; fb.textContent = '✅ إجابة صحيحة!'; playSuccessSfx(); }
+      else { fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30'; fb.textContent = '❌ إجابة خاطئة'; playErrorSfx(); }
+      document.getElementById('card-self-ratings').classList.add('hidden'); document.getElementById('card-mcq-next-wrap').classList.remove('hidden'); populateCardBack();
     }
-
-    function markCardTooEasy() {
-      if (!currentCard) return;
-      currentCard.ignored = true;
-      addXP(10, 'int', 1); recordDailyStudy(); saveDB(true); playSuccessSfx();
-      showToast(`🚫 تم استبعاد «${currentCard.display_form}» كمتقنة نهائياً!`);
-      showNextCard();
-    }
-    function toggleIgnoreWord(id) {
-      const v = db.vocab.find(x => x.id === id); if (!v) return;
-      v.ignored = !v.ignored; saveDB(true);
-      showToast(v.ignored ? 'تم استبعادها كمتقنة نهائياً.' : 'تمت إعادتها للمراجعة ✅');
-    }
-
+    function markCardTooEasy() { if (!currentCard) return; currentCard.ignored = true; addXP(10, 'int', 1); recordDailyStudy(); saveDB(true); playSuccessSfx(); showToast(`🚫 تم استبعاد «${currentCard.display_form}» كمتقنة نهائياً!`); showNextCard(); }
+    function toggleIgnoreWord(id) { const v = db.vocab.find(x => x.id === id); if (!v) return; v.ignored = !v.ignored; saveDB(true); showToast(v.ignored ? 'تم استبعادها كمتقنة نهائياً.' : 'تمت إعادتها للمراجعة ✅'); }
     function applyCardRating(r) {
-      if (!currentCard) return;
-      currentCard.srs = computeNextSrs(currentCard.srs, r).nextSrs;
-      if (r === 1) { reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard); comboCount = 0; playErrorSfx(); }
-      else if (r >= 3) { comboCount++; playSuccessSfx(); }
-      addXP(({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5) * (comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1), 'int', r >= 3 ? 1 : 0);
-      recordDailyStudy();
-
+      if (!currentCard) return; currentCard.srs = computeNextSrs(currentCard.srs, r).nextSrs;
+      if (r === 1) { reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard); comboCount = 0; playErrorSfx(); } else if (r >= 3) { comboCount++; playSuccessSfx(); }
+      addXP(({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5) * (comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1), 'int', r >= 3 ? 1 : 0); recordDailyStudy();
       db.quests.reviewCounter = (db.quests.reviewCounter || 0) + 1;
       if (db.quests.reviewCounter >= 5) {
         db.quests.reviewCounter = 0;
         const highRecent = db.vocab.filter(v => !v.ignored && v.frequency === 'high').sort(() => Math.random() - 0.5).slice(0, 3);
-        const targets = highRecent.length ? highRecent.map(w => w.display_form) : [currentCard.display_form];
-        db.quests.pending.push({
-          id: `q_${Date.now()}`,
-          register: db.quests.register === 'colloquial' ? 'عامية يومية' : 'فصحى B2',
-          type: 'مهمة تطبيق إلزامية',
-          instruction: 'كوّن جملة أو موقفاً حقيقياً بالألمانية (كتابة أو تحدث) يدمج هذه المفردات الشائعة:',
-          targets
-        });
+        db.quests.pending.push({ id: `q_${Date.now()}`, register: db.quests.register === 'colloquial' ? 'عامية يومية' : 'فصحى B2', type: 'مهمة تطبيق إلزامية', instruction: 'كوّن جملة أو موقفاً حقيقياً بالألمانية يدمج هذه المفردات الشائعة:', targets: highRecent.length ? highRecent.map(w => w.display_form) : [currentCard.display_form] });
         showToast('[ SYSTEM ] ⚔️ تفتحت مهمة تطبيق جديدة في تبويب المهام!');
       }
       saveDB(true);
@@ -1274,44 +1084,15 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
     let hfActive = false, hfTimer = null, hfIdx = 0;
     function stopHandsFree() { hfActive = false; clearTimeout(hfTimer); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); const btn = document.getElementById('hf-toggle-btn'); if (btn) { btn.textContent = '▶️ تشغيل الوضع الصوتي'; btn.className = 'w-full py-3 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-black text-sm rounded-2xl'; } }
     function toggleHandsFree() {
-      if (hfActive) { stopHandsFree(); return; }
-      const cards = getMatchingReviewCards(); if (!cards.length) { showToast('فعّل «تدريب حر» أولاً.'); return; }
+      if (hfActive) { stopHandsFree(); return; } const cards = getMatchingReviewCards(); if (!cards.length) { showToast('فعّل «تدريب حر» أولاً.'); return; }
       hfActive = true; hfIdx = 0; const btn = document.getElementById('hf-toggle-btn'); btn.textContent = '⏹️ إيقاف'; btn.className = 'w-full py-3 bg-rose-600 text-white font-black text-sm rounded-2xl';
-      const step = () => {
-        if (!hfActive) return; const c = cards[hfIdx % cards.length];
-        document.getElementById('hf-status').textContent = `بطاقة ${(hfIdx % cards.length) + 1} / ${cards.length}`;
-        document.getElementById('hf-word').innerHTML = colorizeGermanWord(c.display_form); document.getElementById('hf-meaning').textContent = '...'; document.getElementById('hf-example').textContent = '';
-        speakGerman(c.display_form);
-        hfTimer = setTimeout(() => { if (!hfActive) return; document.getElementById('hf-meaning').textContent = c.translation_ar; const ex = c.examples?.[0]?.de || ''; document.getElementById('hf-example').textContent = ex; if (ex) speakGerman(ex); hfTimer = setTimeout(() => { hfIdx++; step(); }, ex ? 5000 : 3000); }, 4000);
-      }; step();
+      const step = () => { if (!hfActive) return; const c = cards[hfIdx % cards.length]; document.getElementById('hf-status').textContent = `بطاقة ${(hfIdx % cards.length) + 1} / ${cards.length}`; document.getElementById('hf-word').innerHTML = colorizeGermanWord(c.display_form); document.getElementById('hf-meaning').textContent = '...'; document.getElementById('hf-example').textContent = ''; speakGerman(c.display_form); hfTimer = setTimeout(() => { if (!hfActive) return; document.getElementById('hf-meaning').textContent = c.translation_ar; const ex = c.examples?.[0]?.de || ''; document.getElementById('hf-example').textContent = ex; if (ex) speakGerman(ex); hfTimer = setTimeout(() => { hfIdx++; step(); }, ex ? 5000 : 3000); }, 4000); }; step();
     }
     let blitzActive = false, blitzInterval = null, blitzTime = 60, blitzScore = 0, blitzBossHp = 100, blitzMode = 'articles', blitzCurrentAns = '';
-    function setReviewMode(mode) {
-      stopHandsFree(); stopBlitz(); if (sessionActive) endReviewSession();
-      ['anki', 'handsfree', 'blitz'].forEach(m => { document.getElementById(`mode-btn-${m}`).className = m === mode ? 'py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-cyan-500/20 border-cyan-400/50 text-cyan-200 transition' : 'py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition'; });
-      document.getElementById('review-setup').classList.toggle('hidden', mode !== 'anki'); document.getElementById('handsfree-panel').classList.toggle('hidden', mode !== 'handsfree'); document.getElementById('blitz-panel').classList.toggle('hidden', mode !== 'blitz');
-      document.getElementById('blitz-highscore').textContent = localStorage.getItem('de_vocab_blitz_hs') || '0'; playWhoosh();
-    }
-    function startBlitz(mode) {
-      blitzMode = mode; const nouns = db.vocab.filter(v => !v.ignored && /^(der|die|das)\s+/i.test(v.display_form));
-      if (mode === 'articles' && nouns.length < 4) { showToast('تحتاج 4 أسماء.'); return; } if (mode === 'meaning' && db.vocab.length < 4) { showToast('تحتاج 4 مفردات.'); return; }
-      blitzActive = true; blitzTime = 60; blitzScore = 0; blitzBossHp = 100;
-      document.getElementById('blitz-start-view').classList.add('hidden'); document.getElementById('blitz-hud').classList.remove('hidden'); document.getElementById('blitz-arena').classList.remove('hidden');
-      updateBlitzHud(); nextBlitzQuestion(); clearInterval(blitzInterval); blitzInterval = setInterval(() => { blitzTime--; updateBlitzHud(); if (blitzTime <= 0) finishBlitz(false); }, 1000);
-    }
+    function setReviewMode(mode) { stopHandsFree(); stopBlitz(); if (sessionActive) endReviewSession(); ['anki', 'handsfree', 'blitz'].forEach(m => { document.getElementById(`mode-btn-${m}`).className = m === mode ? 'py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-cyan-500/20 border-cyan-400/50 text-cyan-200 transition' : 'py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition'; }); document.getElementById('review-setup').classList.toggle('hidden', mode !== 'anki'); document.getElementById('handsfree-panel').classList.toggle('hidden', mode !== 'handsfree'); document.getElementById('blitz-panel').classList.toggle('hidden', mode !== 'blitz'); document.getElementById('blitz-highscore').textContent = localStorage.getItem('de_vocab_blitz_hs') || '0'; playWhoosh(); }
+    function startBlitz(mode) { blitzMode = mode; const nouns = db.vocab.filter(v => !v.ignored && /^(der|die|das)\s+/i.test(v.display_form)); if (mode === 'articles' && nouns.length < 4) { showToast('تحتاج 4 أسماء.'); return; } if (mode === 'meaning' && db.vocab.length < 4) { showToast('تحتاج 4 مفردات.'); return; } blitzActive = true; blitzTime = 60; blitzScore = 0; blitzBossHp = 100; document.getElementById('blitz-start-view').classList.add('hidden'); document.getElementById('blitz-hud').classList.remove('hidden'); document.getElementById('blitz-arena').classList.remove('hidden'); updateBlitzHud(); nextBlitzQuestion(); clearInterval(blitzInterval); blitzInterval = setInterval(() => { blitzTime--; updateBlitzHud(); if (blitzTime <= 0) finishBlitz(false); }, 1000); }
     function updateBlitzHud() { document.getElementById('blitz-timer').textContent = blitzTime; document.getElementById('blitz-score').textContent = blitzScore; document.getElementById('blitz-boss-hp').textContent = `${Math.max(0, blitzBossHp)}%`; document.getElementById('blitz-boss-bar').style.width = `${Math.max(0, blitzBossHp)}%`; }
-    function nextBlitzQuestion() {
-      if (!blitzActive) return; const optBox = document.getElementById('blitz-options');
-      if (blitzMode === 'articles') {
-        const nouns = db.vocab.filter(v => !v.ignored && /^(der|die|das)\s+/i.test(v.display_form)), item = nouns[Math.floor(Math.random() * nouns.length)], m = item.display_form.match(/^(der|die|das)\s+([^,]+)/i);
-        blitzCurrentAns = m[1].toLowerCase(); document.getElementById('blitz-q-type').textContent = `اختر الأداة (${item.translation_ar})`; document.getElementById('blitz-question').textContent = `___ ${m[2].trim()}`;
-        optBox.className = 'grid grid-cols-3 gap-2'; optBox.innerHTML = ['der', 'die', 'das'].map(a => `<button onclick="answerBlitz('${a}')" class="py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-base font-black de-text text-white">${a}</button>`).join('');
-      } else {
-        const pool = [...db.vocab.filter(v => !v.ignored)].sort(() => Math.random() - 0.5).slice(0, 4), target = pool[0]; blitzCurrentAns = target.translation_ar;
-        document.getElementById('blitz-q-type').textContent = 'اختر المعنى:'; document.getElementById('blitz-question').innerHTML = colorizeGermanWord(target.display_form);
-        optBox.className = 'grid grid-cols-2 gap-2'; optBox.innerHTML = pool.sort(() => Math.random() - 0.5).map(p => `<button onclick="answerBlitz('${escapeHtml(p.translation_ar).replace(/'/g, "\\'")}')" class="py-3 px-2 rounded-2xl bg-slate-800 border border-slate-700 text-sm font-bold text-white">${escapeHtml(p.translation_ar)}</button>`).join('');
-      }
-    }
+    function nextBlitzQuestion() { if (!blitzActive) return; const optBox = document.getElementById('blitz-options'); if (blitzMode === 'articles') { const nouns = db.vocab.filter(v => !v.ignored && /^(der|die|das)\s+/i.test(v.display_form)), item = nouns[Math.floor(Math.random() * nouns.length)], m = item.display_form.match(/^(der|die|das)\s+([^,]+)/i); blitzCurrentAns = m[1].toLowerCase(); document.getElementById('blitz-q-type').textContent = `اختر الأداة (${item.translation_ar})`; document.getElementById('blitz-question').textContent = `___ ${m[2].trim()}`; optBox.className = 'grid grid-cols-3 gap-2'; optBox.innerHTML = ['der', 'die', 'das'].map(a => `<button onclick="answerBlitz('${a}')" class="py-3.5 rounded-2xl bg-slate-800 border border-slate-700 text-base font-black de-text text-white">${a}</button>`).join(''); } else { const pool = [...db.vocab.filter(v => !v.ignored)].sort(() => Math.random() - 0.5).slice(0, 4), target = pool[0]; blitzCurrentAns = target.translation_ar; document.getElementById('blitz-q-type').textContent = 'اختر المعنى:'; document.getElementById('blitz-question').innerHTML = colorizeGermanWord(target.display_form); optBox.className = 'grid grid-cols-2 gap-2'; optBox.innerHTML = pool.sort(() => Math.random() - 0.5).map(p => `<button onclick="answerBlitz('${escapeHtml(p.translation_ar).replace(/'/g, "\\'")}')" class="py-3 px-2 rounded-2xl bg-slate-800 border border-slate-700 text-sm font-bold text-white">${escapeHtml(p.translation_ar)}</button>`).join(''); } }
     function answerBlitz(ans) { if (!blitzActive) return; if (ans === blitzCurrentAns) { blitzScore += 10; blitzBossHp -= 10; playSuccessSfx(); if (blitzBossHp <= 0) { finishBlitz(true); return; } } else { blitzBossHp = Math.min(100, blitzBossHp + 5); playErrorSfx(); } updateBlitzHud(); nextBlitzQuestion(); }
     function finishBlitz(won) { stopBlitz(); const prevHs = Number(localStorage.getItem('de_vocab_blitz_hs') || 0); if (blitzScore > prevHs) localStorage.setItem('de_vocab_blitz_hs', String(blitzScore)); document.getElementById('blitz-highscore').textContent = Math.max(prevHs, blitzScore); const xpGain = won ? 50 : Math.min(35, Math.floor(blitzScore / 3)); if (xpGain > 0) { addXP(xpGain, 'agi', 1); saveDB(true); } if (won) playLevelUpSfx(); showToast(won ? `🏆 هزمت الزعيم! +${xpGain} XP` : `⏱ انتهى الوقت! نتيجتك ${blitzScore}`); }
     function stopBlitz() { blitzActive = false; clearInterval(blitzInterval); ['blitz-start-view', 'blitz-hud', 'blitz-arena'].forEach((id, i) => { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', i !== 0); }); }
@@ -1342,10 +1123,9 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
         const cList = []; chunksSnap.forEach(d => { const data = d.data(); if (Array.isArray(data.items)) cList.push({ index: data.index || 0, items: data.items }); }); cList.sort((a, b) => a.index - b.index);
         const cloudVocab = cList.flatMap(c => c.items);
         if (!metaSnap.exists() && !cloudVocab.length) { if (db.vocab.length) await syncToCloud(false); else setCloudStatus('☁️ متصل', 'ok'); return; }
-        const cm = metaSnap.exists() ? metaSnap.data() : {};
-        const mMap = new Map(); let dirty = false;
+        const cm = metaSnap.exists() ? metaSnap.data() : {}, mMap = new Map(); let dirty = false;
         cloudVocab.forEach(v => { v.type = normalizeType(v.type, v.display_form); if (!v.srs) v.srs = { due: new Date().toISOString(), interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' }; mMap.set(normalizeLemma(v.lemma), v); });
-        db.vocab.forEach(lv => { const k = normalizeLemma(lv.lemma); if (!mMap.has(k)) { mMap.set(k, lv); dirty = true; } else { const cv = mMap.get(k); if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) { cv.srs = lv.srs; dirty = true; } if (lv.ignored && !cv.ignored) { cv.ignored = true; dirty = true; } } });
+        db.vocab.forEach(lv => { const k = normalizeLemma(lv.lemma); if (!mMap.has(k)) { mMap.set(k, lv); dirty = true; } else { const cv = mMap.get(k); if ((lv.srs?.reps || 0) > (cv.srs?.reps || 0)) { cv.srs = lv.srs; dirty = true; } if (lv.ignored && !cv.ignored) { cv.ignored = true; dirty = true; } if (lv.similar_words && !cv.similar_words) { cv.similar_words = lv.similar_words; dirty = true; } } });
         db.vocab = Array.from(mMap.values());
         if (Array.isArray(cm.sentences) && cm.sentences.length > db.sentences.length) db.sentences = cm.sentences;
         if (Array.isArray(cm.weaknesses) && cm.weaknesses.length > db.weaknesses.length) db.weaknesses = cm.weaknesses;
@@ -1357,7 +1137,7 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
     onAuthStateChanged(auth, async (u) => { currentUser = u; updateAuthUI(u); if (u) await loadFromCloudAndMerge(u); });
     function forceCloudSync() { if (!currentUser) loginWithGoogle(); else syncToCloud(true); }
 
-    // ==================== HELPERS, BANK & DETAILED IMPORT ====================
+    // ==================== HELPERS, BANK & IMPORT ====================
     function normalizeType(r, d = '') { const t = (r || '').toLowerCase(); if (t.includes('trennbar')) return 'Trennbares Verb'; if (t.includes('zusammengesetzt') || t.includes('präposition')) return 'Zusammengesetztes Verb'; if (t.includes('redewendung') || t.includes('idiom')) return 'Redewendung'; if (t.includes('verbindung') || t.includes('konnektor')) return 'Verbindung'; if (t.includes('adverb')) return 'Adverb'; if (t.includes('adjektiv')) return 'Adjektiv'; if (t.includes('nomen')) return 'Nomen'; if (t.includes('verb')) return d.includes('|') ? 'Trennbares Verb' : d.includes('+') ? 'Zusammengesetztes Verb' : 'Verb'; return 'Nomen'; }
     function normalizeLemma(s) { return (s || '').trim().toLowerCase().replace(/^(der|die|das|ein|eine|sich)\s+/i, '').replace(/\|/g, '').replace(/\s+/g, ' '); }
     function getTodayKey() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
@@ -1379,21 +1159,14 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       if (currentTab !== tab) playWhoosh(); currentTab = tab;
       if (tab !== 'review') { stopHandsFree(); stopBlitz(); }
       if (tab === 'bank') renderBank(); if (tab === 'quests') renderQuestsUI(); if (tab === 'sentences') renderSentencesUI(); if (tab === 'system') renderSystemUI();
-      ['review', 'quests', 'sentences', 'bank', 'system', 'import', 'backup'].forEach(t => {
-        const v = document.getElementById(`view-${t}`); if (v) v.classList.toggle('hidden', t !== tab);
-        const b = document.getElementById(`tab-${t}`); if (b) b.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-cyan-400 scale-105 transition' : 'flex flex-col items-center py-1 rounded-xl text-slate-500 transition';
-      });
+      ['review', 'quests', 'sentences', 'bank', 'system', 'import', 'backup'].forEach(t => { const v = document.getElementById(`view-${t}`); if (v) v.classList.toggle('hidden', t !== tab); const b = document.getElementById(`tab-${t}`); if (b) b.className = t === tab ? 'flex flex-col items-center py-1 rounded-xl text-cyan-400 scale-105 transition' : 'flex flex-col items-center py-1 rounded-xl text-slate-500 transition'; });
     }
-
     function updateStats() {
       const total = db.vocab.length, due = db.vocab.filter(v => isCardDue(v)).length, td = db.stats.dailyLogs[getTodayKey()] || { reviewed: 0 };
-      document.getElementById('nav-count').textContent = total; document.getElementById('nav-due').textContent = due;
-      document.getElementById('nav-quests').textContent = db.quests.pending.length;
-      document.getElementById('hdr-streak').textContent = getActiveStreak();
-      document.getElementById('rev-stat-due').textContent = due; document.getElementById('rev-stat-today').textContent = td.reviewed;
-      document.getElementById('rev-stat-backlog').textContent = db.quests.pending.length;
-      document.getElementById('stat-total').textContent = total; document.getElementById('stat-high').textContent = db.vocab.filter(v => v.frequency === 'high').length;
-      document.getElementById('stat-ignored').textContent = db.vocab.filter(v => v.ignored).length;
+      document.getElementById('nav-count').textContent = total; document.getElementById('nav-due').textContent = due; document.getElementById('nav-quests').textContent = db.quests.pending.length;
+      document.getElementById('hdr-streak').textContent = getActiveStreak(); document.getElementById('rev-stat-due').textContent = due; document.getElementById('rev-stat-today').textContent = td.reviewed;
+      document.getElementById('rev-stat-backlog').textContent = db.quests.pending.length; document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-high').textContent = db.vocab.filter(v => v.frequency === 'high').length; document.getElementById('stat-ignored').textContent = db.vocab.filter(v => v.ignored).length;
       document.getElementById('stat-sentences').textContent = db.sentences.length;
     }
     function populateCategories() { const cats = [...new Set(db.vocab.map(v => v.category).filter(Boolean))].sort(); ['filter-category', 'rev-category'].forEach(id => { const s = document.getElementById(id), cur = s.value; s.innerHTML = '<option value="all">كل المجالات</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join(''); if (cats.includes(cur)) s.value = cur; }); }
@@ -1401,11 +1174,7 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
     function freqBadge(f) { return f === 'high' ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300">شائع</span>' : f === 'medium' ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300">متوسط</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">نادر</span>'; }
     function levelBadge(l) { return `<span class="px-2 py-0.5 rounded-full text-[11px] font-black de-text bg-violet-500/20 text-violet-300 border border-violet-400/30">${escapeHtml(l)}</span>`; }
     function escapeHtml(s) { return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function renderActivityStrip() {
-      const daysAr = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'], html = [];
-      for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, rev = db.stats.dailyLogs[k]?.reviewed || 0; html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-cyan-500/15 border-cyan-500/35' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[11px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-cyan-300' : 'text-slate-600'}">${rev}</div></div>`); }
-      document.getElementById('activity-strip').innerHTML = html.join('');
-    }
+    function renderActivityStrip() { const daysAr = ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'], html = []; for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, rev = db.stats.dailyLogs[k]?.reviewed || 0; html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-cyan-500/15 border-cyan-500/35' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[11px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-cyan-300' : 'text-slate-600'}">${rev}</div></div>`); } document.getElementById('activity-strip').innerHTML = html.join(''); }
 
     function resetBankPagination() { bankLimit = 40; }
     function loadMoreBankItems() { bankLimit += 40; renderBank(); }
@@ -1420,13 +1189,14 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       empty.classList.add('hidden'); more.classList.toggle('hidden', filtered.length <= bankLimit);
       list.innerHTML = filtered.slice(0, bankLimit).map(v => {
         const memPct = v.ignored ? 100 : Math.min(100, (v.srs?.reps || 0) * 25);
-        return `<article class="sys-card p-4 rounded-3xl flex flex-col justify-between gap-2.5 ${v.ignored ? 'opacity-70 border-emerald-500/30' : ''}"><div class="space-y-2"><div class="flex flex-wrap items-center justify-between gap-1.5"><div class="flex flex-wrap items-center gap-1">${levelBadge(v.level)} ${freqBadge(v.frequency)} ${typeBadge(v.type)} ${v.ignored ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">متقنة نهائياً</span>' : ''}</div><span class="text-[11px] text-slate-400">${escapeHtml(v.category)}</span></div><div class="flex items-start justify-between gap-2"><h3 dir="ltr" class="text-left text-lg font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3><div class="flex gap-1 shrink-0"><button onclick="explainWordById('${v.id}')" class="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs">✨</button><button onclick="wortfamilieById('${v.id}')" class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs">🌳</button><button onclick="speakWordById('${v.id}')" class="w-8 h-8 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-xs">🔊</button></div></div><div class="text-amber-300 font-bold text-base">${escapeHtml(v.translation_ar)}</div>${v.note ? `<div class="text-xs text-amber-200/90 bg-amber-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}${v.examples?.length ? `<div class="bg-slate-950/80 p-2.5 rounded-xl text-xs space-y-1.5 border border-slate-800"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-cyan-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p><div class="flex justify-end"><button onclick="saveExampleAsSentence('${escapeHtml(v.examples[0].de).replace(/'/g, "\\'")}', '${escapeHtml(v.examples[0].ar).replace(/'/g, "\\'")}')" class="text-[11px] text-cyan-300 font-bold">📌 حفظ كجملة</button></div></div>` : ''}</div><div class="space-y-1.5 pt-1"><div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-cyan-400 to-violet-500" style="width:${memPct}%"></div></div><div class="flex items-center justify-between text-xs text-slate-400"><span>الذاكرة: ${memPct}%</span><div class="flex gap-2.5"><button onclick="toggleIgnoreWord('${v.id}')" class="text-emerald-400 font-bold">${v.ignored ? '↩️ إعادة' : '🚫 استبعاد'}</button><button onclick="openEditModal('${v.id}')" class="text-cyan-400 font-bold">✏️</button><button onclick="deleteWord('${v.id}')" class="text-rose-400 font-bold">حذف</button></div></div></div></article>`;
+        const occBadge = `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-300 border border-amber-400/30 de-text">🔁 ×${v.occurrences || 1}</span>`;
+        return `<article class="sys-card p-4 rounded-3xl flex flex-col justify-between gap-2.5 ${v.ignored ? 'opacity-70 border-emerald-500/30' : ''}"><div class="space-y-2"><div class="flex flex-wrap items-center justify-between gap-1.5"><div class="flex flex-wrap items-center gap-1">${levelBadge(v.level)} ${freqBadge(v.frequency)} ${typeBadge(v.type)} ${occBadge} ${v.ignored ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">متقنة نهائياً</span>' : ''}</div><span class="text-[11px] text-slate-400">${escapeHtml(v.category)}</span></div><div class="flex items-start justify-between gap-2"><h3 dir="ltr" class="text-left text-lg font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3><div class="flex gap-1 shrink-0"><button onclick="explainWordById('${v.id}')" class="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs">✨</button><button onclick="wortfamilieById('${v.id}')" class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs">🌳</button><button onclick="speakWordById('${v.id}')" class="w-8 h-8 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 flex items-center justify-center text-xs">🔊</button></div></div><div class="text-amber-300 font-bold text-base">${escapeHtml(v.translation_ar)}</div>${v.similar_words ? `<div class="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-400/25 px-2.5 py-1.5 rounded-xl whitespace-pre-wrap">⚖️ ${escapeHtml(v.similar_words)}</div>` : ''}${v.note ? `<div class="text-xs text-cyan-200/90 bg-cyan-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}${v.examples?.length ? `<div class="bg-slate-950/80 p-2.5 rounded-xl text-xs space-y-1.5 border border-slate-800"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-cyan-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p><div class="flex justify-end"><button onclick="saveExampleAsSentence('${escapeHtml(v.examples[0].de).replace(/'/g, "\\'")}', '${escapeHtml(v.examples[0].ar).replace(/'/g, "\\'")}')" class="text-[11px] text-cyan-300 font-bold">📌 حفظ كجملة</button></div></div>` : ''}</div><div class="space-y-1.5 pt-1"><div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-cyan-400 to-violet-500" style="width:${memPct}%"></div></div><div class="flex items-center justify-between text-xs text-slate-400"><span>الذاكرة: ${memPct}%</span><div class="flex gap-2.5"><button onclick="toggleIgnoreWord('${v.id}')" class="text-emerald-400 font-bold">${v.ignored ? '↩️ إعادة' : '🚫 استبعاد'}</button><button onclick="openEditModal('${v.id}')" class="text-cyan-400 font-bold">✏️</button><button onclick="deleteWord('${v.id}')" class="text-rose-400 font-bold">حذف</button></div></div></div></article>`;
       }).join('');
     }
 
-    function openEditModal(id) { const v = db.vocab.find(x => x.id === id); if (!v) return; document.getElementById('edit-word-id').value = v.id; document.getElementById('edit-display').value = v.display_form || ''; document.getElementById('edit-ar').value = v.translation_ar || ''; document.getElementById('edit-note').value = v.note || ''; document.getElementById('edit-modal').classList.remove('hidden'); }
+    function openEditModal(id) { const v = db.vocab.find(x => x.id === id); if (!v) return; document.getElementById('edit-word-id').value = v.id; document.getElementById('edit-display').value = v.display_form || ''; document.getElementById('edit-ar').value = v.translation_ar || ''; document.getElementById('edit-similar').value = v.similar_words || ''; document.getElementById('edit-note').value = v.note || ''; document.getElementById('edit-modal').classList.remove('hidden'); }
     function closeEditModal() { document.getElementById('edit-modal').classList.add('hidden'); }
-    function saveWordEdit() { const v = db.vocab.find(x => x.id === document.getElementById('edit-word-id').value); if (!v) return; v.display_form = document.getElementById('edit-display').value.trim() || v.display_form; v.translation_ar = document.getElementById('edit-ar').value.trim() || v.translation_ar; v.note = document.getElementById('edit-note').value.trim(); closeEditModal(); saveDB(true); showToast('تم الحفظ! ✏️'); }
+    function saveWordEdit() { const v = db.vocab.find(x => x.id === document.getElementById('edit-word-id').value); if (!v) return; v.display_form = document.getElementById('edit-display').value.trim() || v.display_form; v.translation_ar = document.getElementById('edit-ar').value.trim() || v.translation_ar; v.similar_words = document.getElementById('edit-similar').value.trim(); v.note = document.getElementById('edit-note').value.trim(); closeEditModal(); saveDB(true); showToast('تم الحفظ! ✏️'); }
     function deleteWord(id) { if (!confirm('حذف المفردة؟')) return; db.vocab = db.vocab.filter(v => v.id !== id); saveDB(true); }
 
     function handleFileUpload(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { document.getElementById('json-paste-area').value = ev.target.result; if (!document.getElementById('podcast-title').value) document.getElementById('podcast-title').value = f.name.replace(/\.(json|txt)$/i, ''); }; r.readAsText(f); }
@@ -1435,15 +1205,14 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       const raw = document.getElementById('json-paste-area').value, title = document.getElementById('podcast-title').value.trim() || `بودكاست #${db.podcasts.length + 1}`;
       if (!raw.trim()) return;
       let parsed; try { parsed = JSON.parse(raw.trim().replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '')); } catch (err) { showToast('خطأ في صيغة JSON'); return; }
-      const vocabItems = Array.isArray(parsed) ? parsed : (parsed.vocabulary || []);
-      const totalInFile = vocabItems.length;
+      const vocabItems = Array.isArray(parsed) ? parsed : (parsed.vocabulary || []), totalInFile = vocabItems.length;
       let newAdded = 0, mergedCount = 0;
       const map = new Map(); db.vocab.forEach(v => map.set(normalizeLemma(v.lemma), v)); const nowIso = new Date().toISOString();
       vocabItems.forEach(item => {
         const lm = normalizeLemma(item.lemma || item.display_form); if (!lm || !item.display_form) return;
         const ex = (item.example_de || '').trim() ? { de: item.example_de.trim(), ar: (item.example_ar || '').trim(), podcast: title } : null;
-        if (map.has(lm)) { const exi = map.get(lm); exi.occurrences = (exi.occurrences || 1) + 1; if (ex && !exi.examples.some(x => x.de.toLowerCase() === ex.de.toLowerCase())) exi.examples.push(ex); mergedCount++; }
-        else { const entry = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), lemma: lm, display_form: item.display_form.trim(), type: normalizeType(item.type, item.display_form), category: (item.category || 'عام').trim(), level: (item.level || 'B1').toUpperCase().trim(), frequency: (item.frequency || 'medium').toLowerCase().trim(), translation_ar: (item.translation_ar || '').trim(), examples: ex ? [ex] : [], occurrences: 1, dateAdded: nowIso, srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' } }; db.vocab.unshift(entry); map.set(lm, entry); newAdded++; }
+        if (map.has(lm)) { const exi = map.get(lm); exi.occurrences = (exi.occurrences || 1) + 1; if (ex && !exi.examples.some(x => x.de.toLowerCase() === ex.de.toLowerCase())) exi.examples.push(ex); if (item.similar_words && !exi.similar_words) exi.similar_words = item.similar_words; mergedCount++; }
+        else { const entry = { id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now() + Math.random()), lemma: lm, display_form: item.display_form.trim(), type: normalizeType(item.type, item.display_form), category: (item.category || 'عام').trim(), level: (item.level || 'B1').toUpperCase().trim(), frequency: (item.frequency || 'medium').toLowerCase().trim(), translation_ar: (item.translation_ar || '').trim(), similar_words: (item.similar_words || '').trim(), examples: ex ? [ex] : [], occurrences: 1, dateAdded: nowIso, srs: { due: nowIso, interval: 0, ease: 2.5, reps: 0, lapses: 0, state: 'new' } }; db.vocab.unshift(entry); map.set(lm, entry); newAdded++; }
       });
       db.podcasts.unshift({ id: String(Date.now()), title, date: new Date().toLocaleDateString('ar-EG'), totalInFile, newAdded, merged: mergedCount });
       if (!silent) addXP(30, 'int', 2); saveDB(true); resetImportForm();
@@ -1452,27 +1221,21 @@ ${realSentences || 'لا توجد جمل مضافة بعد'}
       if (!silent && resBox) { resBox.className = 'p-3.5 rounded-2xl text-xs bg-emerald-500/15 text-emerald-200 border border-emerald-500/35 leading-relaxed'; resBox.innerHTML = reportHtml; resBox.classList.remove('hidden'); }
       showToast(`الإجمالي ${totalInFile} ← أُضيف ${newAdded} (وتكرر ${mergedCount})`);
     }
-    function renderPodcastHistory() {
-      const c = document.getElementById('podcast-history');
-      if (!db.podcasts.length) { c.innerHTML = '<p class="text-slate-500">لا يوجد استيراد بعد.</p>'; return; }
-      c.innerHTML = db.podcasts.map(p => `<div class="flex flex-wrap justify-between gap-1 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800"><span class="font-bold text-white">${escapeHtml(p.title)}</span><span class="text-cyan-300 font-bold">الإجمالي ${p.totalInFile || (p.newAdded + (p.merged || 0))} • جديد +${p.newAdded || 0} • مكرر ${p.merged || 0}</span></div>`).join('');
-    }
+    function renderPodcastHistory() { const c = document.getElementById('podcast-history'); if (!db.podcasts.length) { c.innerHTML = '<p class="text-slate-500">لا يوجد استيراد بعد.</p>'; return; } c.innerHTML = db.podcasts.map(p => `<div class="flex flex-wrap justify-between gap-1 p-2.5 rounded-xl bg-slate-900/80 border border-slate-800"><span class="font-bold text-white">${escapeHtml(p.title)}</span><span class="text-cyan-300 font-bold">الإجمالي ${p.totalInFile || (p.newAdded + (p.merged || 0))} • جديد +${p.newAdded || 0} • مكرر ${p.merged || 0}</span></div>`).join(''); }
     function exportBackup() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = `system-vocab-${getTodayKey()}.json`; a.click(); }
     function restoreBackup(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => { try { const p = JSON.parse(ev.target.result); if (!Array.isArray(p.vocab)) throw 0; db = p; saveDB(true); showToast('تمت الاستعادة! ✅'); } catch (err) { alert('ملف غير صالح'); } }; r.readAsText(f); }
     function clearAllData() { if (!confirm('مسح جميع البيانات؟')) return; localStorage.removeItem(STORAGE_KEY); db = loadLocalDB(); saveDB(true); }
     function loadSampleData() {
       const s = { vocabulary: [
-        { lemma: "voraussetzung", display_form: "die Voraussetzung, die Voraussetzungen", type: "Nomen", category: "العمل", level: "B2", frequency: "high", translation_ar: "شرط أساسي", example_de: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung.", example_ar: "إتقان الألمانية شرط أساسي مهم." },
-        { lemma: "einfluss", display_form: "der Einfluss, die Einflüsse", type: "Nomen", category: "المجتمع", level: "B2", frequency: "high", translation_ar: "تأثير / نفوذ", example_de: "Das hat einen großen Einfluss auf unsere Entscheidung.", example_ar: "لهذا تأثير كبير على قرارنا." },
-        { lemma: "ergebnis", display_form: "das Ergebnis, die Ergebnisse", type: "Nomen", category: "التعليم", level: "B1", frequency: "high", translation_ar: "نتيجة", example_de: "Das Ergebnis der Prüfung war hervorragend.", example_ar: "كانت نتيجة الامتحان رائعة." },
-        { lemma: "anfangen", display_form: "an|fangen mit + Dat", type: "Trennbares Verb", category: "الوقت", level: "A2", frequency: "high", translation_ar: "يبدأ بـ", example_de: "Wir fangen sofort mit dem Training an.", example_ar: "سنبدأ بالتدريب فوراً." }
+        { lemma: "voraussetzung", display_form: "die Voraussetzung, die Voraussetzungen", type: "Nomen", category: "العمل", level: "B2", frequency: "high", translation_ar: "شرط أساسي", similar_words: "• die Bedingung = شرط تعاقدي عام\n• die Anforderung = متطلب وظيفي", example_de: "Gute Deutschkenntnisse sind eine wichtige Voraussetzung.", example_ar: "إتقان الألمانية شرط أساسي مهم." },
+        { lemma: "einfluss", display_form: "der Einfluss, die Einflüsse", type: "Nomen", category: "المجتمع", level: "B2", frequency: "high", translation_ar: "تأثير / نفوذ", similar_words: "• die Auswirkung = أثر أو نتيجة لاحقة\n• die Wirkung = مفعول (مثل الدواء)", example_de: "Das hat einen großen Einfluss auf unsere Entscheidung.", example_ar: "لهذا تأثير كبير على قرارنا." }
       ] };
       document.getElementById('podcast-title').value = 'عينة B2'; document.getElementById('json-paste-area').value = JSON.stringify(s, null, 2); processUnifiedImport(true);
     }
 
     Object.assign(window, {
       loginWithGoogle, logoutFromGoogle, forceCloudSync, switchTab, toggleSfx,
-      saveGeminiKey, testGeminiConnection, explainCurrentCardAI, wortfamilieCurrentCardAI, explainWordById, wortfamilieById, closeAiModal,
+      saveGeminiKey, testGeminiConnection, explainCurrentCardAI, wortfamilieCurrentCardAI, generateSimilarWordsForCurrent, explainWordById, wortfamilieById, closeAiModal,
       saveQuestRegister, generateQuestsBatch, openQuestRunner, cancelActiveQuest, toggleVoiceInput, submitActiveQuest, clearGradedLog, dismissWeakness,
       saveExampleAsSentence, addManualSentence, deleteSavedSentence, setSentenceSpeed, speakSentenceById, lookupWordInstant, quickAddWord,
       setReviewMode, setReviewStyle, toggleHandsFree, startBlitz, answerBlitz, stopBlitz,
