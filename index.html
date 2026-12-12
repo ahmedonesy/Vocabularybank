@@ -33,6 +33,10 @@
       --accent-3: #FB923C;
     }
 
+    html {
+      font-size: 17.5px;
+    }
+
     html, body {
       font-family: 'Cairo', sans-serif;
       background-color: var(--bg-deep);
@@ -156,15 +160,15 @@
       <!-- Live Stats -->
       <div class="grid grid-cols-3 gap-2">
         <div class="pro-card p-3 rounded-2xl text-center">
-          <div class="text-[11px] text-slate-400 font-semibold">مستحق اليوم</div>
+          <div class="text-xs text-slate-400 font-semibold">مستحق اليوم</div>
           <div id="rev-stat-due" class="text-xl font-black text-sky-400 mt-0.5">0</div>
         </div>
         <div class="pro-card p-3 rounded-2xl text-center">
-          <div class="text-[11px] text-slate-400 font-semibold">راجعت اليوم</div>
+          <div class="text-xs text-slate-400 font-semibold">راجعت اليوم</div>
           <div id="rev-stat-today" class="text-xl font-black text-emerald-400 mt-0.5">0</div>
         </div>
         <div class="pro-card p-3 rounded-2xl text-center">
-          <div class="text-[11px] text-slate-400 font-semibold">وقت الجلسة</div>
+          <div class="text-xs text-slate-400 font-semibold">وقت الجلسة</div>
           <div id="rev-session-timer" class="text-xl font-black text-amber-400 mt-0.5 de-text">00:00</div>
         </div>
       </div>
@@ -172,7 +176,7 @@
       <!-- Mode Switcher (Anki / Hands-Free / Blitz Boss) -->
       <div class="grid grid-cols-3 gap-2">
         <button onclick="setReviewMode('anki')" id="mode-btn-anki" class="py-2.5 px-2 rounded-2xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">
-          🧠 مراجعة Anki
+          🧠 مراجعة ذكية
         </button>
         <button onclick="setReviewMode('handsfree')" id="mode-btn-handsfree" class="py-2.5 px-2 rounded-2xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
           🚶 صوتي بدون لمس
@@ -182,11 +186,34 @@
         </button>
       </div>
 
-      <!-- MODE A: ANKI SETUP -->
-      <div id="review-setup" class="pro-card p-4 rounded-3xl space-y-3">
+      <!-- MODE A: SMART REVIEW SETUP -->
+      <div id="review-setup" class="pro-card p-4 rounded-3xl space-y-3.5">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-white">إعدادات جلسة المراجعة</h2>
+          <h2 class="text-base font-extrabold text-white">إعدادات جلسة المراجعة</h2>
           <span id="review-matching-count" class="text-xs font-bold text-sky-400">0 بطاقة جاهزة</span>
+        </div>
+
+        <!-- Review Style Selector: Self-Rating vs Multiple Choice -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-bold text-slate-300">طريقة المراجعة:</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="setReviewStyle('self')" id="style-btn-self" class="py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition">
+              📋 تقييم ذاتي (صعب / سهل)
+            </button>
+            <button type="button" onclick="setReviewStyle('mcq')" id="style-btn-mcq" class="py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition">
+              🎯 اختيار من متعدد (تفاعلي)
+            </button>
+          </div>
+        </div>
+
+        <!-- Sort Order Selector -->
+        <div class="space-y-1">
+          <label class="block text-xs font-bold text-slate-300">ترتيب ظهور المفردات:</label>
+          <select id="rev-sort" onchange="updateReviewPreview()" class="px-3 py-2.5 rounded-xl border text-xs w-full font-bold">
+            <option value="easy_first" selected>📈 الأسهل فالأصعب (A1 ← C2 + الأكثر شيوعاً أولاً)</option>
+            <option value="hard_first">🔥 الأصعب أولاً (التركيز على الكلمات الصعبة)</option>
+            <option value="random">🔀 ترتيب عشوائي</option>
+          </select>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -231,7 +258,7 @@
         </button>
       </div>
 
-      <!-- ANKI ACTIVE ARENA -->
+      <!-- ACTIVE REVIEW ARENA -->
       <div id="review-arena" class="hidden space-y-3">
         <div class="flex items-center justify-between text-xs text-slate-400 px-1">
           <div class="flex items-center gap-2">
@@ -245,13 +272,13 @@
           <div class="glow-border-inner p-5 sm:p-7 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div id="card-badges" class="flex flex-wrap items-center gap-1.5"></div>
-              <span id="card-category" class="text-[11px] text-slate-400 font-semibold"></span>
+              <span id="card-category" class="text-xs text-slate-400 font-semibold"></span>
             </div>
 
             <div class="py-4 text-center space-y-3">
               <div class="flex items-center justify-center gap-2.5">
                 <h3 id="card-front-word" dir="ltr" class="text-2xl sm:text-3xl font-black text-white de-text break-words leading-snug"></h3>
-                <button onclick="speakCurrentWord()" class="w-10 h-10 shrink-0 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-base">🔊</button>
+                <button onclick="speakCurrentWord()" class="w-11 h-11 shrink-0 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-lg">🔊</button>
               </div>
 
               <div id="card-hint-wrapper" class="hidden">
@@ -259,28 +286,36 @@
                   إظهار جملة البودكاست كتلميح
                 </button>
                 <div id="card-hint-box" class="hidden bg-slate-900/90 p-3 rounded-xl border border-slate-700/70 mt-2 flex items-center justify-between gap-2">
-                  <p id="card-hint-text" dir="ltr" class="text-left text-xs sm:text-sm text-slate-300 de-text leading-relaxed flex-1"></p>
-                  <button onclick="speakCurrentExample(0)" class="shrink-0 text-sky-400 text-sm px-2 py-1">🔊</button>
+                  <p id="card-hint-text" dir="ltr" class="text-left text-sm text-slate-200 de-text leading-relaxed flex-1"></p>
+                  <button onclick="speakCurrentExample(0)" class="shrink-0 text-sky-400 text-base px-2 py-1">🔊</button>
                 </div>
               </div>
             </div>
 
+            <!-- Self-Rating Reveal Button -->
             <div id="card-reveal-wrap">
               <button onclick="revealAnswer()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">
                 إظهار الإجابة والترجمة
               </button>
             </div>
 
+            <!-- Multiple Choice Options (Interactive SRS Mode) -->
+            <div id="card-mcq-wrap" class="hidden space-y-2.5">
+              <div class="text-xs text-center text-slate-400 font-bold">اختر المعنى الصحيح:</div>
+              <div id="card-mcq-options" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
             <div id="card-back" class="hidden space-y-4 border-t border-slate-800 pt-4">
               <div class="text-center space-y-2">
-                <div class="text-[11px] text-slate-400 font-semibold">المعنى بالعربية</div>
-                <div id="card-translation" class="text-xl font-black text-amber-300"></div>
+                <div id="card-mcq-feedback" class="hidden text-xs font-black px-3 py-1.5 rounded-xl"></div>
+                <div class="text-xs text-slate-400 font-semibold">المعنى بالعربية</div>
+                <div id="card-translation" class="text-2xl font-black text-amber-300"></div>
                 <div id="card-note-box" class="hidden text-xs bg-amber-500/10 border border-amber-400/30 text-amber-200 px-3 py-2 rounded-xl"></div>
                 <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
-                  <button onclick="explainCurrentCardAI()" class="px-3 py-1 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-[11px] font-bold">
+                  <button onclick="explainCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-violet-500/15 border border-violet-400/40 text-violet-200 text-xs font-bold">
                     ✨ اشرحلي بالذكاء
                   </button>
-                  <button onclick="wortfamilieCurrentCardAI()" class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-[11px] font-bold">
+                  <button onclick="wortfamilieCurrentCardAI()" class="px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-200 text-xs font-bold">
                     🌳 عائلة الكلمة
                   </button>
                 </div>
@@ -288,26 +323,34 @@
 
               <div id="card-examples" class="space-y-2"></div>
 
-              <div class="pt-1">
-                <div class="text-[11px] text-center text-slate-400 font-semibold mb-2">كيف كان تذكّرك للمفردة؟</div>
+              <!-- Manual Self-Rating Buttons -->
+              <div id="card-self-ratings" class="pt-1">
+                <div class="text-xs text-center text-slate-400 font-semibold mb-2">كيف كان تذكّرك للمفردة؟</div>
                 <div class="grid grid-cols-4 gap-1.5">
                   <button onclick="rateCard(1)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300">
                     <span class="text-xs font-extrabold">مرة أخرى</span>
-                    <span id="lbl-rate-1" class="text-[10px] opacity-80 mt-0.5">10 د</span>
+                    <span id="lbl-rate-1" class="text-[11px] opacity-80 mt-0.5">10 د</span>
                   </button>
                   <button onclick="rateCard(2)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300">
                     <span class="text-xs font-extrabold">صعب</span>
-                    <span id="lbl-rate-2" class="text-[10px] opacity-80 mt-0.5">1 ي</span>
+                    <span id="lbl-rate-2" class="text-[11px] opacity-80 mt-0.5">1 ي</span>
                   </button>
                   <button onclick="rateCard(3)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300">
                     <span class="text-xs font-extrabold">جيد</span>
-                    <span id="lbl-rate-3" class="text-[10px] opacity-80 mt-0.5">4 ي</span>
+                    <span id="lbl-rate-3" class="text-[11px] opacity-80 mt-0.5">4 ي</span>
                   </button>
                   <button onclick="rateCard(4)" class="flex flex-col items-center py-2.5 px-1 rounded-xl bg-sky-500/15 border border-sky-500/30 text-sky-300">
                     <span class="text-xs font-extrabold">سهل</span>
-                    <span id="lbl-rate-4" class="text-[10px] opacity-80 mt-0.5">6 ي</span>
+                    <span id="lbl-rate-4" class="text-[11px] opacity-80 mt-0.5">6 ي</span>
                   </button>
                 </div>
+              </div>
+
+              <!-- MCQ Next Button -->
+              <div id="card-mcq-next-wrap" class="hidden pt-1">
+                <button onclick="showNextCard()" class="w-full py-3.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">
+                  البطاقة التالية ←
+                </button>
               </div>
             </div>
           </div>
@@ -321,11 +364,11 @@
             <h2 class="text-base font-black text-white">🚶 وضع المشي بدون لمس (Hands-Free)</h2>
             <p class="text-xs text-slate-400">ينطق الكلمة الألمانية ← يمنحك 4 ثوانٍ للتذكر ← يعرض المعنى وينطق المثال تلقائياً.</p>
           </div>
-          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 min-h-[140px] flex flex-col items-center justify-center gap-2">
-            <div id="hf-status" class="text-[11px] font-bold text-sky-400">جاهز للبدء</div>
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 min-h-[150px] flex flex-col items-center justify-center gap-2">
+            <div id="hf-status" class="text-xs font-bold text-sky-400">جاهز للبدء</div>
             <div id="hf-word" dir="ltr" class="text-2xl font-black text-white de-text">—</div>
-            <div id="hf-meaning" class="text-base font-bold text-amber-300"></div>
-            <div id="hf-example" dir="ltr" class="text-xs text-slate-400 de-text"></div>
+            <div id="hf-meaning" class="text-lg font-bold text-amber-300"></div>
+            <div id="hf-example" dir="ltr" class="text-sm text-slate-300 de-text"></div>
           </div>
           <div class="flex gap-2 justify-center">
             <button id="hf-toggle-btn" onclick="toggleHandsFree()" class="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">
@@ -341,11 +384,11 @@
           <div class="flex items-center justify-between">
             <div>
               <h2 class="text-base font-black text-white">⚔️ تحدي السرعة والقواعد (60 ثانية)</h2>
-              <p class="text-[11px] text-slate-400">اهزم الزعيم عبر أدوات التعريف (der/die/das) ومعاني كلماتك!</p>
+              <p class="text-xs text-slate-400">اهزم الزعيم عبر أدوات التعريف (der/die/das) ومعاني كلماتك!</p>
             </div>
             <div class="text-left">
-              <div class="text-[10px] text-slate-400">أعلى رقم</div>
-              <div id="blitz-highscore" class="text-sm font-black text-amber-400 de-text">0</div>
+              <div class="text-[11px] text-slate-400">أعلى رقم</div>
+              <div id="blitz-highscore" class="text-base font-black text-amber-400 de-text">0</div>
             </div>
           </div>
 
@@ -371,7 +414,7 @@
           </div>
 
           <div id="blitz-arena" class="hidden space-y-3 text-center">
-            <div id="blitz-q-type" class="text-[11px] font-bold text-slate-400"></div>
+            <div id="blitz-q-type" class="text-xs font-bold text-slate-400"></div>
             <div id="blitz-question" dir="ltr" class="text-2xl font-black text-white de-text py-3"></div>
             <div id="blitz-options" class="grid grid-cols-2 gap-2"></div>
             <button onclick="stopBlitz()" class="text-xs text-rose-400 font-bold pt-2">إيقاف التحدي</button>
@@ -383,7 +426,7 @@
       <div id="review-done" class="hidden pro-card rounded-3xl border-emerald-500/40 p-8 text-center space-y-3">
         <div class="text-4xl">🏆⚡</div>
         <h3 class="text-lg font-black text-white">أحسنت! أنهيت جلسة المراجعة!</h3>
-        <p class="text-xs text-slate-300">ارتفع مستواك وتطورت نواة الطاقة وتمت المزامنة السحابية.</p>
+        <p class="text-sm text-slate-300">ارتفع مستواك وتطورت نواة الطاقة وتمت المزامنة السحابية.</p>
         <button onclick="endReviewSession()" class="px-6 py-2.5 bg-sky-500 text-slate-950 text-sm font-black rounded-xl">العودة</button>
       </div>
 
@@ -391,7 +434,7 @@
       <div class="pro-card p-4 rounded-3xl">
         <div class="flex items-center justify-between mb-3">
           <h3 class="text-xs font-bold text-slate-300">نشاط آخر 7 أيام</h3>
-          <span id="total-time-detail" class="text-[11px] text-slate-400 font-semibold"></span>
+          <span id="total-time-detail" class="text-xs text-slate-400 font-semibold"></span>
         </div>
         <div id="activity-strip" class="grid grid-cols-7 gap-1.5 text-center"></div>
       </div>
@@ -404,8 +447,8 @@
       <div class="pro-card p-4 rounded-3xl space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-sm font-extrabold text-white">🎧 استوديو الشادونغ الذكي</h2>
-            <p class="text-[11px] text-slate-400">اضغط على أي كلمة ألمانية داخل الجملة لشرحها وإضافتها لبنكك فوراً</p>
+            <h2 class="text-base font-extrabold text-white">🎧 استوديو الشادونغ الذكي</h2>
+            <p class="text-xs text-slate-400">اضغط على أي كلمة ألمانية داخل الجملة لشرحها وإضافتها لبنكك فوراً</p>
           </div>
           <button onclick="switchTab('import')" class="px-3.5 py-2 bg-sky-500 text-slate-950 text-xs font-black rounded-xl">+ حلقة</button>
         </div>
@@ -431,31 +474,31 @@
             <div id="sh-card-badges" class="flex flex-wrap items-center gap-1.5"></div>
             <div class="flex items-center gap-2 text-xs">
               <span id="sh-card-index" class="font-bold text-slate-400">1 / 1</span>
-              <button id="sh-btn-mastered" onclick="toggleShadowMastered()" class="px-2.5 py-1 rounded-full text-[11px] font-bold border transition">تمييز كمتقنة</button>
+              <button id="sh-btn-mastered" onclick="toggleShadowMastered()" class="px-2.5 py-1 rounded-full text-xs font-bold border transition">تمييز كمتقنة</button>
             </div>
           </div>
 
-          <div id="sh-status-banner" class="hidden p-3 rounded-2xl text-center text-xs sm:text-sm font-bold"></div>
+          <div id="sh-status-banner" class="hidden p-3 rounded-2xl text-center text-sm font-bold"></div>
 
           <div class="bg-slate-900/90 rounded-2xl p-4 border border-slate-800 space-y-3">
-            <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="flex items-center justify-between gap-2 text-xs">
               <button onclick="toggleShadowHideDe()" id="sh-btn-hide-de" class="text-sky-400 font-bold">إخفاء الألماني</button>
-              <span class="text-[10px] text-slate-500">اضغط أي كلمة للقاموس الفوري</span>
+              <span class="text-[11px] text-slate-500">اضغط أي كلمة للقاموس</span>
               <button onclick="toggleShadowHideAr()" id="sh-btn-hide-ar" class="text-slate-400 font-bold">إخفاء الترجمة</button>
             </div>
 
-            <div id="sh-sentence-de" dir="ltr" class="text-left text-lg sm:text-xl font-extrabold text-white de-text leading-relaxed break-words"></div>
-            <p id="sh-sentence-ar" class="text-sm font-bold text-amber-300 leading-relaxed"></p>
+            <div id="sh-sentence-de" dir="ltr" class="text-left text-xl font-extrabold text-white de-text leading-relaxed break-words"></div>
+            <p id="sh-sentence-ar" class="text-base font-bold text-amber-300 leading-relaxed"></p>
 
             <div id="sh-focus-box" class="hidden pt-2 border-t border-slate-800 space-y-1 text-xs">
               <div><span class="text-slate-400 font-semibold">التركيب الذهبي:</span> <span id="sh-focus-phrase" dir="ltr" class="de-text font-extrabold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded-md"></span></div>
-              <p id="sh-usage-note" class="text-slate-400 leading-relaxed"></p>
+              <p id="sh-usage-note" class="text-slate-300 leading-relaxed"></p>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="playShadowClip()" class="py-3 bg-slate-800 text-white font-bold text-xs sm:text-sm rounded-2xl border border-slate-700">▶️ استماع</button>
-            <button id="sh-btn-loop" onclick="toggleShadowLoop()" class="py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl">🔁 شادونغ ذكي</button>
+            <button onclick="playShadowClip()" class="py-3 bg-slate-800 text-white font-bold text-sm rounded-2xl border border-slate-700">▶️ استماع</button>
+            <button id="sh-btn-loop" onclick="toggleShadowLoop()" class="py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">🔁 شادونغ ذكي</button>
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -472,17 +515,17 @@
 
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 grid grid-cols-2 gap-2 text-center">
             <div class="space-y-1">
-              <div class="text-[10px] text-slate-400 font-bold">بداية القص: <span id="sh-start-lbl" class="de-text text-sky-300">00:00.0</span></div>
+              <div class="text-xs text-slate-400 font-bold">بداية القص: <span id="sh-start-lbl" class="de-text text-sky-300">00:00.0</span></div>
               <div class="flex items-center justify-center gap-1.5">
-                <button onclick="adjustShadowTime('start', -0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-bold de-text">-0.2s</button>
-                <button onclick="adjustShadowTime('start', 0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-bold de-text">+0.2s</button>
+                <button onclick="adjustShadowTime('start', -0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold de-text">-0.2s</button>
+                <button onclick="adjustShadowTime('start', 0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold de-text">+0.2s</button>
               </div>
             </div>
             <div class="space-y-1">
-              <div class="text-[10px] text-slate-400 font-bold">نهاية القص: <span id="sh-end-lbl" class="de-text text-sky-300">00:00.0</span></div>
+              <div class="text-xs text-slate-400 font-bold">نهاية القص: <span id="sh-end-lbl" class="de-text text-sky-300">00:00.0</span></div>
               <div class="flex items-center justify-center gap-1.5">
-                <button onclick="adjustShadowTime('end', -0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-bold de-text">-0.2s</button>
-                <button onclick="adjustShadowTime('end', 0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-[11px] font-bold de-text">+0.2s</button>
+                <button onclick="adjustShadowTime('end', -0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold de-text">-0.2s</button>
+                <button onclick="adjustShadowTime('end', 0.2)" class="px-2.5 py-1 bg-slate-800 border border-slate-700 rounded-lg text-xs font-bold de-text">+0.2s</button>
               </div>
             </div>
           </div>
@@ -499,10 +542,10 @@
     <!-- ==================== TAB 3: VOCABULARY BANK (PAGINATED + EDITABLE) ==================== -->
     <section id="view-bank" class="hidden space-y-3 view-enter">
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">إجمالي المفردات</div><div id="stat-total" class="text-xl font-black text-white mt-0.5">0</div></div>
-        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">شائعة ومهمة</div><div id="stat-high" class="text-xl font-black text-emerald-400 mt-0.5">0</div></div>
-        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">البودكاستات</div><div id="stat-podcasts" class="text-xl font-black text-sky-400 mt-0.5">0</div></div>
-        <div class="pro-card p-3 rounded-2xl"><div class="text-[11px] text-slate-400">أمثلة مدمجة</div><div id="stat-examples" class="text-xl font-black text-amber-400 mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">إجمالي المفردات</div><div id="stat-total" class="text-xl font-black text-white mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">شائعة ومهمة</div><div id="stat-high" class="text-xl font-black text-emerald-400 mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">البودكاستات</div><div id="stat-podcasts" class="text-xl font-black text-sky-400 mt-0.5">0</div></div>
+        <div class="pro-card p-3 rounded-2xl"><div class="text-xs text-slate-400">أمثلة مدمجة</div><div id="stat-examples" class="text-xl font-black text-amber-400 mt-0.5">0</div></div>
       </div>
 
       <div id="type-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
@@ -531,7 +574,7 @@
 
       <div id="vocab-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
       <div id="bank-load-more-wrap" class="hidden text-center pt-2">
-        <button onclick="loadMoreBankItems()" class="px-6 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-sky-300 text-xs font-extrabold">
+        <button onclick="loadMoreBankItems()" class="px-6 py-2.5 rounded-2xl bg-slate-800 border border-slate-700 text-sky-300 text-sm font-extrabold">
           عرض المزيد من المفردات ↓
         </button>
       </div>
@@ -547,12 +590,12 @@
         <div class="glow-border-inner p-4 sm:p-5 relative overflow-hidden bg-gradient-to-b from-[#0A1228] to-[#060A17]">
           <div class="flex items-center justify-between gap-2 relative z-10">
             <div>
-              <h2 class="text-sm sm:text-base font-black text-white">⚡ نواة الطلاقة المتطورة</h2>
+              <h2 class="text-base font-black text-white">⚡ نواة الطلاقة المتطورة</h2>
               <p id="core-stage-desc" class="text-xs text-sky-300 font-bold mt-0.5">الطور 1 • تأسيس القاعدة</p>
             </div>
             <div class="text-left bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-2xl">
               <div class="text-xs font-black text-amber-400 de-text">Lv.<span id="core-lvl">1</span></div>
-              <div class="text-[10px] text-sky-300 de-text"><span id="core-xp">0</span> / <span id="core-next-xp">100</span> XP</div>
+              <div class="text-[11px] text-sky-300 de-text"><span id="core-xp">0</span> / <span id="core-next-xp">100</span> XP</div>
             </div>
           </div>
 
@@ -564,10 +607,10 @@
             <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden" dir="ltr">
               <div id="core-xp-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-400 to-amber-400 rounded-full transition-all duration-500" style="width: 5%"></div>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span id="core-next-unlock">الطور القادم عند Lv.5</span>
               <div class="flex items-center gap-1.5">
-                <span class="text-[10px]">الثيم:</span>
+                <span class="text-xs">الثيم:</span>
                 <button onclick="setAppTheme('cyber')" class="w-5 h-5 rounded-full bg-sky-500 border-2 border-white/50" title="أزرق نينون"></button>
                 <button onclick="setAppTheme('emerald')" class="w-5 h-5 rounded-full bg-emerald-500 border-2 border-white/50" title="زمردي"></button>
                 <button onclick="setAppTheme('crimson')" class="w-5 h-5 rounded-full bg-rose-500 border-2 border-white/50" title="أحمر قرمزي"></button>
@@ -580,14 +623,14 @@
       <!-- AI ACTIVE LAB -->
       <div class="pro-card p-4 sm:p-5 rounded-3xl space-y-4">
         <div>
-          <h3 class="text-sm sm:text-base font-black text-white">🧪 مختبر الإنتاج النشط (Gemini AI)</h3>
-          <p class="text-[11px] text-slate-400 mt-0.5">حوّل مفرداتك من حفظ سلبي إلى كتابة وتعبير حقيقي بمستوى B2/C1</p>
+          <h3 class="text-base font-black text-white">🧪 مختبر الإنتاج النشط (Gemini AI)</h3>
+          <p class="text-xs text-slate-400 mt-0.5">حوّل مفرداتك من حفظ سلبي إلى كتابة وتعبير حقيقي بمستوى B2/C1</p>
         </div>
 
         <div class="grid grid-cols-3 gap-1.5">
-          <button onclick="openAiLabTool('sentence')" id="lab-tab-sentence" class="py-2 px-1 rounded-xl text-[11px] font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200">✍️ مصنع الجمل</button>
-          <button onclick="openAiLabTool('goethe')" id="lab-tab-goethe" class="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-400">📝 محاكي غوته</button>
-          <button onclick="openAiLabTool('story')" id="lab-tab-story" class="py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-400">📖 مولّد القصص</button>
+          <button onclick="openAiLabTool('sentence')" id="lab-tab-sentence" class="py-2 px-1 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200">✍️ مصنع الجمل</button>
+          <button onclick="openAiLabTool('goethe')" id="lab-tab-goethe" class="py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400">📝 محاكي غوته</button>
+          <button onclick="openAiLabTool('story')" id="lab-tab-story" class="py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400">📖 مولّد القصص</button>
         </div>
 
         <!-- Tool 1: Sentence Factory -->
@@ -597,42 +640,42 @@
             <button onclick="pickLabWords(3, 'sentence')" class="text-xs text-sky-400 font-bold">🔄 كلمات أخرى</button>
           </div>
           <div id="lab-sentence-words" class="flex flex-wrap gap-1.5"></div>
-          <textarea id="lab-sentence-input" rows="3" dir="ltr" placeholder="Schreib hier deinen Satz oder kurzen Absatz auf Deutsch..." class="w-full p-3 rounded-2xl border text-xs sm:text-sm de-text"></textarea>
-          <button onclick="evaluateLabSentence()" class="w-full py-2.5 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs rounded-2xl">
+          <textarea id="lab-sentence-input" rows="3" dir="ltr" placeholder="Schreib hier deinen Satz oder kurzen Absatz auf Deutsch..." class="w-full p-3 rounded-2xl border text-sm de-text"></textarea>
+          <button onclick="evaluateLabSentence()" class="w-full py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">
             ✨ صحّح جملتي وأعطني صياغة C1 (+25 XP)
           </button>
-          <div id="lab-sentence-result" class="hidden bg-slate-900/90 border border-sky-500/30 p-3.5 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+          <div id="lab-sentence-result" class="hidden bg-slate-900/90 border border-sky-500/30 p-3.5 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         </div>
 
         <!-- Tool 2: Goethe B2 Schreiben Trainer -->
         <div id="lab-panel-goethe" class="hidden space-y-3">
           <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl space-y-1.5">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-amber-400">موضوع Goethe B2 Schreiben Teil 1:</span>
+              <span class="text-xs font-bold text-amber-400">موضوع Goethe B2 Schreiben Teil 1:</span>
               <button onclick="pickGoetheTopic()" class="text-xs text-sky-400 font-bold">🔄 موضوع جديد</button>
             </div>
-            <p id="lab-goethe-topic" class="text-xs font-bold text-white leading-relaxed"></p>
-            <div class="text-[10px] text-slate-400 pt-1">وظّف هذه الكلمات من بنكك:</div>
+            <p id="lab-goethe-topic" class="text-sm font-bold text-white leading-relaxed de-text text-left"></p>
+            <div class="text-xs text-slate-400 pt-1">وظّف هذه الكلمات من بنكك:</div>
             <div id="lab-goethe-words" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <textarea id="lab-goethe-input" rows="5" dir="ltr" placeholder="Schreib deinen Forumsbeitrag (ca. 80-150 Wörter)..." class="w-full p-3 rounded-2xl border text-xs sm:text-sm de-text"></textarea>
-          <button onclick="evaluateGoetheText()" class="w-full py-2.5 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-extrabold text-xs rounded-2xl">
+          <textarea id="lab-goethe-input" rows="5" dir="ltr" placeholder="Schreib deinen Forumsbeitrag (ca. 80-150 Wörter)..." class="w-full p-3 rounded-2xl border text-sm de-text"></textarea>
+          <button onclick="evaluateGoetheText()" class="w-full py-3 bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-extrabold text-sm rounded-2xl">
             📝 قيّم نصي بمعايير Goethe B2 الرسمية (+40 XP)
           </button>
-          <div id="lab-goethe-result" class="hidden bg-slate-900/90 border border-violet-500/30 p-3.5 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+          <div id="lab-goethe-result" class="hidden bg-slate-900/90 border border-violet-500/30 p-3.5 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         </div>
 
         <!-- Tool 3: AI Story Mode -->
         <div id="lab-panel-story" class="hidden space-y-3">
           <p class="text-xs text-slate-300">يسحب التطبيق 7 كلمات جديدة أو صعبة من بنكك ويكتب بها قصة ألمانية قصيرة بمستوى B2/C1 مع نطق صوتي.</p>
-          <button onclick="generateAiStory()" class="w-full py-2.5 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-xs rounded-2xl">
+          <button onclick="generateAiStory()" class="w-full py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-slate-950 font-black text-sm rounded-2xl">
             📖 ولّد قصة جديدة من كلماتي (+20 XP)
           </button>
           <div id="lab-story-wrap" class="hidden space-y-2">
             <div class="flex justify-end">
-              <button onclick="speakGeneratedStory()" class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">🔊 استمع للقصة بالألمانية</button>
+              <button onclick="speakGeneratedStory()" class="px-3.5 py-1.5 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">🔊 استمع للقصة بالألمانية</button>
             </div>
-            <div id="lab-story-result" class="bg-slate-900/90 border border-emerald-500/30 p-4 rounded-2xl text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+            <div id="lab-story-result" class="bg-slate-900/90 border border-emerald-500/30 p-4 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
           </div>
         </div>
       </div>
@@ -646,50 +689,50 @@
           </div>
           <div class="flex items-center gap-2.5 bg-slate-900/90 border border-sky-500/30 px-4 py-2 rounded-2xl">
             <div class="text-center">
-              <div class="text-[10px] text-sky-400 font-bold">المستوى</div>
+              <div class="text-[11px] text-sky-400 font-bold">المستوى</div>
               <div id="ai-cefr-level" class="text-2xl font-black text-white de-text">A1</div>
             </div>
             <div class="h-8 w-px bg-slate-700"></div>
             <div class="text-center">
-              <div class="text-[10px] text-amber-400 font-bold">التقدم</div>
+              <div class="text-[11px] text-amber-400 font-bold">التقدم</div>
               <div id="ai-fluency-score" class="text-2xl font-black text-amber-300 de-text">0%</div>
             </div>
           </div>
         </div>
 
         <div class="space-y-1.5" dir="ltr">
-          <div class="flex justify-between text-[11px] font-bold text-slate-400 de-text">
+          <div class="flex justify-between text-xs font-bold text-slate-400 de-text">
             <span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span>
           </div>
           <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-800">
             <div id="ai-fluency-bar" class="h-full bg-gradient-to-r from-sky-500 via-indigo-500 to-emerald-400 rounded-full transition-all duration-700" style="width: 4%"></div>
           </div>
         </div>
-        <p id="ai-fluency-summary" class="text-xs text-slate-300 leading-relaxed"></p>
+        <p id="ai-fluency-summary" class="text-sm text-slate-300 leading-relaxed"></p>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">متقنة تماماً</div>
+            <div class="text-xs text-slate-400">متقنة تماماً</div>
             <div id="ai-m-mastered" class="text-lg font-black text-emerald-400 mt-0.5">0</div>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">قيد التعلم</div>
+            <div class="text-xs text-slate-400">قيد التعلم</div>
             <div id="ai-m-learning" class="text-lg font-black text-sky-400 mt-0.5">0</div>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">كلمات صعبة</div>
+            <div class="text-xs text-slate-400">كلمات صعبة</div>
             <div id="ai-m-leeches" class="text-lg font-black text-rose-400 mt-0.5">0</div>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800 text-center">
-            <div class="text-[11px] text-slate-400">قوة الذاكرة</div>
+            <div class="text-xs text-slate-400">قوة الذاكرة</div>
             <div id="ai-m-retention" class="text-lg font-black text-amber-400 mt-0.5 de-text">—</div>
           </div>
         </div>
 
-        <button onclick="runGeminiFluencyReport()" id="btn-gemini-report" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-xs rounded-2xl">
+        <button onclick="runGeminiFluencyReport()" id="btn-gemini-report" class="w-full py-3 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sky-300 font-extrabold text-sm rounded-2xl">
           ✨ اطلب خطة تشخيصية ذكية من Gemini
         </button>
-        <div id="gemini-report-box" class="hidden bg-slate-900/90 border border-sky-500/30 p-4 rounded-2xl text-xs text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        <div id="gemini-report-box" class="hidden bg-slate-900/90 border border-sky-500/30 p-4 rounded-2xl text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
       </div>
 
       <!-- Achievements -->
@@ -725,17 +768,17 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
             <label class="block text-xs font-bold text-sky-300 mb-1">1. ملف JSON *</label>
-            <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)" class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-sky-500/20 file:text-sky-300" />
+            <input id="json-file-input" type="file" accept=".json,.txt" onchange="handleFileUpload(event)" class="w-full text-xs text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sky-500/20 file:text-sky-300" />
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
             <label class="block text-xs font-bold text-amber-300 mb-1">2. ملف الصوت (MP3/M4A)</label>
-            <input id="uni-audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="handleUnifiedAudioSelect(event)" class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-amber-500/20 file:text-amber-300" />
-            <div id="uni-audio-status" class="text-[10px] text-slate-500 mt-1">اختياري للمفردات فقط</div>
+            <input id="uni-audio-file" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg" onchange="handleUnifiedAudioSelect(event)" class="w-full text-xs text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-amber-500/20 file:text-amber-300" />
+            <div id="uni-audio-status" class="text-[11px] text-slate-500 mt-1">اختياري للمفردات فقط</div>
           </div>
           <div class="bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
             <label class="block text-xs font-bold text-emerald-300 mb-1">3. ملف الـ SRT (دقة القص)</label>
-            <input id="uni-srt-file" type="file" accept=".srt,.txt" onchange="handleUnifiedSrtSelect(event)" class="w-full text-[11px] text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-emerald-500/20 file:text-emerald-300" />
-            <div id="uni-srt-status" class="text-[10px] text-slate-500 mt-1">يطابق srt_ids بالمللي ثانية</div>
+            <input id="uni-srt-file" type="file" accept=".srt,.txt" onchange="handleUnifiedSrtSelect(event)" class="w-full text-xs text-slate-400 file:ml-2 file:py-1.5 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-500/20 file:text-emerald-300" />
+            <div id="uni-srt-status" class="text-[11px] text-slate-500 mt-1">يطابق srt_ids بالمللي ثانية</div>
           </div>
         </div>
         <div>
@@ -743,7 +786,7 @@
           <textarea id="json-paste-area" rows="5" dir="ltr" placeholder='{ "vocabulary": [ ... ], "shadowing": [ ... ] }' class="w-full p-3 rounded-xl border text-xs font-mono"></textarea>
         </div>
         <div class="flex gap-2">
-          <button onclick="processUnifiedImport()" class="flex-1 py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-xs sm:text-sm rounded-2xl">⚡ استيراد ومعالجة الحلقة (+30 XP)</button>
+          <button onclick="processUnifiedImport()" class="flex-1 py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-black text-sm rounded-2xl">⚡ استيراد ومعالجة الحلقة (+30 XP)</button>
           <button onclick="resetImportForm()" class="px-4 py-3 bg-slate-800 text-slate-300 font-bold text-xs rounded-2xl">مسح</button>
         </div>
         <div id="import-result" class="hidden p-3.5 rounded-2xl text-xs"></div>
@@ -761,9 +804,9 @@
         <div class="glow-border-inner p-5 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="text-base font-black text-white">✨ مفتاح Gemini AI API</h2>
-            <span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">غير مفعّل</span>
+            <span id="gemini-key-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">غير مفعّل</span>
           </div>
-          <p class="text-xs text-slate-400 leading-relaxed">يُحفظ المفتاح على جهازك فقط. يكتشف التطبيق تلقائياً أفضل نموذج Gemini متاح لمفتاحك دون خطأ 404.</p>
+          <p class="text-xs text-slate-400 leading-relaxed">يُحفظ المفتاح على جهازك فقط. يكتشف التطبيق تلقائياً أفضل نموذج نصي متاح لمفتاحك دون خطأ 404 أو 400.</p>
           <div class="flex gap-2">
             <input id="gemini-api-input" type="password" dir="ltr" placeholder="AIzaSy..." class="flex-1 px-3 py-2.5 rounded-xl border text-xs font-mono" />
             <button onclick="saveGeminiKey()" class="px-4 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">حفظ</button>
@@ -830,10 +873,10 @@
     <div class="glow-border w-full max-w-lg">
       <div class="glow-border-inner p-5 space-y-3 max-h-[82vh] overflow-y-auto">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-          <h3 id="ai-modal-title" class="text-sm font-black text-sky-300">✨ Gemini AI</h3>
-          <button onclick="closeAiModal()" class="text-slate-400 hover:text-white text-sm font-bold px-2">✕</button>
+          <h3 id="ai-modal-title" class="text-base font-black text-sky-300">✨ Gemini AI</h3>
+          <button onclick="closeAiModal()" class="text-slate-400 hover:text-white text-base font-bold px-2">✕</button>
         </div>
-        <div id="ai-modal-body" class="text-xs sm:text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
+        <div id="ai-modal-body" class="text-sm text-slate-200 leading-relaxed whitespace-pre-wrap"></div>
         <div id="ai-modal-actions" class="hidden pt-2 border-t border-slate-800 flex justify-end"></div>
       </div>
     </div>
@@ -843,27 +886,27 @@
   <div id="edit-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="pro-card w-full max-w-md rounded-3xl p-5 space-y-3 border border-slate-700">
       <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-        <h3 class="text-sm font-black text-white">✏️ تعديل البطاقة والملاحظة</h3>
+        <h3 class="text-base font-black text-white">✏️ تعديل البطاقة والملاحظة</h3>
         <button onclick="closeEditModal()" class="text-slate-400 font-bold px-2">✕</button>
       </div>
       <input type="hidden" id="edit-word-id" />
-      <div class="space-y-2.5 text-xs">
+      <div class="space-y-2.5 text-sm">
         <div>
-          <label class="block text-slate-400 mb-1">الكلمة الألمانية (مع الأداة)</label>
+          <label class="block text-xs text-slate-400 mb-1">الكلمة الألمانية (مع الأداة)</label>
           <input id="edit-display" type="text" dir="ltr" class="w-full px-3 py-2 rounded-xl border de-text" />
         </div>
         <div>
-          <label class="block text-slate-400 mb-1">المعنى بالعربية</label>
+          <label class="block text-xs text-slate-400 mb-1">المعنى بالعربية</label>
           <input id="edit-ar" type="text" class="w-full px-3 py-2 rounded-xl border" />
         </div>
         <div>
-          <label class="block text-slate-400 mb-1">ملاحظة ذاكرة شخصية (تظهر لك أثناء المراجعة)</label>
+          <label class="block text-xs text-slate-400 mb-1">ملاحظة ذاكرة شخصية (تظهر لك أثناء المراجعة)</label>
           <textarea id="edit-note" rows="2" placeholder="مثال: أربطها بكلمة كذا، أو تنتبه لحرف الجر..." class="w-full p-2.5 rounded-xl border"></textarea>
         </div>
       </div>
       <div class="flex gap-2 pt-1">
-        <button onclick="saveWordEdit()" class="flex-1 py-2.5 bg-sky-500 text-slate-950 font-black text-xs rounded-xl">حفظ التعديلات</button>
-        <button onclick="closeEditModal()" class="px-4 py-2.5 bg-slate-800 text-slate-300 font-bold text-xs rounded-xl">إلغاء</button>
+        <button onclick="saveWordEdit()" class="flex-1 py-2.5 bg-sky-500 text-slate-950 font-black text-sm rounded-xl">حفظ التعديلات</button>
+        <button onclick="closeEditModal()" class="px-4 py-2.5 bg-slate-800 text-slate-300 font-bold text-sm rounded-xl">إلغاء</button>
       </div>
     </div>
   </div>
@@ -1010,7 +1053,7 @@
     }
     requestAnimationFrame(drawEnergyCore);
 
-    // ==================== GEMINI AI ENGINE (AUTO MODEL DISCOVERY - FIXES 404) ====================
+    // ==================== GEMINI AI ENGINE (STRICT TEXT MODEL DISCOVERY - FIXES 404 & 400 TTS) ====================
     let cachedGeminiModel = null;
     function getGeminiKey() { return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim(); }
     function updateGeminiKeyUI() {
@@ -1019,7 +1062,7 @@
       if (inp) inp.value = key;
       if (b) {
         b.textContent = key ? '✅ مفعّل وجاهز' : 'غير مفعّل';
-        b.className = key ? 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400';
+        b.className = key ? 'px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'px-2.5 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400';
       }
     }
     function saveGeminiKey() {
@@ -1040,10 +1083,16 @@
         const listData = await listRes.json();
         const valid = (listData.models || []).filter(m =>
           (m.supportedGenerationMethods || []).includes('generateContent') &&
-          m.name.includes('gemini')
+          m.name.includes('gemini') &&
+          !/(tts|image|audio|embedding|robotics|computer-use|vision|veo|imagen)/i.test(m.name)
         );
-        const preferred = valid.find(m => m.name.includes('flash')) || valid[0];
-        if (!preferred) throw new Error('لا يوجد نموذج متاح لهذا المفتاح');
+        const preferred =
+          valid.find(m => /models\/gemini-2\.5-flash$/i.test(m.name)) ||
+          valid.find(m => /models\/gemini-2\.0-flash$/i.test(m.name)) ||
+          valid.find(m => m.name.includes('flash') && !m.name.includes('lite')) ||
+          valid.find(m => m.name.includes('flash')) ||
+          valid[0];
+        if (!preferred) throw new Error('لا يوجد نموذج نصي متاح لهذا المفتاح');
         cachedGeminiModel = preferred.name;
       }
 
@@ -1118,8 +1167,8 @@
         document.getElementById(`lab-panel-${t}`).classList.toggle('hidden', t !== tool);
         const btn = document.getElementById(`lab-tab-${t}`);
         btn.className = t === tool
-          ? 'py-2 px-1 rounded-xl text-[11px] font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200'
-          : 'py-2 px-1 rounded-xl text-[11px] font-bold bg-slate-900 border border-slate-800 text-slate-400';
+          ? 'py-2 px-1 rounded-xl text-xs font-extrabold bg-sky-500/20 border border-sky-400/40 text-sky-200'
+          : 'py-2 px-1 rounded-xl text-xs font-bold bg-slate-900 border border-slate-800 text-slate-400';
       });
       if (tool === 'sentence' && !labSentenceTargets.length) pickLabWords(3, 'sentence');
       if (tool === 'goethe' && !labGoetheTargets.length) pickGoetheTopic();
@@ -1350,7 +1399,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         document.getElementById('blitz-q-type').textContent = 'اختر المعنى الصحيح بسرعة:';
         document.getElementById('blitz-question').innerHTML = colorizeGermanWord(target.display_form);
         optBox.className = 'grid grid-cols-2 gap-2';
-        optBox.innerHTML = pool.sort(() => Math.random() - 0.5).map(p => `<button onclick="answerBlitz('${escapeHtml(p.translation_ar).replace(/'/g, "\\'")}')" class="py-3 px-2 rounded-2xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-xs font-bold text-white">${escapeHtml(p.translation_ar)}</button>`).join('');
+        optBox.innerHTML = pool.sort(() => Math.random() - 0.5).map(p => `<button onclick="answerBlitz('${escapeHtml(p.translation_ar).replace(/'/g, "\\'")}')" class="py-3 px-2 rounded-2xl bg-slate-800 hover:bg-sky-500/20 border border-slate-700 text-sm font-bold text-white">${escapeHtml(p.translation_ar)}</button>`).join('');
       }
     }
 
@@ -1416,10 +1465,21 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
 
     let db = loadLocalDB();
     let currentTab = 'review', activeBankType = 'all', bankLimit = 40;
-    let reviewQueue = [], currentCard = null, sessionActive = false, sessionSeconds = 0, timerInterval = null, comboCount = 0, toastTimeout = null;
+    let reviewStyle = 'self', reviewQueue = [], currentCard = null, sessionActive = false, sessionSeconds = 0, timerInterval = null, comboCount = 0, mcqAnswered = false, toastTimeout = null;
     let pendingAudioFile = null, pendingSrtMap = null, activeEpisodeId = null, activeSentenceIdx = 0;
     let currentAudioUrl = null, hasActiveAudio = false, shadowSpeed = 1.0, shadowHideDe = false, shadowHideAr = false;
     let shadowPlayWatcher = null, shadowLoopActive = false, shadowPauseTimer = null, shadowCountdownInterval = null;
+
+    function setReviewStyle(style) {
+      reviewStyle = style;
+      ['self', 'mcq'].forEach(s => {
+        const b = document.getElementById(`style-btn-${s}`);
+        b.className = s === style
+          ? 'py-2.5 px-2 rounded-xl text-xs font-extrabold border bg-sky-500/20 border-sky-400/50 text-sky-200 transition'
+          : 'py-2.5 px-2 rounded-xl text-xs font-bold border bg-slate-900/80 border-slate-800 text-slate-400 transition';
+      });
+      playWhoosh();
+    }
 
     function getLevelInfo(totalXp) {
       let lvl = 1, rem = Math.max(0, Math.floor(totalXp || 0));
@@ -1505,12 +1565,12 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
 
       document.getElementById('ai-cefr-bars').innerHTML = levels.map(l => {
         const s = levelStats[l], pct = s.total ? Math.round((s.active / s.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="font-bold de-text text-sky-300">${l}</span><span class="text-slate-400">${s.active}/${s.total} (${pct}%)</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width:${pct}%"></div></div></div>`;
+        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="font-bold de-text text-sky-300">${l}</span><span class="text-slate-400">${s.active}/${s.total} (${pct}%)</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-indigo-500" style="width:${pct}%"></div></div></div>`;
       }).join('');
 
       document.getElementById('ai-type-bars').innerHTML = Object.entries(typeStats).map(([, s]) => {
         const pct = s.total ? Math.round((s.active / s.total) * 100) : 0;
-        return `<div class="space-y-1"><div class="flex justify-between text-[11px]"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.active}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-emerald-500 to-sky-400" style="width:${pct}%"></div></div></div>`;
+        return `<div class="space-y-1"><div class="flex justify-between text-xs"><span class="text-slate-300">${escapeHtml(s.label)}</span><span class="text-slate-400">${s.active}/${s.total}</span></div><div class="w-full h-1.5 bg-slate-900 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-emerald-500 to-sky-400" style="width:${pct}%"></div></div></div>`;
       }).join('');
 
       const streak = getActiveStreak();
@@ -1525,7 +1585,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       document.getElementById('achievements-grid').innerHTML = achs.map(a => `
         <div class="p-2.5 rounded-2xl border text-center ${a.ok ? 'bg-amber-500/15 border-amber-400/40 text-amber-200' : 'bg-slate-900/70 border-slate-800 text-slate-500 opacity-60'}">
           <div class="text-xl">${a.icon}</div>
-          <div class="text-[11px] font-bold mt-1">${a.title}</div>
+          <div class="text-xs font-bold mt-1">${a.title}</div>
         </div>
       `).join('');
     }
@@ -1714,10 +1774,10 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       const s = filtered[activeSentenceIdx];
       player.classList.remove('hidden');
       document.getElementById('sh-card-index').textContent = `${activeSentenceIdx + 1} / ${filtered.length}`;
-      document.getElementById('sh-card-badges').innerHTML = `${levelBadge(s.level)} <span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded-md text-[11px] font-bold">${escapeHtml(s.category)}</span> <span class="px-2 py-0.5 bg-sky-500/15 text-sky-300 rounded-md text-[11px] font-bold">🔁 ×${s.practiced || 0}</span>`;
+      document.getElementById('sh-card-badges').innerHTML = `${levelBadge(s.level)} <span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded-md text-xs font-bold">${escapeHtml(s.category)}</span> <span class="px-2 py-0.5 bg-sky-500/15 text-sky-300 rounded-md text-xs font-bold">🔁 ×${s.practiced || 0}</span>`;
       const mb = document.getElementById('sh-btn-mastered');
       mb.textContent = s.mastered ? '✅ متقنة' : 'تمييز كمتقنة';
-      mb.className = s.mastered ? 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'px-2.5 py-1 rounded-full text-[11px] font-bold border bg-slate-800 text-slate-300 border-slate-700';
+      mb.className = s.mastered ? 'px-2.5 py-1 rounded-full text-xs font-bold border bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'px-2.5 py-1 rounded-full text-xs font-bold border bg-slate-800 text-slate-300 border-slate-700';
 
       const deEl = document.getElementById('sh-sentence-de'), arEl = document.getElementById('sh-sentence-ar');
       deEl.innerHTML = s.sentence_de.split(/\s+/).map(w => `<span onclick="lookupShadowWord('${escapeHtml(w).replace(/'/g, "\\'")}')" class="clickable-word">${escapeHtml(w)}</span>`).join(' ');
@@ -1736,15 +1796,15 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       list.innerHTML = filtered.map((item, idx) => `
         <button onclick="selectShadowSentence(${idx})" class="w-full text-right p-3 rounded-2xl border transition flex items-start justify-between gap-2 ${idx === activeSentenceIdx ? 'bg-sky-500/15 border-sky-400/50' : 'pro-card hover:border-slate-600'}">
           <div class="min-w-0 flex-1 space-y-0.5">
-            <div class="flex items-center gap-1.5 text-[10px] text-slate-400">
+            <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
               <span class="font-bold text-sky-400">#${idx + 1}</span>
               <span class="de-text">${formatSecDisplay(item.startSec)}–${formatSecDisplay(item.endSec)}</span>
               ${item.mastered ? '<span class="text-emerald-400 font-bold">✅</span>' : ''}
             </div>
-            <p dir="ltr" class="text-left de-text text-xs font-bold text-white truncate">${escapeHtml(item.sentence_de)}</p>
-            <p class="text-[11px] text-slate-400 truncate">${escapeHtml(item.translation_ar)}</p>
+            <p dir="ltr" class="text-left de-text text-sm font-bold text-white truncate">${escapeHtml(item.sentence_de)}</p>
+            <p class="text-xs text-slate-400 truncate">${escapeHtml(item.translation_ar)}</p>
           </div>
-          <span class="shrink-0 text-xs mt-1">${idx === activeSentenceIdx ? '🎧' : '▶️'}</span>
+          <span class="shrink-0 text-sm mt-1">${idx === activeSentenceIdx ? '🎧' : '▶️'}</span>
         </button>
       `).join('');
     }
@@ -1755,14 +1815,14 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
     function setShadowStatus(t, tone) {
       const b = document.getElementById('sh-status-banner');
       if (!t) { b.classList.add('hidden'); return; }
-      b.className = `p-3 rounded-2xl text-center text-xs font-bold border ${tone === 'listen' ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`;
+      b.className = `p-3 rounded-2xl text-center text-sm font-bold border ${tone === 'listen' ? 'bg-sky-500/15 text-sky-300 border-sky-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`;
       b.textContent = t; b.classList.remove('hidden');
     }
     function stopShadowPlayback() {
       shadowLoopActive = false; clearInterval(shadowPlayWatcher); clearTimeout(shadowPauseTimer); clearInterval(shadowCountdownInterval);
       const el = document.getElementById('shadow-audio-el'); if (el) el.pause();
       const lb = document.getElementById('sh-btn-loop');
-      if (lb) { lb.textContent = '🔁 شادونغ ذكي'; lb.className = 'py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl'; }
+      if (lb) { lb.textContent = '🔁 شادونغ ذكي'; lb.className = 'py-3 bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-extrabold text-sm rounded-2xl'; }
       setShadowStatus(null);
     }
     function playCurrentSnippet(onDone) {
@@ -1786,7 +1846,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       if (!hasActiveAudio) { showToast('اربط ملف الصوت أولاً.'); return; }
       shadowLoopActive = true;
       const lb = document.getElementById('sh-btn-loop');
-      lb.textContent = '⏹️ إيقاف الشادونغ'; lb.className = 'py-3 bg-rose-600 text-white font-extrabold text-xs sm:text-sm rounded-2xl';
+      lb.textContent = '⏹️ إيقاف الشادونغ'; lb.className = 'py-3 bg-rose-600 text-white font-extrabold text-sm rounded-2xl';
       const run = () => {
         if (!shadowLoopActive) return;
         playCurrentSnippet((s) => {
@@ -1905,7 +1965,10 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
     onAuthStateChanged(auth, async (u) => { currentUser = u; updateAuthUI(u); if (u) await loadFromCloudAndMerge(u); });
     function forceCloudSync() { if (!currentUser) loginWithGoogle(); else syncToCloud(true); }
 
-    // ==================== CORE HELPERS & ANKI ====================
+    // ==================== CORE HELPERS, SMART SORTING & REVIEW ====================
+    const LEVEL_RANK = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, C2: 6 };
+    const FREQ_RANK = { high: 1, medium: 2, low: 3 };
+
     function normalizeType(r, d = '') {
       const t = (r || '').toLowerCase();
       if (t.includes('trennbar')) return 'Trennbares Verb';
@@ -1996,9 +2059,24 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
 
     function getMatchingReviewCards() {
       const typ = document.getElementById('rev-type').value, lvl = document.getElementById('rev-level').value, freq = document.getElementById('rev-freq').value, cat = document.getElementById('rev-category').value, cram = document.getElementById('rev-cram-mode').checked;
-      return db.vocab.filter(v => (typ === 'all' || v.type === typ) && (lvl === 'all' || v.level === lvl) && (freq === 'all' || v.frequency === freq) && (cat === 'all' || v.category === cat) && (cram || isCardDue(v)))
-        .sort((a, b) => (a.srs?.ease || 2.5) - (b.srs?.ease || 2.5));
+      const sortMode = document.getElementById('rev-sort')?.value || 'easy_first';
+      const list = db.vocab.filter(v => (typ === 'all' || v.type === typ) && (lvl === 'all' || v.level === lvl) && (freq === 'all' || v.frequency === freq) && (cat === 'all' || v.category === cat) && (cram || isCardDue(v)));
+
+      if (sortMode === 'easy_first') {
+        return list.sort((a, b) => {
+          const la = LEVEL_RANK[a.level] || 3, lb = LEVEL_RANK[b.level] || 3;
+          if (la !== lb) return la - lb;
+          const fa = FREQ_RANK[a.frequency] || 2, fb = FREQ_RANK[b.frequency] || 2;
+          if (fa !== fb) return fa - fb;
+          return (b.srs?.ease || 2.5) - (a.srs?.ease || 2.5);
+        });
+      }
+      if (sortMode === 'hard_first') {
+        return list.sort((a, b) => (a.srs?.ease || 2.5) - (b.srs?.ease || 2.5) || (b.srs?.lapses || 0) - (a.srs?.lapses || 0));
+      }
+      return list.sort(() => Math.random() - 0.5);
     }
+
     function updateReviewPreview() { document.getElementById('review-matching-count').textContent = `${getMatchingReviewCards().length} بطاقة جاهزة`; }
     function computeNextSrs(srs, r) {
       let { interval = 0, ease = 2.5, reps = 0, lapses = 0 } = srs || {}; let ms = 0, label = '';
@@ -2011,6 +2089,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
 
     function startReviewSession() {
       const c = getMatchingReviewCards(); if (!c.length) { showToast('لا توجد بطاقات! فعّل «تدريب حر».'); return; }
+      if (reviewStyle === 'mcq' && db.vocab.length < 4) { showToast('وضع الاختيار من متعدد يحتاج 4 مفردات في البنك على الأقل.'); return; }
       playWhoosh(); reviewQueue = [...c]; sessionActive = true; sessionSeconds = 0; comboCount = 0;
       document.getElementById('review-setup').classList.add('hidden');
       document.getElementById('review-done').classList.add('hidden');
@@ -2019,9 +2098,23 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
     }
     function endReviewSession() { sessionActive = false; stopTimer(); reviewQueue = []; currentCard = null; document.getElementById('review-arena').classList.add('hidden'); document.getElementById('review-done').classList.add('hidden'); document.getElementById('review-setup').classList.remove('hidden'); saveDB(true); }
 
+    function buildMcqOptions(card) {
+      const correct = card.translation_ar;
+      const sameType = db.vocab.filter(v => v.id !== card.id && v.translation_ar && v.translation_ar !== correct && v.type === card.type);
+      const others = db.vocab.filter(v => v.id !== card.id && v.translation_ar && v.translation_ar !== correct && v.type !== card.type);
+      const pool = [...sameType.sort(() => Math.random() - 0.5), ...others.sort(() => Math.random() - 0.5)];
+      const distractors = [];
+      for (const item of pool) {
+        if (!distractors.includes(item.translation_ar)) distractors.push(item.translation_ar);
+        if (distractors.length === 3) break;
+      }
+      return [correct, ...distractors].sort(() => Math.random() - 0.5);
+    }
+
     function showNextCard() {
       if (!reviewQueue.length) { sessionActive = false; stopTimer(); document.getElementById('review-arena').classList.add('hidden'); document.getElementById('review-done').classList.remove('hidden'); playLevelUpSfx(); saveDB(true); return; }
       currentCard = reviewQueue.shift();
+      mcqAnswered = false;
       const shell = document.getElementById('flashcard-shell');
       shell.classList.remove('flip-pulse'); void shell.offsetWidth; shell.classList.add('flip-pulse');
 
@@ -2038,14 +2131,28 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       if (currentCard.examples?.length) { hw.classList.remove('hidden'); document.getElementById('card-hint-btn').classList.remove('hidden'); document.getElementById('card-hint-box').classList.add('hidden'); document.getElementById('card-hint-text').textContent = `“${currentCard.examples[0].de}”`; }
       else hw.classList.add('hidden');
 
-      document.getElementById('card-reveal-wrap').classList.remove('hidden');
       document.getElementById('card-back').classList.add('hidden');
-      [1, 2, 3, 4].forEach(r => document.getElementById(`lbl-rate-${r}`).textContent = computeNextSrs(currentCard.srs, r).label);
+      document.getElementById('card-mcq-feedback').classList.add('hidden');
+
+      if (reviewStyle === 'mcq') {
+        document.getElementById('card-reveal-wrap').classList.add('hidden');
+        document.getElementById('card-mcq-wrap').classList.remove('hidden');
+        const opts = buildMcqOptions(currentCard);
+        document.getElementById('card-mcq-options').innerHTML = opts.map((opt, idx) => `
+          <button id="mcq-opt-${idx}" onclick="answerMcqCard(${idx}, '${escapeHtml(opt).replace(/'/g, "\\'")}')" class="py-3 px-3 rounded-2xl bg-slate-900/90 hover:bg-sky-500/20 border border-slate-700 text-sm font-bold text-white text-center transition">
+            ${escapeHtml(opt)}
+          </button>
+        `).join('');
+      } else {
+        document.getElementById('card-mcq-wrap').classList.add('hidden');
+        document.getElementById('card-reveal-wrap').classList.remove('hidden');
+        [1, 2, 3, 4].forEach(r => document.getElementById(`lbl-rate-${r}`).textContent = computeNextSrs(currentCard.srs, r).label);
+      }
     }
+
     function showCardHint() { document.getElementById('card-hint-btn').classList.add('hidden'); document.getElementById('card-hint-box').classList.remove('hidden'); }
-    function revealAnswer() {
-      playWhoosh();
-      document.getElementById('card-reveal-wrap').classList.add('hidden');
+
+    function populateCardBack() {
       document.getElementById('card-back').classList.remove('hidden');
       document.getElementById('card-translation').textContent = currentCard.translation_ar;
       const nb = document.getElementById('card-note-box');
@@ -2053,22 +2160,69 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       else nb.classList.add('hidden');
 
       document.getElementById('card-examples').innerHTML = (currentCard.examples || []).map((ex, i) => `
-        <div class="bg-slate-900/90 p-3 rounded-xl text-xs space-y-1 border border-slate-800">
+        <div class="bg-slate-900/90 p-3 rounded-xl text-sm space-y-1 border border-slate-800">
           <div class="flex items-start justify-between gap-2">
             <p dir="ltr" class="text-left de-text text-slate-200 leading-relaxed flex-1">“${escapeHtml(ex.de)}”</p>
             <button onclick="speakCurrentExample(${i})" class="shrink-0 text-sky-400 px-1">🔊</button>
           </div>
-          <p class="text-slate-400">${escapeHtml(ex.ar)}</p>
+          <p class="text-slate-400 text-xs">${escapeHtml(ex.ar)}</p>
         </div>`).join('');
     }
-    function rateCard(r) {
+
+    function revealAnswer() {
+      playWhoosh();
+      document.getElementById('card-reveal-wrap').classList.add('hidden');
+      document.getElementById('card-self-ratings').classList.remove('hidden');
+      document.getElementById('card-mcq-next-wrap').classList.add('hidden');
+      populateCardBack();
+    }
+
+    function answerMcqCard(idx, chosen) {
+      if (mcqAnswered || !currentCard) return;
+      mcqAnswered = true;
+      const isCorrect = chosen === currentCard.translation_ar;
+      const btns = document.querySelectorAll('#card-mcq-options button');
+      btns.forEach(b => {
+        b.disabled = true;
+        if (b.textContent.trim() === currentCard.translation_ar.trim()) {
+          b.className = 'py-3 px-3 rounded-2xl bg-emerald-500/25 border-2 border-emerald-400 text-sm font-black text-emerald-200 text-center';
+        }
+      });
+      const clickedBtn = document.getElementById(`mcq-opt-${idx}`);
+      if (!isCorrect && clickedBtn) {
+        clickedBtn.className = 'py-3 px-3 rounded-2xl bg-rose-500/25 border-2 border-rose-400 text-sm font-black text-rose-200 text-center';
+      }
+
+      const fb = document.getElementById('card-mcq-feedback');
+      fb.classList.remove('hidden');
+      if (isCorrect) {
+        fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        fb.textContent = '✅ إجابة صحيحة! تم تحديث جدول المراجعة كـ «جيد»';
+        applyCardRating(3);
+      } else {
+        fb.className = 'text-xs font-black px-3 py-1.5 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        fb.textContent = '❌ إجابة خاطئة — ستُعاد لك هذه البطاقة بعد قليل لتثبيتها';
+        applyCardRating(1);
+      }
+
+      document.getElementById('card-self-ratings').classList.add('hidden');
+      document.getElementById('card-mcq-next-wrap').classList.remove('hidden');
+      populateCardBack();
+    }
+
+    function applyCardRating(r) {
       if (!currentCard) return;
       currentCard.srs = computeNextSrs(currentCard.srs, r).nextSrs;
       if (r === 1) { reviewQueue.splice(Math.min(2, reviewQueue.length), 0, currentCard); comboCount = 0; playErrorSfx(); }
       else if (r >= 3) { comboCount++; playSuccessSfx(); }
       const mult = comboCount >= 6 ? 3 : comboCount >= 3 ? 2 : 1;
       addXP(({ 1: 2, 2: 5, 3: 10, 4: 12 }[r] || 5) * mult);
-      recordDailyStudy(); saveDB(true); showNextCard();
+      recordDailyStudy(); saveDB(true);
+    }
+
+    function rateCard(r) {
+      applyCardRating(r);
+      showNextCard();
     }
 
     // ==================== BANK (PAGINATED FOR BLAZING SPEED) ====================
@@ -2102,9 +2256,9 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         if (cats.includes(cur)) s.value = cur;
       });
     }
-    function typeBadge(k) { const m = VOCAB_TYPES.find(t => t.key === k) || { label: k, badgeCls: 'bg-slate-800 text-slate-300' }; return `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${m.badgeCls}">${escapeHtml(m.label)}</span>`; }
-    function freqBadge(f) { return f === 'high' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-300">شائع</span>' : f === 'medium' ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300">متوسط</span>' : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400">نادر</span>'; }
-    function levelBadge(l) { return `<span class="px-2 py-0.5 rounded-full text-[10px] font-black de-text bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">${escapeHtml(l)}</span>`; }
+    function typeBadge(k) { const m = VOCAB_TYPES.find(t => t.key === k) || { label: k, badgeCls: 'bg-slate-800 text-slate-300' }; return `<span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${m.badgeCls}">${escapeHtml(m.label)}</span>`; }
+    function freqBadge(f) { return f === 'high' ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300">شائع</span>' : f === 'medium' ? '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/15 text-amber-300">متوسط</span>' : '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-800 text-slate-400">نادر</span>'; }
+    function levelBadge(l) { return `<span class="px-2 py-0.5 rounded-full text-[11px] font-black de-text bg-indigo-500/20 text-indigo-300 border border-indigo-400/30">${escapeHtml(l)}</span>`; }
     function escapeHtml(s) { return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
     function renderActivityStrip() {
@@ -2113,7 +2267,7 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
         const d = new Date(); d.setDate(d.getDate() - i);
         const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         const rev = db.stats.dailyLogs[k]?.reviewed || 0;
-        html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-emerald-500/15 border-emerald-500/30' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[10px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-emerald-400' : 'text-slate-600'}">${rev}</div></div>`);
+        html.push(`<div class="p-2 rounded-xl border ${rev > 0 ? 'bg-emerald-500/15 border-emerald-500/30' : 'bg-slate-900/80 border-slate-800'}"><div class="text-[11px] text-slate-400">${daysAr[d.getDay()]}</div><div class="text-xs font-black mt-1 ${rev > 0 ? 'text-emerald-400' : 'text-slate-600'}">${rev}</div></div>`);
       }
       document.getElementById('activity-strip').innerHTML = html.join('');
       document.getElementById('total-time-detail').textContent = `الإجمالي: ${Math.floor((db.stats.totalSeconds || 0) / 60)} دقيقة`;
@@ -2136,23 +2290,23 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-1.5">
               <div class="flex flex-wrap items-center gap-1">${levelBadge(v.level)} ${freqBadge(v.frequency)} ${typeBadge(v.type)}</div>
-              <span class="text-[10px] text-slate-400">${escapeHtml(v.category)}</span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(v.category)}</span>
             </div>
             <div class="flex items-start justify-between gap-2">
-              <h3 dir="ltr" class="text-left text-base font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3>
+              <h3 dir="ltr" class="text-left text-lg font-extrabold text-white de-text break-words flex-1">${colorizeGermanWord(v.display_form)}</h3>
               <div class="flex gap-1 shrink-0">
-                <button onclick="explainWordById('${v.id}')" class="w-7 h-7 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs" title="شرح">✨</button>
-                <button onclick="wortfamilieById('${v.id}')" class="w-7 h-7 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs" title="عائلة الكلمة">🌳</button>
-                <button onclick="speakWordById('${v.id}')" class="w-7 h-7 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-xs">🔊</button>
+                <button onclick="explainWordById('${v.id}')" class="w-8 h-8 rounded-full bg-violet-500/15 border border-violet-400/30 text-violet-300 flex items-center justify-center text-xs" title="شرح">✨</button>
+                <button onclick="wortfamilieById('${v.id}')" class="w-8 h-8 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center text-xs" title="عائلة الكلمة">🌳</button>
+                <button onclick="speakWordById('${v.id}')" class="w-8 h-8 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 flex items-center justify-center text-xs">🔊</button>
               </div>
             </div>
-            <div class="text-amber-300 font-bold text-sm">${escapeHtml(v.translation_ar)}</div>
-            ${v.note ? `<div class="text-[11px] text-amber-200/90 bg-amber-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}
-            ${v.examples?.length ? `<div class="bg-slate-900/80 p-2.5 rounded-xl text-xs space-y-1 border border-slate-800/80"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-300 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-sky-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p></div>` : ''}
+            <div class="text-amber-300 font-bold text-base">${escapeHtml(v.translation_ar)}</div>
+            ${v.note ? `<div class="text-xs text-amber-200/90 bg-amber-500/10 px-2.5 py-1 rounded-lg">💡 ${escapeHtml(v.note)}</div>` : ''}
+            ${v.examples?.length ? `<div class="bg-slate-900/80 p-2.5 rounded-xl text-xs space-y-1 border border-slate-800/80"><div class="flex justify-between gap-2"><p dir="ltr" class="text-left de-text text-slate-200 flex-1">“${escapeHtml(v.examples[0].de)}”</p><button onclick="speakExampleById('${v.id}', 0)" class="text-sky-400">🔊</button></div><p class="text-slate-400">${escapeHtml(v.examples[0].ar)}</p></div>` : ''}
           </div>
           <div class="space-y-1.5 pt-1">
             <div class="w-full h-1 bg-slate-800 rounded-full overflow-hidden" dir="ltr"><div class="h-full bg-gradient-to-r from-sky-500 to-emerald-400" style="width:${memPct}%"></div></div>
-            <div class="flex items-center justify-between text-[10px] text-slate-400">
+            <div class="flex items-center justify-between text-xs text-slate-400">
               <span>قوة الذاكرة: ${memPct}%</span>
               <div class="flex gap-3">
                 <button onclick="openEditModal('${v.id}')" class="text-sky-400 font-bold">✏️ تعديل</button>
@@ -2189,10 +2343,10 @@ ADD_FORM: [الصيغة المعجمية مع أداة التعريف إن كا�
       loginWithGoogle, logoutFromGoogle, forceCloudSync, switchTab, toggleSfx, setAppTheme, pulseCore,
       saveGeminiKey, explainCurrentCardAI, wortfamilieCurrentCardAI, explainWordById, wortfamilieById, runGeminiFluencyReport, closeAiModal,
       openAiLabTool, pickLabWords, pickGoetheTopic, evaluateLabSentence, evaluateGoetheText, generateAiStory, speakGeneratedStory,
-      lookupShadowWord, quickAddShadowWord, setReviewMode, toggleHandsFree, startBlitz, answerBlitz, stopBlitz,
+      lookupShadowWord, quickAddShadowWord, setReviewMode, setReviewStyle, toggleHandsFree, startBlitz, answerBlitz, stopBlitz,
       openEditModal, closeEditModal, saveWordEdit, resetBankPagination, loadMoreBankItems,
       updateReviewPreview, startReviewSession, endReviewSession,
-      speakCurrentWord, showCardHint, speakCurrentExample, revealAnswer, rateCard,
+      speakCurrentWord, showCardHint, speakCurrentExample, revealAnswer, answerMcqCard, showNextCard, rateCard,
       selectShadowEpisode, deleteShadowEpisode, reattachEpisodeAudio,
       renderShadowSentences, selectShadowSentence, playShadowClip, toggleShadowLoop, stopShadowPlayback,
       setShadowSpeed, adjustShadowTime, toggleShadowHideDe, toggleShadowHideAr, toggleShadowMastered,
